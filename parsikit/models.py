@@ -44,21 +44,29 @@ class StringLikeMixin:
         return item in str(self)
 
     def __eq__(self, other: Any) -> bool:
-        if isinstance(other, self.__class__):
+        if isinstance(other, (str, StringLikeMixin)):
             return str(self) == str(other)
-        return str(self) == str(other)
+        return NotImplemented
 
     def __lt__(self, other: Any) -> bool:
-        return str(self) < str(other)
+        if isinstance(other, (str, StringLikeMixin)):
+            return str(self) < str(other)
+        return NotImplemented
 
     def __le__(self, other: Any) -> bool:
-        return str(self) <= str(other)
+        if isinstance(other, (str, StringLikeMixin)):
+            return str(self) <= str(other)
+        return NotImplemented
 
     def __gt__(self, other: Any) -> bool:
-        return str(self) > str(other)
+        if isinstance(other, (str, StringLikeMixin)):
+            return str(self) > str(other)
+        return NotImplemented
 
     def __ge__(self, other: Any) -> bool:
-        return str(self) >= str(other)
+        if isinstance(other, (str, StringLikeMixin)):
+            return str(self) >= str(other)
+        return NotImplemented
 
     def __hash__(self) -> int:
         return hash(str(self))
@@ -70,8 +78,10 @@ class PydanticValidationMixin:
     def _validate_pydantic(cls, v: Any) -> Any:
         if isinstance(v, cls):
             return v
+        if not isinstance(v, str):
+            raise ValueError(f"Expected a string or {cls.__name__} instance, got {type(v).__name__}")
         try:
-            return cls(str(v))
+            return cls(v)
         except Exception as e:
             raise ValueError(str(e)) from None
 
@@ -80,9 +90,16 @@ class PydanticValidationMixin:
         try:
             from pydantic_core import core_schema
             return core_schema.json_or_python_schema(
-                json_schema=core_schema.str_schema(),
-                python_schema=core_schema.general_plain_validator_function(cls._validate_pydantic),
-                serialization=core_schema.plain_serializer_function_ser_schema(lambda v: str(v))
+                json_schema=core_schema.no_info_after_validator_function(
+                    cls._validate_pydantic,
+                    core_schema.str_schema(),
+                ),
+                python_schema=core_schema.no_info_plain_validator_function(
+                    cls._validate_pydantic
+                ),
+                serialization=core_schema.plain_serializer_function_ser_schema(
+                    lambda v: str(v)
+                ),
             )
         except ImportError:
             return {}
@@ -144,8 +161,8 @@ class NationalCode(StringLikeMixin, PydanticValidationMixin):
     def __init__(self, code: str, strict: bool = True) -> None:
         self._raw = str(code)
         self._clean = "".join(c for c in self._raw.translate(_TO_ENGLISH) if c.isdigit()).zfill(10)
-        
-        self._is_valid = is_valid_national_code(self._clean)
+
+        self._is_valid = is_valid_national_code(self._raw)
         if strict and not self._is_valid:
             safe_code = mask_national_code(self._raw) if len(self._clean) >= 6 else self._raw
             raise InvalidNationalCodeError(f"The national code '{safe_code}' is invalid.")
@@ -267,10 +284,11 @@ class FixedLine(StringLikeMixin, PydanticValidationMixin):
     def __init__(self, phone: str, strict: bool = True) -> None:
         self._raw = str(phone)
         self._is_valid = is_valid_landline(self._raw)
-        if strict and not self._is_valid:
-            raise ValidationError(f"The fixed landline phone number '{self._raw}' is invalid.")
-            
         self._clean = "".join(c for c in self._raw.translate(_TO_ENGLISH) if c.isdigit())
+        if strict and not self._is_valid:
+            safe_phone = mask_mobile(self._raw) if len(self._clean) >= 6 else self._raw
+            raise ValidationError(f"The fixed landline phone number '{safe_phone}' is invalid.")
+
         self._base = self._clean[-10:] if self._is_valid or len(self._clean) >= 10 else self._clean
 
     @property
@@ -326,8 +344,8 @@ class BankCard(StringLikeMixin, PydanticValidationMixin):
     def __init__(self, card: str, strict: bool = True) -> None:
         self._raw = str(card)
         self._clean = "".join(c for c in self._raw.translate(_TO_ENGLISH) if c.isdigit())
-        
-        self._is_valid = is_valid_card_number(self._clean)
+
+        self._is_valid = is_valid_card_number(self._raw)
         if strict and not self._is_valid:
             safe_card = mask_card(self._raw) if len(self._clean) >= 6 else self._raw
             raise InvalidCardNumberError(f"The bank card number '{safe_card}' is invalid.")
@@ -393,7 +411,7 @@ class Sheba(StringLikeMixin, PydanticValidationMixin):
             clean_str = "IR" + clean_str
         self._clean = clean_str
 
-        self._is_valid = is_valid_sheba(self._clean)
+        self._is_valid = is_valid_sheba(self._raw)
         if strict and not self._is_valid:
             safe_sheba = f"{self._clean[:4]}****{self._clean[-4:]}" if len(self._clean) >= 8 else self._raw
             raise InvalidShebaError(f"The Sheba code '{safe_sheba}' is invalid.")

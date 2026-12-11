@@ -315,7 +315,7 @@ def pretty_print(obj: Any, title: str | None = None, style: str = "persian", col
             if not current:
                 print(f"{pad}{{}}")
                 return
-            print(f"{pad}{{}}")
+            print(f"{pad}{{")
             for k, v in current.items():
                 key_str = colored(f"'{k}'", COLOR_BLUE + COLOR_BOLD)
                 if isinstance(v, (dict, list)):
@@ -449,6 +449,7 @@ def debug_text(text: str) -> None:
     print(f"  Has Arabic Letters: {format_bool(analysis['has_arabic_chars'])}")
     print(f"  Has English Digits: {format_bool(analysis['has_english_digits'])}")
     print(f"  Has Arabic Digits: {format_bool(analysis['has_arabic_digits'])}")
+    print(f"  Has Persian Digits: {format_bool(analysis['has_persian_digits'])}")
     print(f"  Has Diacritics: {format_bool(analysis['has_diacritics'])}")
     print(f"  Has Layout/ZWNJ Issues: {format_bool(analysis['has_zwnj_issues'])}")
     print(f"  Has Spacing Issues: {format_bool(analysis['has_spacing_issues'])}")

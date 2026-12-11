@@ -91,6 +91,38 @@ class TestDevModule(unittest.TestCase):
         logger = setup_logging("INFO")
         self.assertEqual(logger.name, "parsikit")
 
+    def test_pretty_print_nested_and_models(self):
+        import io
+        from contextlib import redirect_stdout
+        buf = io.StringIO()
+        nc = parsikit.NationalCode("7730123452")
+        with redirect_stdout(buf):
+            pretty_print(nc, title="Model", color=False)
+            pretty_print({"items": [1, None, {"nested": (1, 2)}], "empty": []}, color=False)
+        out = buf.getvalue()
+        self.assertIn("=== Model ===", out)
+        self.assertIn("'clean': '7730123452'", out)
+        self.assertIn("'empty':", out)
+        self.assertIn("[]", out)
+
+    def test_persian_repr_containers_and_models(self):
+        nc = parsikit.NationalCode("7730123452")
+        self.assertIn("NationalCode", persian_repr(nc))
+        self.assertEqual(persian_repr(("الف", "ب")), "('الف', 'ب')")
+        self.assertIn("'الف'", persian_repr({"الف"}))
+        self.assertEqual(pformat("{:^7}", "تست"), "  تست  ")
+        self.assertEqual(pformat("{:=+05fa}", 7), "+۰۰۰۷")
+
+    def test_validate_batch_verbose_output(self):
+        import io
+        from contextlib import redirect_stdout
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            validate_batch(["7730123452", "bad"], parsikit.NationalCode, silent=False)
+        out = buf.getvalue()
+        self.assertIn("Batch Validation Summary", out)
+        self.assertIn("Validation Errors", out)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ParsiKit Documentation Completeness & Link Validation Engine (v3.3.1)
+ParsiKit Documentation Completeness & Link Validation Engine (v3.3.2)
 Author: Ali Kamrani (MRThugh)
 
 Validates:
@@ -95,9 +95,9 @@ def check_root_readmes():
         if "https://mrthugh.github.io/parsikit-website/" not in content:
             errors.append(f"{fname} lacks official website link 'https://mrthugh.github.io/parsikit-website/'")
             
-        # Check version 3.3.1
-        if "3.3.1" not in content:
-            errors.append(f"{fname} lacks version 3.3.1 reference")
+        # Check version 3.3.2
+        if "3.3.2" not in content:
+            errors.append(f"{fname} lacks version 3.3.2 reference")
             
     return errors
 

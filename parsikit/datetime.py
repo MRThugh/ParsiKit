@@ -23,11 +23,18 @@ def gregorian_to_jalali(gy: int, gm: int, gd: int) -> tuple[int, int, int]:
     if not (1 <= gd <= 31):
         raise ValueError(f"Invalid Gregorian day {gd}. Day must be between 1 and 31.")
 
-    g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
     if (gy % 4 == 0 and gy % 100 != 0) or (gy % 400 == 0):
         leap = 1
     else:
         leap = 0
+
+    g_month_days = [31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    if gd > g_month_days[gm - 1]:
+        raise ValueError(
+            f"Invalid Gregorian day {gd} for month {gm} of year {gy} (max {g_month_days[gm - 1]})."
+        )
+
+    g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
     
     gy2 = gy - 1600
     gm2 = gm - 1
@@ -71,6 +78,11 @@ def jalali_to_gregorian(jy: int, jm: int, jd: int) -> tuple[int, int, int]:
         raise ValueError(f"Invalid Jalali month {jm}. Month must be between 1 and 12.")
     if not (1 <= jd <= 31):
         raise ValueError(f"Invalid Jalali day {jd}. Day must be between 1 and 31.")
+    max_jd = 31 if jm <= 6 else (30 if jm <= 11 or is_jalali_leap(jy) else 29)
+    if jd > max_jd:
+        raise ValueError(
+            f"Invalid Jalali day {jd} for month {jm} of year {jy} (max {max_jd})."
+        )
 
     jy2 = jy - 979
     jm2 = jm - 1
@@ -165,13 +177,16 @@ def humanize_relative_time(
     """
     from parsikit.number import english_to_persian
 
-    if reference is None:
-        reference = datetime.datetime.now()
-
     if isinstance(dt_or_seconds, (int, float)):
         dt = datetime.datetime.fromtimestamp(dt_or_seconds)
     else:
         dt = dt_or_seconds
+
+    if reference is None:
+        if dt.tzinfo is not None and dt.tzinfo.utcoffset(dt) is not None:
+            reference = datetime.datetime.now(tz=dt.tzinfo)
+        else:
+            reference = datetime.datetime.now()
 
     diff = reference - dt
     seconds = diff.total_seconds()

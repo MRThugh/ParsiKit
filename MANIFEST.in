@@ -1,6 +1,8 @@
 include LICENSE
 include README.md
 include README.fa.md
+include README.fa-AF.md
+include README.tg.md
 include CHANGELOG.md
 include pyproject.toml
 include setup.py
@@ -11,8 +13,13 @@ recursive-exclude tests *
 recursive-exclude docs *
 recursive-exclude examples *
 global-exclude __pycache__
+global-exclude .pytest_cache
 global-exclude *.py[cod]
 global-exclude .DS_Store
 exclude .env*
 exclude .gitignore
+exclude .coverage
 exclude *.log
+exclude *.zip
+exclude *.tar.gz
+exclude *.whl

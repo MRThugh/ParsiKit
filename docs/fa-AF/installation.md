@@ -60,4 +60,4 @@ pip install -e .
 python3 -c "import parsikit; print('ParsiKit version:', parsikit.__version__)"
 ```
 
-خروجی باید نگارش `3.3.1` را نمایش دهد.
+خروجی باید نگارش `3.3.2` را نمایش دهد.

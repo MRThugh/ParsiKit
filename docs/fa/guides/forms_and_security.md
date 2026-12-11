@@ -38,4 +38,4 @@ logging.info(f"Payment received from card {card.masked}")
 
 ## ۳. پیام‌های خطای ایمن (Safe Exceptions)
 
-در نسخه ۳.۳.۱ پارسی‌کیت، پرتاب خطای `InvalidCardNumberError` و `InvalidNationalCodeError` دیگر شماره کارت کامل را در پیام خطا افشا نمی‌کند و مقدار نامعتبر را به صورت ماسک‌شده در متن خطا قرار می‌دهد.
+در نسخه ۳.۳.۲ پارسی‌کیت، پرتاب خطای `InvalidCardNumberError` و `InvalidNationalCodeError` شماره کارت کامل را در پیام خطا افشا نمی‌کند و مقدار نامعتبر را به صورت ماسک‌شده در متن خطا قرار می‌دهد.

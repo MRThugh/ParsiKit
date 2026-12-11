@@ -10,7 +10,7 @@ Solutions to common issues encountered when using ParsiKit.
 Prior to Python 3.12, backslashes inside f-string expressions were prohibited by the Python grammar (PEP 701). In ParsiKit v3.3.0, a line in `parsikit.dev.debug_text` triggered this syntax error on Python 3.10 and 3.11.
 
 ### Solution
-This issue is fixed in ParsiKit v3.3.1. Upgrade to v3.3.1:
+This issue was fixed in v3.3.1 and remains resolved in v3.3.2. Upgrade to the latest release:
 ```bash
 pip install --upgrade parsikit
 ```

@@ -11,7 +11,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Author](https://img.shields.io/badge/author-Ali%20Kamrani-purple.svg)](https://github.com/MRThugh)
-[![Version](https://img.shields.io/badge/version-3.3.1-blue.svg)](https://github.com/MRThugh/ParsiKit)
+[![Version](https://img.shields.io/badge/version-3.3.2-blue.svg)](https://github.com/MRThugh/ParsiKit)
 [![English README](https://img.shields.io/badge/lang-English-blue)](README.md)
 [![Persian README](https://img.shields.io/badge/lang-فارسی-green)](README.fa.md)
 [![Dari README](https://img.shields.io/badge/lang-دری-emerald)](README.fa-AF.md)
@@ -38,11 +38,11 @@ Full Documentation Hub: **[docs/README.md](docs/README.md)**
 
 **ParsiKit** (imported as `parsikit`) is a robust, zero-dependency Python library designed as a full-scale infrastructure for Persian language applications.
 
-With the release of **v3.3.1**, ParsiKit evolves into a highly advanced developer utility, text-cleansing, and security-centric suite. Alongside its unified procedural API and rich **Object-Oriented Domain Model**, ParsiKit provides بومی (Persian-aware) formatting, visual alignment helpers, text diagnostics, smart classifiers, and sensitive data masking tools designed to make Persian software development reliable, clean, and secure.
+With the release of **v3.3.2**, ParsiKit strengthens Pydantic v2 compatibility (both Python and JSON validation/serialization across all domain models), hardens date bounds, Unicode handling, and type validation, and maintains its full developer utility, text-cleansing, and security-centric suite. Alongside its unified procedural API and rich **Object-Oriented Domain Model**, ParsiKit provides Persian-aware formatting, visual alignment helpers, text diagnostics, smart classifiers, and sensitive data masking tools designed to make Persian software development reliable, clean, and secure.
 
 ---
 
-## 🚀 Key Architectural Pillars in v3.3.1
+## 🚀 Key Architectural Pillars in v3.3.2
 
 ### 1. Unified Configuration & Thread-Safe Caching (`parsikit.config`, `parsikit.cache`)
 * **Thread-Safe Caching**: Highly repetitive and CPU-bound operations (such as converting large digits to words or parsing database dates) are optimized with an internal thread-safe LRU-like cache.

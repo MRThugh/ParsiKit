@@ -43,7 +43,7 @@
 ```python
 import parsikit
 
-raw_text = "سلام دنیا (نسخه 3.3.1)"
+raw_text = "سلام دنیا (نسخه 3.3.2)"
 
 # آماده‌سازی جهت رندر روی Pygame یا OpenCV:
 display_text = parsikit.reshape_for_graphics(raw_text)

@@ -29,8 +29,8 @@ def checkout(payload: CheckoutRequest):
         "status": "success",
         "customer": parsikit.standardize_persian(payload.customer_name),
         "national_code_masked": payload.national_code.masked,
-        "mobile": payload.mobile.national,
-        "bank": payload.sheba.bank_name,
+        "mobile": payload.mobile.to_national(),
+        "bank": payload.sheba.bank["name"] if payload.sheba.bank else None,
     }
 ```
 

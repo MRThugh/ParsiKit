@@ -5,7 +5,7 @@ Monetary utilities, unit conversions, tax calculations, and loan installment pla
 """
 
 from __future__ import annotations
-from typing import Literal
+from typing import Any, Literal
 from parsikit.number import number_to_words
 from parsikit.config import config
 
@@ -107,6 +107,8 @@ def add_tax_and_toll(
 
     if val < 0:
         raise ValueError("Amount must be non-negative.")
+    if tax_rate < 0:
+        raise ValueError("Tax rate must be non-negative.")
 
     total = int(val * (1 + tax_rate))
     tax = total - val
@@ -134,6 +136,8 @@ def calculate_installments(principal: int | str, annual_interest_rate: float, mo
 
     if p <= 0 or months <= 0:
         raise ValueError("Loan principal and months must be greater than zero.")
+    if annual_interest_rate < 0:
+        raise ValueError("Annual interest rate must be non-negative.")
 
     if annual_interest_rate == 0:
         return int(p / months)

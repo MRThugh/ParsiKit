@@ -52,13 +52,13 @@ _ZWNJ = "\u200C"
 
 # Precompiled prefix and suffix patterns for ZWNJ adjustment
 _PREFIX_PATTERNS = [
-    (re.compile(r"\b(می|نمی)[\s\u200C]+(?=\S)"), r"\1" + _ZWNJ),
-    (re.compile(r"\b(بی)[\s\u200C]+(?=\S)"), r"\1" + _ZWNJ),
+    (re.compile(r"\b(می|نمی)[ \t\xa0\u200C]+(?=\S)"), r"\1" + _ZWNJ),
+    (re.compile(r"\b(بی)[ \t\xa0\u200C]+(?=\S)"), r"\1" + _ZWNJ),
 ]
 
 _SUFFIX_PATTERNS = [
     (
-        re.compile(r"(?<=\S)[\s\u200C]+(ها|های|هایی|تر|ترین|ای|ام|ات|اش|ایم|اید|اند)\b"),
+        re.compile(r"(?<=\S)[ \t\xa0\u200C]+(ها|های|هایی|تر|ترین|ای|ام|ات|اش|ایم|اید|اند)\b"),
         _ZWNJ + r"\1",
     ),
 ]
@@ -729,7 +729,11 @@ def words_to_number(text: str) -> int:
     if not text:
         return 0
 
-    clean_text = text.replace("،", "").replace(",", "").strip()
+    normalized_text = (
+        text.translate(str.maketrans({"ي": "ی", "ى": "ی", "ك": "ک"}))
+        .replace("یک\u200Cصد", "یکصد")
+    )
+    clean_text = normalized_text.replace("،", "").replace(",", "").strip()
 
     raw_tokens = [t.strip() for t in clean_text.split() if t.strip()]
     tokens = []

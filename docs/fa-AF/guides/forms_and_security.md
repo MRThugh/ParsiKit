@@ -39,7 +39,7 @@ def process_payment(card_number_raw: str, national_code_raw: str):
         "پردازش پرداخت کاربر (کود شناسایی: %s) با کارت: %s (%s)",
         nc.masked,
         card.masked,
-        card.bank_name,
+        card.bank["name"] if card.bank else "نامشخص",
     )
 ```
 
@@ -47,7 +47,7 @@ def process_payment(card_number_raw: str, national_code_raw: str):
 
 ## ۳. مدیریت مصئون استثنائات
 
-در ParsiKit نسخه v3.3.1 تمامی پیام‌های خطای استثنائات به گونه‌ی پیش‌فرض پالایش شده‌اند تا دیتای خام در ردگیری خطاها (Stack Traces) ظاهر نشود:
+در ParsiKit نسخه v3.3.2 تمامی پیام‌های خطای استثنائات به گونه‌ی پیش‌فرض پالایش شده‌اند تا دیتای خام در ردگیری خطاها (Stack Traces) ظاهر نشود:
 
 ```python
 import parsikit

@@ -39,7 +39,7 @@ def process_payment(card_number_raw: str, national_code_raw: str):
         "Initiating payment for user (National Code: %s) using Card: %s (%s)",
         nc.masked,
         card.masked,
-        card.bank_name,
+        card.bank["name"] if card.bank else "Unknown",
     )
 ```
 
@@ -47,7 +47,7 @@ def process_payment(card_number_raw: str, national_code_raw: str):
 
 ## 3. Safe Exception Handling
 
-In ParsiKit v3.3.1, exceptions like `InvalidCardNumberError` and `InvalidNationalCodeError` are sanitized by default so they do not print the raw secret card number into stack traces or Sentry events.
+In ParsiKit v3.3.2, exceptions like `InvalidCardNumberError` and `InvalidNationalCodeError` are sanitized by default so they do not print the raw secret card number into stack traces or Sentry events.
 
 ```python
 import parsikit

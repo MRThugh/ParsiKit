@@ -67,7 +67,9 @@ print(f"{jd} {month_name} {jy}")
 # Натиҷа: 15 تیر 1405
 
 # Ифодаи вақти нисбӣ бо сухани табиӣ
-print(parsikit.humanize_relative_time(-300))
+import datetime
+five_mins_ago = datetime.datetime.now() - datetime.timedelta(minutes=5)
+print(parsikit.humanize_relative_time(five_mins_ago))
 # Натиҷа: ۵ دقیقه پیش
 ```
 
@@ -80,13 +82,13 @@ import parsikit
 
 # Рақами телефони мобилӣ
 mobile = parsikit.MobileNumber("09123456789")
-print(mobile.international)  # '+989123456789'
-print(mobile.operator)       # 'MCI'
-print(mobile.masked)         # '0912***6789'
+print(mobile.to_international())  # '+989123456789'
+print(mobile.operator)            # 'MCI'
+print(mobile.masked)              # '0912***6789'
 
 # Корти бонкӣ
 card = parsikit.BankCard("6037991122334455")
-print(card.bank_name)        # 'بانک ملی ایران'
-print(card.formatted)        # '6037-9911-2233-4455'
-print(card.masked)           # '6037-99**-****-4455'
+print(card.bank["name"] if card.bank else None)  # 'بانک ملی ایران'
+print(card.formatted)                            # '6037-9911-2233-4455'
+print(card.masked)                               # '6037-99**-****-4455'
 ```

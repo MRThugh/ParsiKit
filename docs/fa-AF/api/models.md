@@ -16,54 +16,61 @@
 
 ---
 
-## ۲. `MobileNumber(phone: str)`
+## ۲. `MobileNumber(phone: str, strict: bool = True)`
 - `.is_valid: bool`
-- `.national: str` (مثال: `'09123456789'`)
-- `.international: str` (مثال: `'+989123456789'`)
+- `.to_national() -> str` (مثال: `'09123456789'`)
+- `.to_international() -> str` (مثال: `'+989123456789'`)
 - `.masked: str` (مثال: `'0912***6789'`)
 - `.operator: str | None` (شناسایی اپراتور، مثال: `'MCI'`)
 - استثنای نامعتبر بودن: `InvalidMobileError`
 
 ---
 
-## ۳. `BankCard(card_number: str)`
+## ۳. `BankCard(card: str, strict: bool = True)`
 - `.is_valid: bool`
 - `.formatted: str` (چهار رقم چهار رقم: `'6037-9911-2233-4455'`)
 - `.masked: str` (مثال: `'6037-99**-****-4455'`)
-- `.bank_name: str | None` (تشخیص بانک صادرکننده)
+- `.bank: BankDetails | None` (تشخیص بانک صادرکننده)
 - استثنای نامعتبر بودن: `InvalidCardNumberError`
 
 ---
 
-## ۴. `Sheba(sheba_code: str)`
+## ۴. `Sheba(sheba: str, strict: bool = True)`
 - `.is_valid: bool`
 - `.formatted: str` (قالب دسته‌بندی‌شده با فاصله)
-- `.bank_name: str | None`
+- `.bank: BankDetails | None`
 - `.account_number: str`
 - استثنای نامعتبر بودن: `InvalidShebaError`
 
 ---
 
-## ۵. `VehiclePlate(plate_text: str)`
+## ۵. `VehiclePlate(plate: str, strict: bool = True)`
 - `.is_valid: bool`
-- `.formatted: str`
+- `.formatted: str` (مثال: `'۱۲ ب ۳۴۵ - ایران ۶۸'`)
 - `.category: str` (شخصی، تاکسی، دولتی و...)
-- `.details: dict`
+- `.province: str`
+- `.province_code: str`
+- `.details: PlateDetails | None`
 - استثنای نامعتبر بودن: `InvalidPlateError`
 
 ---
 
-## ۶. `FixedLine(phone: str)`
+## ۶. `FixedLine(phone: str, strict: bool = True)`
 - `.is_valid: bool`
-- `.formatted: str`
+- `.to_national() -> str` (مثال: `'02188888888'`)
+- `.to_international() -> str` (مثال: `'+982188888888'`)
+- `.area_code: str` (مثال: `'021'`)
 - `.province: str | None`
 - استثنای نامعتبر بودن: `ValidationError`
 
 ---
 
 ## ۷. `PersianText(text: str)`
-- `.standardized: str`
-- `.stripped: str`
-- `.word_count: int`
-- `.has_persian: bool`
-- `.slug: str`
+- `.raw: str`
+- `.standardize(strip_diacritics_opt: bool = False, preserve_arabic: bool = False) -> PersianText`
+- `.beautify() -> PersianText`
+- `.strip_diacritics() -> PersianText`
+- `.correct_layout() -> PersianText`
+- `.extract_mobiles() -> list[str]`
+- `.extract_national_codes() -> list[str]`
+- `.to_number() -> int`

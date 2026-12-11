@@ -2,7 +2,7 @@
 
 **Project Owner:** Ali Kamrani (MRThugh)  
 **License:** MIT License  
-**Target Version:** 3.3.1  
+**Target Version:** 3.3.2  
 
 We welcome contributions from developers interested in improving Persian and regional computational linguistics, typography, and data infrastructure in Python!
 

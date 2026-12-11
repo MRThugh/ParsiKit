@@ -1,6 +1,6 @@
 # ParsiKit Testing Guide
 
-**Target Version:** 3.3.1  
+**Target Version:** 3.3.2  
 **Test Runner:** `unittest` (Standard Library) / `pytest` Compatible  
 
 ---
@@ -49,4 +49,4 @@ python3 test.py
 1. **Deterministic:** Tests must not depend on network access, current system clock (use explicit `reference` arguments in date humanization), or specific OS environments.
 2. **Synthetic Data Only:** Real personal identifiers (کد ملی), bank cards, or phone numbers must NEVER appear in test fixtures or assertions.
 3. **Descriptive Names:** Test methods should clearly describe what property is being evaluated.
-4. **Regression Guarantee:** When fixing a defect, add a corresponding test method in `tests/regression/test_v331_regressions.py`.
+4. **Regression Guarantee:** When fixing a defect, add a corresponding test method in `tests/regression/` (such as `tests/regression/test_v332_regressions.py` or a dedicated module like `tests/unit/test_pydantic.py`).

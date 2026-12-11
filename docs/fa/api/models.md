@@ -15,11 +15,10 @@
 ```python
 from parsikit import PersianText
 
-text = PersianText("  متن نمونه با ارقام ۱۲۳ و كتاب ها  ")
-print(text.standardized)    # متن استاندارد با نیم‌فاصله
-print(text.word_count)      # تعداد کلمات
-print(text.has_persian)     # True
-print(text.slug)            # اسلاگ سئو فینگلیش
+text = PersianText("ي كافيه كتاب ها رو برداري")
+clean = text.standardize().beautify()
+print(clean.raw)            # 'ی کافیه کتاب‌ها رو برداری'
+print(text.extract_mobiles())
 ```
 
 ---
@@ -44,10 +43,10 @@ print(nc.is_valid)          # True
 from parsikit import MobileNumber
 
 m = MobileNumber("+989123456789")
-print(m.national)           # '09123456789'
-print(m.international)      # '+989123456789'
-print(m.masked)             # '0912***6789'
-print(m.operator)           # 'MCI'
+print(m.to_national())       # '09123456789'
+print(m.to_international())  # '+989123456789'
+print(m.masked)              # '0912***6789'
+print(m.operator)            # 'MCI'
 ```
 
 ---
@@ -60,7 +59,7 @@ from parsikit import BankCard
 card = BankCard("6037991122334455")
 print(card.formatted)       # '6037-9911-2233-4455'
 print(card.masked)          # '6037-99**-****-4455'
-print(card.bank_name)       # 'بانک ملی ایران'
+print(card.bank)            # {'name': 'بانک ملی ایران', 'code': 'melli'}
 ```
 
 ---
@@ -70,9 +69,9 @@ print(card.bank_name)       # 'بانک ملی ایران'
 ```python
 from parsikit import Sheba
 
-s = Sheba("IR120170000000123456789012")
-print(s.formatted)          # 'IR12 0170 0000 0012 3456 7890 12'
-print(s.bank_name)          # 'بانک ملی ایران'
+s = Sheba("IR050170000000123456789012")
+print(s.formatted)          # 'IR05 0170 0000 0012 3456 7890 12'
+print(s.bank)               # {'name': 'بانک ملی ایران', 'code': 'melli'}
 print(s.account_number)     # شماره حساب پالایش‌شده درونی
 ```
 
@@ -84,7 +83,22 @@ print(s.account_number)     # شماره حساب پالایش‌شده درون
 from parsikit import VehiclePlate
 
 p = VehiclePlate("۱۲ ب ۳۴۵ ایران ۶۸")
-print(p.formatted)          # '12-B-345-68'
+print(p.formatted)          # '۱۲ ب ۳۴۵ - ایران ۶۸'
 print(p.category)           # 'شخصی' (یا 'تاکسی', 'عمومی')
+print(p.province)           # 'البرز'
 print(p.details)            # اطلاعات تفکیک‌شده پلاک
+```
+
+---
+
+## ۷. مدل `FixedLine`
+مدل شماره تلفن ثابت ایران:
+```python
+from parsikit import FixedLine
+
+fl = FixedLine("02188888888")
+print(fl.to_national())      # '02188888888'
+print(fl.to_international()) # '+982188888888'
+print(fl.area_code)          # '021'
+print(fl.province)           # 'تهران'
 ```

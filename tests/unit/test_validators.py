@@ -134,6 +134,36 @@ class TestValidatorsModule(unittest.TestCase):
         self.assertIsNone(detect("just random text"))
         self.assertIsNone(detect(""))
 
+    def test_bill_and_payment_validation_and_details(self):
+        self.assertTrue(is_valid_bill_and_payment("12345615", "5000030"))
+        self.assertFalse(is_valid_bill_and_payment("12345614", "5000030"))
+        self.assertFalse(is_valid_bill_and_payment("123", "456"))
+
+        details = extract_bill_details("12345615", "5000030")
+        self.assertIsNotNone(details)
+        self.assertTrue(details["is_valid"])  # type: ignore[index]
+        self.assertEqual(details["type"], "آب")  # type: ignore[index]
+        self.assertEqual(details["amount_rial"], 50000000)  # type: ignore[index]
+        self.assertEqual(details["amount_toman"], 5000000)  # type: ignore[index]
+        self.assertIsNone(extract_bill_details("12", "34"))
+
+    def test_corporate_id_and_operator_branches(self):
+        self.assertTrue(is_valid_corporate_id("10320000002"))
+        self.assertFalse(is_valid_corporate_id("10320000003"))
+        self.assertFalse(is_valid_corporate_id("103200000"))
+
+        self.assertEqual(detect_mobile_operator("09981234567"), "Shatel Mobile")
+        self.assertEqual(detect_mobile_operator("09991234567"), "SamanTel")
+        self.assertEqual(detect_mobile_operator("09321234567"), "Taliya")
+        self.assertEqual(detect_mobile_operator("09341234567"), "TKC")
+        self.assertIsNone(detect_mobile_operator("09100000000" if False else "09551234567"))
+
+        self.assertEqual(normalize_landline("02188888888", prefix="+98"), "+982188888888")
+        self.assertEqual(normalize_landline("02188888888", prefix="98"), "982188888888")
+        self.assertEqual(normalize_landline("02188888888", prefix="0098"), "00982188888888")
+        with self.assertRaises(ValueError):
+            normalize_landline("02188888888", prefix="bad")  # type: ignore[arg-type]
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.3.2] - 2026-12-11
+
+### Fixed
+- **Pydantic v2 Validation & JSON Deserialization (`parsikit/models.py`)**: Replaced deprecated/incompatible `core_schema.general_plain_validator_function(cls._validate_pydantic)` (which failed with `TypeError: PydanticValidationMixin._validate_pydantic() takes 2 positional arguments but 3 were given`) with `core_schema.no_info_plain_validator_function(cls._validate_pydantic)`, wrapped `json_schema` with `core_schema.no_info_after_validator_function(cls._validate_pydantic, core_schema.str_schema())` so `model_validate_json()` and `TypeAdapter.validate_json()` instantiate and validate domain models instead of returning raw `str`, and rejected non-string types cleanly in `_validate_pydantic`.
+- **Model vs. Functional Validator Parity (`parsikit/models.py`)**: Fixed `NationalCode`, `BankCard`, and `Sheba` to validate `self._raw` via `is_valid_national_code`, `is_valid_card_number`, and `is_valid_sheba` before relying on stripped characters, rejecting under-length codes (e.g. `"27"`) and trailing/embedded letters or symbols.
+- **Type-Safe `StringLikeMixin` Comparisons (`parsikit/models.py`)**: Returned `NotImplemented` for non-`(str, StringLikeMixin)` operands in `__eq__`, `__lt__`, `__le__`, `__gt__`, and `__ge__` so `PersianText("None") == None` evaluates to `False`.
+- **GUI Postal Code Arabic Digits (`parsikit/gui.py`)**: Fixed typo (`'89'` -> `'٨٩'`) in `_format_postal_code` digit translation table.
+- **Developer Output Formatting (`parsikit/dev.py`)**: Fixed non-empty dict opening brace (`{}` -> `{`) in `pretty_print()` and added `Has Persian Digits` row to `debug_text()`.
+- **Persian Text Processing (`parsikit/text.py`)**: Normalized Arabic `ي`/`ى`/`ك` and `یک‌صد` in `words_to_number()`, and restricted `_PREFIX_PATTERNS` and `_SUFFIX_PATTERNS` to horizontal whitespace so newlines are never converted into ZWNJs.
+- **Calendar & Relative Time Validation (`parsikit/datetime.py`)**: Enforced exact per-month day limits in `gregorian_to_jalali` and `jalali_to_gregorian` (accounting for Gregorian and Jalali leap years), and matched input `tzinfo` in `humanize_relative_time` when `reference=None`.
+- **Validator & Currency Edge Cases (`parsikit/validators.py`, `parsikit/currency.py`)**: Normalized Arabic `ي`/`ك` in `parse_plate()`, safely returned `None` for non-string inputs in `detect()`, imported `Any` for runtime `typing.get_type_hints()` compatibility on `add_tax_and_toll`, and rejected negative tax or interest rates.
+
+### Security
+- **FixedLine Exception Masking (`parsikit/models.py`)**: Masked invalid landline numbers in `FixedLine` `ValidationError` messages to prevent raw phone digits from leaking into logs or stack traces.
+
+### Added
+- **Pydantic v2 & v3.3.2 Test Coverage**: Added `tests/unit/test_pydantic.py` covering all seven domain models (`PersianText`, `NationalCode`, `MobileNumber`, `FixedLine`, `BankCard`, `Sheba`, `VehiclePlate`) across `BaseModel`, `TypeAdapter`, JSON roundtrips, JSON schema, type mismatches, and masked error messages, plus `tests/regression/test_v332_regressions.py`.
+
+### Documentation
+- **Four-Language Accuracy & Pydantic v2 Updates**: Updated English (`en`), Persian (`fa`), Dari (`fa-AF`), and Tajik (`tg`) READMEs and documentation pages to `3.3.2`, aligned `models.md` and `web_backends.md` examples with actual domain model methods/properties (`to_national()`, `to_international()`, `.bank`, `.clean`, `standardize()`, `strip_diacritics()`), and added `docs/development/RELEASE_AUDIT_3.3.2.md`.
+
+### Packaging
+- **Metadata & Source Distribution Sync**: Synchronized version `3.3.2` across `parsikit/__init__.py`, `pyproject.toml`, and `setup.py`, added explicit `license="MIT"` in `setup.py`, declared Python `3.10`–`3.13` classifiers and optional `[project.optional-dependencies] pydantic`, included `README.fa-AF.md` and `README.tg.md` in `MANIFEST.in`, explicitly excluded release archives (`*.zip`, `*.tar.gz`, `*.whl`) and caches (`.pytest_cache`, `.coverage`) from source distributions, and added `twine check` + Pydantic v2 checks to CI.
+
+---
+
 ## [3.3.1] - 2026-10-10
 
 ### Fixed

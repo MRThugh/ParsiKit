@@ -627,7 +627,7 @@ def extract_bill_details(bill_id: str, pay_id: str) -> BillDetails | None:
 
 def parse_plate(plate_str: str) -> PlateDetails | None:
     """Parse an Iranian National Vehicle Plate (پلاک ملی) and extract details."""
-    _TO_ENGLISH_LOCAL = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+    _TO_ENGLISH_LOCAL = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩يك", "01234567890123456789یک")
     s = str(plate_str).translate(_TO_ENGLISH_LOCAL).strip()
     s = s.replace("ایران", "").replace("-", "").replace(" ", "")
     
@@ -686,7 +686,7 @@ def detect(text: str) -> str | None:
     :return: Label string ('mobile_number', 'national_code', 'bank_card', 'sheba', 
              'email', 'url', 'ip') or None if undetected.
     """
-    if not text:
+    if not text or not isinstance(text, str):
         return None
 
     clean_text = text.strip()

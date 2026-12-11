@@ -128,3 +128,24 @@ print(plate.province_code)  # '۶۸'
 print(plate.category)       # 'شخصی'
 print(plate.formatted)      # '۱۲ ب ۳۴۵ - ایران ۶۸'
 ```
+
+---
+
+## ۸. یکپارچه‌سازی بومی با Pydantic v2 و JSON
+
+مدل‌های پارسی‌کیت پروتکل `__get_pydantic_core_schema__` را پیاده‌سازی کرده‌اند و هم در اعتبارسنجی مستقیم پایتون و هم در تبدیل JSON (`model_validate_json` و `model_dump_json`) بدون خطا عمل می‌کنند:
+
+```python
+from pydantic import BaseModel
+import parsikit
+
+class UserProfileSchema(BaseModel):
+    name: parsikit.PersianText
+    national_code: parsikit.NationalCode
+    phone: parsikit.MobileNumber
+    card: parsikit.BankCard
+
+raw_json = '{"name": "علی", "national_code": "7730123452", "phone": "09123456789", "card": "6037991122334455"}'
+profile = UserProfileSchema.model_validate_json(raw_json)
+print(profile.model_dump_json())
+```

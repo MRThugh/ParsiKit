@@ -22,7 +22,7 @@ Yes. Global configurations and the internal cache use Python's re-entrant locks 
 ---
 
 ### 5. Does ParsiKit expose sensitive customer data in logs?
-No. In v3.3.1, exceptions like `InvalidCardNumberError` sanitize messages, and all domain models provide a `.masked` property for safe logging and administration dashboards.
+No. Since v3.3.1 (and continuing in v3.3.2), exceptions like `InvalidCardNumberError` sanitize messages, and all domain models provide a `.masked` property for safe logging and administration dashboards.
 
 ---
 

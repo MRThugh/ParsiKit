@@ -37,7 +37,7 @@ def _format_card_number(val: str) -> str:
 
 
 def _format_postal_code(val: str) -> str:
-    _TO_ENGLISH = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧89", "01234567890123456789")
+    _TO_ENGLISH = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
     clean = "".join(c for c in str(val).translate(_TO_ENGLISH) if c.isdigit())
     clean = clean[:10]
     if len(clean) <= 5:
