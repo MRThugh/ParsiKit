@@ -11,13 +11,13 @@
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Author](https://img.shields.io/badge/author-Ali%20Kamrani-purple.svg)](https://github.com/MRThugh)
-[![Version](https://img.shields.io/badge/version-3.3.2-blue.svg)](https://github.com/MRThugh/ParsiKit)
+[![Version](https://img.shields.io/badge/version-3.3.3-blue.svg)](https://github.com/MRThugh/ParsiKit)
 [![English README](https://img.shields.io/badge/lang-English-blue)](README.md)
 [![Persian README](https://img.shields.io/badge/lang-فارسی-green)](README.fa.md)
 [![Dari README](https://img.shields.io/badge/lang-دری-emerald)](README.fa-AF.md)
 [![Tajik README](https://img.shields.io/badge/lang-Тоҷикӣ-indigo)](README.tg.md)
 
-**A production-grade, highly performant, and pure Python software infrastructure for Persian text processing, validation, financial calculations, calendar conversions, graphical text reshaping, developer diagnostics, and sensitive data security.**
+**A production-grade, highly performant, and pure Python software infrastructure for multi-country calendar intelligence, universal Iranian entity extraction, Persian text processing, validation, financial calculations, graphical text reshaping, developer diagnostics, and sensitive data security.**
 
 </div>
 
@@ -38,11 +38,18 @@ Full Documentation Hub: **[docs/README.md](docs/README.md)**
 
 **ParsiKit** (imported as `parsikit`) is a robust, zero-dependency Python library designed as a full-scale infrastructure for Persian language applications.
 
-With the release of **v3.3.2**, ParsiKit strengthens Pydantic v2 compatibility (both Python and JSON validation/serialization across all domain models), hardens date bounds, Unicode handling, and type validation, and maintains its full developer utility, text-cleansing, and security-centric suite. Alongside its unified procedural API and rich **Object-Oriented Domain Model**, ParsiKit provides Persian-aware formatting, visual alignment helpers, text diagnostics, smart classifiers, and sensitive data masking tools designed to make Persian software development reliable, clean, and secure.
+With **v3.3.3**, ParsiKit introduces two major pure-Python, zero-dependency subsystems while preserving 100% backward compatibility across every legacy API:
+
+1. **Modular Multi-Country Calendar Engine (`parsikit.calendar`)**: Independently configurable country profiles for **Iran (`IR`)**, **Afghanistan (`AF`)**, and **Tajikistan (`TJ`)** with distinct civil calendars (`iranian_solar_hijri`, `afghan_solar_hijri`, `gregorian`), Islamic lunar estimates (`islamic_lunar`), astronomical equinox math, recurrence rules, explicit distinction between `official` yearly overrides and `estimated` dates, `O(1)` per-year indexed lookup cached via `ThreadSafeLRUCache`, and 5-locale formatting (`en`, `fa-IR`, `fa-AF`, `ps-AF`, `tg-TJ`).
+2. **Universal Iranian Data Extractor (`parsikit.extraction`)**: Context-aware extraction via `extract_iranian_data(...)` across 9 entity types (`mobile`, `landline`, `national_code`, `corporate_id`, `bank_card`, `sheba`, `postal_code`, `vehicle_plate`, `bill`) with exact `start`/`end` character offsets (`text[start:end] == raw_value`), Persian/Arabic/English digit support, overlap suppression, optional masking, and zero silent PII logging.
 
 ---
 
-## 🚀 Key Architectural Pillars in v3.3.2
+## 🚀 Key Architectural Pillars in v3.3.3
+
+### 0. Multi-Country Calendar Engine & Data Extraction (`parsikit.calendar`, `parsikit.extraction`)
+* **Country Profiles & Civil Calendars**: `CalendarEngine("IR")` (Iranian Solar Hijri, Saturday–Friday week), `CalendarEngine("AF")` (Afghan Solar Hijri with Pashto/Dari month names & `afghan_mode` astronomical option, Saturday–Friday week), and `CalendarEngine("TJ")` (Gregorian Tajik civil calendar with Monday–Sunday week). See [Calendar Engine API](docs/en/api/calendar.md) and [Calendar Tutorial](docs/en/tutorials/calendar.md).
+* **Universal Entity Extraction**: Extract, validate, normalize, deduplicate, and optionally mask structured Iranian identifiers directly from raw Persian/English text with exact character spans. See [Extraction API](docs/en/api/extraction.md).
 
 ### 1. Unified Configuration & Thread-Safe Caching (`parsikit.config`, `parsikit.cache`)
 * **Thread-Safe Caching**: Highly repetitive and CPU-bound operations (such as converting large digits to words or parsing database dates) are optimized with an internal thread-safe LRU-like cache.
@@ -351,10 +358,37 @@ print(parsikit.mask_email("kamrani.exe@gmail.com"))
 
 ---
 
-### 5. Calendar conversions, Fintech, Reshapers & Old Modules
-All standard tools from previous versions remain completely supported.
+### 5. Multi-Country Calendar Engine, Data Extraction, Fintech, Reshapers & Legacy APIs
+All standard tools from previous versions remain completely supported alongside the new `v3.3.3` subsystems.
 
-#### Astronomical Shamsi Calendar & Time Humanizer
+#### Multi-Country Modular Calendar Engine (`parsikit.calendar`)
+```python
+from parsikit import CalendarEngine
+
+ir = CalendarEngine("IR")
+af = CalendarEngine("AF")
+tj = CalendarEngine("TJ")
+
+print(ir.format_date(1404, 1, 1, pattern="DD MMMM YYYY"))  # "۰۱ فروردین ۱۴۰۴"
+print(af.format_date(1404, 1, 1, locale="ps-AF", pattern="DD MMMM YYYY"))  # "۰۱ وری ۱۴۰۴"
+print(tj.format_date(2025, 3, 21, pattern="DD MMMM YYYY"))  # "21 Март 2025"
+
+print(ir.is_holiday(1404, 1, 1))       # True (Nowruz, O(1) indexed lookup)
+print(ir.count_workdays((1404, 1, 1), (1404, 1, 31)))
+```
+
+#### Universal Iranian Data Extractor (`parsikit.extraction`)
+```python
+from parsikit import extract_iranian_data
+
+text = "تماس: ۰۹۱۲۳۴۵۶۷۸۹ | کد ملی: 7730123452 | شبا: IR062960000000100324200001"
+matches = extract_iranian_data(text, mask=True)
+for m in matches:
+    assert text[m.start:m.end] == m.raw_value
+    print(m.type, m.normalized_value, m.masked_value)
+```
+
+#### Legacy Astronomical Shamsi Calendar & Time Humanizer (Fully Preserved)
 ```python
 import parsikit
 import datetime

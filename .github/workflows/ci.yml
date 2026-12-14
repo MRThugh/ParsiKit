@@ -57,10 +57,42 @@ jobs:
         python -m build
         python -m twine check dist/*
 
-    - name: Test clean wheel installation and import
+    - name: Test clean wheel installation and packaged resources
       run: |
         python -m pip install --force-reinstall dist/*.whl
-        python -c "import parsikit; print('Installed ParsiKit version:', parsikit.__version__)"
+        python -c "
+        import zipfile, pathlib, sys
+        whl = next(pathlib.Path('dist').glob('*.whl'))
+        with zipfile.ZipFile(whl) as zf:
+            names = set(zf.namelist())
+        required = {
+            'parsikit/calendar/datasets/schema.json',
+            'parsikit/calendar/datasets/iran/events.json',
+            'parsikit/calendar/datasets/iran/overrides.json',
+            'parsikit/calendar/datasets/afghanistan/events.json',
+            'parsikit/calendar/datasets/afghanistan/overrides.json',
+            'parsikit/calendar/datasets/tajikistan/events.json',
+            'parsikit/calendar/datasets/tajikistan/overrides.json',
+            'parsikit/calendar/datasets/tajikistan/workdays.json',
+            'parsikit/calendar/locales/en.json',
+            'parsikit/calendar/locales/fa_IR.json',
+            'parsikit/calendar/locales/fa_AF.json',
+            'parsikit/calendar/locales/ps_AF.json',
+            'parsikit/calendar/locales/tg_TJ.json',
+        }
+        missing = required - names
+        assert not missing, f'Missing packaged JSON resources in wheel: {missing}'
+        print('Verified all calendar JSON datasets and locales inside built wheel.')
+        "
+        cd /tmp && python -c "
+        import parsikit
+        from parsikit import CalendarEngine, extract_iranian_data
+        print('Installed ParsiKit version:', parsikit.__version__)
+        ir = CalendarEngine('IR')
+        assert ir.validate_datasets(raise_on_error=True).is_valid
+        assert len(ir.get_holidays(1404)) > 0
+        assert len(extract_iranian_data('موبایل: 09123456789')) == 1
+        "
 
     - name: Run four-language documentation integrity validation
       run: |

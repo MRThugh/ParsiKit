@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "country": "TJ",
+  "calendar_system": "gregorian",
+  "workdays": [
+    {
+      "id": "tj.workday.2026.01_02_rest",
+      "country": "TJ",
+      "year": 2026,
+      "month": 1,
+      "day": 2,
+      "is_non_working_day": true,
+      "transferred_from": "2026-01-10",
+      "source": "Government of the Republic of Tajikistan Resolution on Transfer of Rest Days in 2026 (mmih.tj)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=171491",
+      "notes": "Friday 2026-01-02 declared a non-working rest day; working day transferred to Saturday 2026-01-10."
+    },
+    {
+      "id": "tj.workday.2026.01_10_work",
+      "country": "TJ",
+      "year": 2026,
+      "month": 1,
+      "day": 10,
+      "is_non_working_day": false,
+      "transferred_to": "2026-01-02",
+      "source": "Government of the Republic of Tajikistan Resolution on Transfer of Rest Days in 2026 (mmih.tj)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=171491",
+      "notes": "Saturday 2026-01-10 declared an ordinary working day in exchange for Friday 2026-01-02."
+    },
+    {
+      "id": "tj.workday.2026.03_14_work",
+      "country": "TJ",
+      "year": 2026,
+      "month": 3,
+      "day": 14,
+      "is_non_working_day": false,
+      "transferred_to": "2026-03-27",
+      "source": "Government of the Republic of Tajikistan Resolution on Transfer of Rest Days in 2026 (mmih.tj)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=171491",
+      "notes": "Saturday 2026-03-14 declared an ordinary working day in exchange for Friday 2026-03-27."
+    },
+    {
+      "id": "tj.workday.2026.03_27_rest",
+      "country": "TJ",
+      "year": 2026,
+      "month": 3,
+      "day": 27,
+      "is_non_working_day": true,
+      "transferred_from": "2026-03-14",
+      "source": "Government of the Republic of Tajikistan Resolution on Transfer of Rest Days in 2026 (mmih.tj)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=171491",
+      "notes": "Friday 2026-03-27 declared a non-working rest day; working day transferred to Saturday 2026-03-14."
+    }
+  ]
+}

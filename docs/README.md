@@ -1,6 +1,6 @@
 # ParsiKit Documentation Hub / هاب مستندات پارسی‌کیت / Маркази ҳуҷҷатгузорӣ
 
-Welcome to the documentation for **ParsiKit** (v3.3.2), a pure Python library for Persian and regional data infrastructure, created and maintained by **Ali Kamrani (MRThugh)**.
+Welcome to the documentation for **ParsiKit** (v3.3.3), a pure Python library for Persian and regional data infrastructure, created and maintained by **Ali Kamrani (MRThugh)**.
 
 ---
 
@@ -27,6 +27,9 @@ Welcome to the documentation for **ParsiKit** (v3.3.2), a pure Python library fo
 | **Overview & Index** | [مستندات اصلی](fa/index.md) | [مستندات اصلی](fa-AF/index.md) | [Саҳифаи асосӣ](tg/index.md) | [Overview](en/index.md) |
 | **Installation** | [نصب و راه‌اندازی](fa/installation.md) | [نصب و عیارسازی](fa-AF/installation.md) | [Насб ва танзим](tg/installation.md) | [Installation Guide](en/installation.md) |
 | **Quickstart** | [شروع سریع](fa/quickstart.md) | [شروع سریع](fa-AF/quickstart.md) | [Оғози фаврӣ](tg/quickstart.md) | [Quickstart Guide](en/quickstart.md) |
+| **Multi-Country Calendar Engine** | [موتور تقویم چندکشوری](fa/tutorials/calendar.md) | [موتور تقویم چندکشوری](fa-AF/tutorials/calendar.md) | [Муҳаррики тақвим](tg/tutorials/calendar.md) | [Calendar Engine](en/tutorials/calendar.md) |
+| **Calendar API** | [مرجع تقویم ماژولار](fa/api/calendar.md) | [مرجع تقویم ماژولار](fa-AF/api/calendar.md) | [API тақвими модулӣ](tg/api/calendar.md) | [Calendar API](en/api/calendar.md) |
+| **Iranian Data Extraction** | [استخراج جامع داده‌ها](fa/api/extraction.md) | [استخراج جامع داده‌ها](fa-AF/api/extraction.md) | [Истихроҷи додаҳо](tg/api/extraction.md) | [Extraction API](en/api/extraction.md) |
 | **Text Processing** | [پردازش متن و نیم‌فاصله](fa/tutorials/text_processing.md) | [پروسس متن و نیم‌فاصله](fa-AF/tutorials/text_processing.md) | [Коркарди матн ва нимафосила](tg/tutorials/text_processing.md) | [Text Processing](en/tutorials/text_processing.md) |
 | **Validation Systems** | [اعتبارسنجی کد ملی، کارت، شبا](fa/tutorials/validation.md) | [اعتبارسنجی کودها و کارت‌ها](fa-AF/tutorials/validation.md) | [Санҷиши эътибори додаҳо](tg/tutorials/validation.md) | [Validation Systems](en/tutorials/validation.md) |
 | **Numbers & Currency** | [اعداد، تومان و ریال](fa/tutorials/numbers_and_currency.md) | [ارقام و محاسبات مالی](fa-AF/tutorials/numbers_and_currency.md) | [Рақамҳо ва амалиёти молиявӣ](tg/tutorials/numbers_and_currency.md) | [Numbers & Currency](en/tutorials/numbers_and_currency.md) |

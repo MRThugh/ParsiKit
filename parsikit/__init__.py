@@ -50,7 +50,30 @@ from .dev import (
     setup_logging, pformat, persian_fstring
 )
 
-__version__ = "3.3.2"
+# Calendar Engine (v3.3.3)
+from parsikit.calendar import (
+    CalendarDate,
+    CalendarEngine,
+    CalendarMonthGrid,
+    DatasetValidationReport,
+    DaySummary,
+    EventCategory,
+    EventOccurrence,
+    EventStatus,
+    MonthInfo,
+    MonthView,
+    WeekDayInfo,
+    YearInfo,
+)
+
+# Universal Iranian Data Extraction (v3.3.3)
+from parsikit.extraction import (
+    ExtractedMatch,
+    IranianEntityType,
+    extract_iranian_data,
+)
+
+__version__ = "3.3.3"
 __all__ = [
     "__version__",
     # global config & exceptions
@@ -166,4 +189,23 @@ __all__ = [
     "setup_logging",
     "pformat",
     "persian_fstring",
+
+    # calendar engine
+    "CalendarEngine",
+    "CalendarDate",
+    "CalendarMonthGrid",
+    "DatasetValidationReport",
+    "DaySummary",
+    "EventCategory",
+    "EventOccurrence",
+    "EventStatus",
+    "MonthInfo",
+    "MonthView",
+    "WeekDayInfo",
+    "YearInfo",
+
+    # extraction
+    "extract_iranian_data",
+    "ExtractedMatch",
+    "IranianEntityType",
 ]

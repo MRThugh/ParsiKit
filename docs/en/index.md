@@ -1,13 +1,15 @@
-# ParsiKit Official Documentation (v3.3.2)
+# ParsiKit Official Documentation (v3.3.3)
 
 Welcome to the official documentation for **ParsiKit**!  
-Created and maintained by **Ali Kamrani (MRThugh)**, ParsiKit is a pure Python software infrastructure library designed for Persian data standardization, validation algorithms, financial computations, astronomical Jalali calendar transformations, graphical font reshaping, developer diagnostics, and sensitive data protection.
+Created and maintained by **Ali Kamrani (MRThugh)**, ParsiKit is a pure Python software infrastructure library designed for Persian and regional data standardization, validation algorithms, financial computations, multi-country calendar infrastructure, structured data extraction, graphical font reshaping, developer diagnostics, and sensitive data protection.
 
 ---
 
 ## What is ParsiKit?
 
-ParsiKit solves standard challenges encountered when handling Persian text and Iranian data in Python:
+ParsiKit solves standard challenges encountered when handling Persian text and regional data in Python:
+- **Multi-Country Calendar Engine (`parsikit.calendar`)**: Supports Iran (`IR`), Afghanistan (`AF`), and Tajikistan (`TJ`) with country-specific civil calendar systems (`iranian_solar_hijri`, `afghan_solar_hijri`, `gregorian`), astronomical equinox precision, official yearly overrides, O(1) indexed event queries, and decoupled localization.
+- **Universal Iranian Data Extractor (`parsikit.extraction`)**: Extracts mobiles, landlines, national codes, corporate IDs, bank cards, Sheba IBANs, postal codes, vehicle plates, and utility bills from unstructured text with exact offsets and masking.
 - **Text & Typography Standardization**: Converts Arabic letters (ي/ك/ة) to standard Persian glyphs, correctly positions Zero-Width Non-Joiners (ZWNJ) for prefixes (`می‌`) and suffixes (`‌ها`), eliminates redundant whitespace, and strips diacritics.
 - **Official National Validations**: Checks mathematical checksum algorithms for Iranian National Codes (modulo 11), 16-digit debit/credit card numbers (Luhn check), Sheba IBANs (ISO 7064 Mod 97-10), mobile phones, fixed landlines, corporate IDs, postal codes, bills, and vehicle plates.
 - **Numbers & Currencies**: Translates numerals between Persian, Arabic, and Latin scripts, converts huge numbers into Persian words, performs Rial and Toman conversions, computes VAT, and calculates loan installments.
@@ -32,6 +34,7 @@ ParsiKit solves standard challenges encountered when handling Persian text and I
 - 🚀 **[Installation](installation.md)** — Install via pip or from source.
 - ⚡ **[Quickstart](quickstart.md)** — Practical examples in 5 minutes.
 - 📚 **Step-by-Step Tutorials:**
+  - [Multi-Country Calendar Engine & Extraction](tutorials/calendar.md)
   - [Text Processing & ZWNJ](tutorials/text_processing.md)
   - [Validation & Checksums](tutorials/validation.md)
   - [Numbers & Financial Operations](tutorials/numbers_and_currency.md)

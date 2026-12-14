@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.3.3] - 2026-12-14
+
+### Added
+- **Modular Multi-Country Calendar Engine (`parsikit.calendar`)**:
+  - Independent pure-Python architecture separating calendar math (`core`, `systems`), country profiles (`IR`, `AF`, `TJ`), recurrence generation (`fixed_date`, `date_range`, `nth_weekday`, `gregorian_fixed`, `solar_hijri_fixed`, `one_time`, `cross_calendar`, `lunar_estimated`), official yearly overrides, O(1) indexed lookup (`YearEventIndex` backed by `ThreadSafeLRUCache`), and 5-locale localization (`en`, `fa-IR`, `fa-AF`, `ps-AF`, `tg-TJ`).
+  - Astronomical Iranian Solar Hijri year-boundary math (`52.5° E` Tehran apparent solar noon via Jean Meeus Ch. 27 + Espenak & Meeus Delta-T), cross-verified across `1300–1500 SH` against University of Tehran Calendar Center and Borkowski (1996).
+  - Afghan Solar Hijri calendar supporting `"standard"`, `"kabul_astronomical"` (`69.1833° E`), and `"arithmetic_33"` modes with Dari and Pashto localization.
+  - Tajikistan Gregorian civil calendar with Monday-start weeks, Saturday/Sunday weekends, working vs. non-working official holiday distinction, and Council of Ulema lunar holiday overrides.
+  - Strict dataset schema validation (`JsonEventRepository.validate_all_datasets`) and `importlib.resources` resource loading.
+- **Universal Iranian Data Extractor (`parsikit.extraction`)**:
+  - `extract_iranian_data()` supporting 9 Iranian entity types (`mobile`, `landline`, `national_code`, `corporate_id`, `bank_card`, `sheba`, `postal_code`, `vehicle_plate`, `bill`) across Persian, Arabic-Indic, and English digits with exact `start`/`end` offsets, overlap suppression, deduplication, masking, and zero silent PII logging.
+- **Tests, Benchmarks & Four-Language Docs**:
+  - Added calendar system, engine/dataset, extraction, and v3.3.3 integration test suites, reproducible `benchmarks/calendar_benchmark.py`, `examples/calendar_and_extraction_demo.py`, and updated `en`, `fa`, `fa-AF`, and `tg` documentation (`100` localized pages).
+
+### Compatibility
+- Preserved 100% backward compatibility with all existing public APIs, including `parsikit.datetime` and all exports from `parsikit.__init__`.
+
+---
+
 ## [3.3.2] - 2026-12-11
 
 ### Fixed

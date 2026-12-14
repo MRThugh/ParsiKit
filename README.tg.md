@@ -12,7 +12,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Author](https://img.shields.io/badge/author-Ali%20Kamrani-purple.svg)](https://github.com/MRThugh)
-[![Version](https://img.shields.io/badge/version-3.3.2-blue.svg)](https://github.com/MRThugh/ParsiKit)
+[![Version](https://img.shields.io/badge/version-3.3.3-blue.svg)](https://github.com/MRThugh/ParsiKit)
 [![Official Website](https://img.shields.io/badge/сомона-parsikit-teal.svg)](https://mrthugh.github.io/parsikit-website/)
 
 ---
@@ -50,11 +50,18 @@
 
 Китобхонаи **ParsiKit** (дар барномаҳо ба сурати `parsikit` ворид карда мешавад) як абзори мукаммал ва бидуни вобастагиҳои беруна (Zero-Dependency) мебошад, ки барои ҳалли тамоми мушкилоти кор бо додаҳо ва матнҳо дар забони барномасозии Python сохта шудааст.
 
-Дар версияи **v3.3.2**, ParsiKit бо таҳкими ҳамоҳангӣ бо Pydantic v2 (ҳангоми санҷиши Python ва JSON барои ҳамаи моделҳо), дақиқсозии санҷиши санаҳо ва Юникод ба як **зерсохтори боз ҳам устувортар ва ҳамаҷонибаи барномасозӣ** табдил ёфтааст. Дар канори меъмории объекти нигаронидашуда (OOP) ва интерфейси муттаҳид, абзорҳои пешрафтаи ташхиси хатогиҳои матнӣ, қолаббандии мутобиқ ба паҳнои воқеии визуалӣ, абзорҳои амниятӣ (ниқоббандии иттилооти маҳрамона) ва шинохти худкори навъи додаҳо дастрас мебошанд.
+Дар версияи **v3.3.3**, ParsiKit бо нигоҳ доштани мутобиқати пурра бо тамоми интерфейсҳои пешина ду зерсистемаи нави холиси Python ва бидуни вобастагиҳои берунаро пешниҳод мекунад:
+
+1. **Муҳаррики модулии тақвими бисёркишварӣ (`parsikit.calendar`)**: Профилҳои мустақил барои **Эрон (`IR`)**, **Афғонистон (`AF`)** ва **Тоҷикистон (`TJ`)** бо тақвимҳои расмии алоҳида (`iranian_solar_hijri`, `afghan_solar_hijri` ва `gregorian`), тақвими тахминии қамарӣ (`islamic_lunar`), ҳисоби астрономии эътидоли баҳорӣ, ҷудосозии рӯйдодҳои `official` аз `estimated`, ҷустуҷӯи `O(1)` бо кэши `ThreadSafeLRUCache` ва маҳаллисозӣ барои 5 забон (`en`, `fa-IR`, `fa-AF`, `ps-AF`, `tg-TJ`).
+2. **Истихроҷгари ягонаи додаҳои эронӣ (`parsikit.extraction`)**: Истихроҷи 9 навъи маълумот (`mobile`, `landline`, `national_code`, `corporate_id`, `bank_card`, `sheba`, `postal_code`, `vehicle_plate`, `bill`) аз матни озод бо фосилаҳои дақиқи `start`/`end`, дастгирии рақамҳои форсӣ/арабӣ/лотинӣ, бартараф кардани такрорҳо ва ниқоббандии ихтиёрӣ бидуни сабти иттилооти маҳрамона дар логҳо.
 
 ---
 
-## 🚀 Сутунҳои асосии меъморӣ дар версияи v3.3.2
+## 🚀 Сутунҳои асосии меъморӣ дар версияи v3.3.3
+
+### 0. Муҳаррики тақвими бисёркишварӣ ва истихроҷи додаҳо (`parsikit.calendar`, `parsikit.extraction`)
+* **Профилҳои расмии Тоҷикистон, Эрон ва Афғонистон**: Тақвими милодии тоҷикӣ (`TJ`, оғози ҳафта Душанбе), тақвими шамсии эронӣ (`IR`) ва тақвими шамсии афғонӣ (`AF` бо забонҳои дарӣ ва пашту). Ба [Маълумотномаи тақвим](docs/tg/api/calendar.md) ва [Дастури тақвим](docs/tg/tutorials/calendar.md) нигаред.
+* **Истихроҷи сохторёфта аз матн**: Дарёфт, санҷиш ва ниқоббандии шиносаҳо бо кафолати `text[start:end] == raw_value`. Ба [Маълумотномаи истихроҷ](docs/tg/api/extraction.md) нигаред.
 
 ### 1. Танзимоти саросарӣ ва нигаҳдории муваққатӣ (Кэш / Cache) бо амнияти бисёрриштагӣ (`parsikit.config` ва `parsikit.cache`)
 * **Кэши зудамал ва бехатар**: Амалиёти вазнин ва такроршаванда (монанди табдили рақамҳои бузург ба калимаҳо ё ҳисобҳои тақвимӣ) бо механизми дохилии амни LRU (`ThreadSafeLRUCache`) суръат бахшида мешаванд.
@@ -282,9 +289,31 @@ print(parsikit.mask_email("kamrani.exe@gmail.com"))
 
 ---
 
-### 5. Тақвими шамсӣ ва вақти нисбӣ
+### 5. Муҳаррики тақвими бисёркишварӣ, истихроҷи додаҳо ва тақвими шамсӣ
 
-#### Табдили санаи милодӣ ба шамсӣ
+#### Муҳаррики модулии тақвими бисёркишварӣ (`parsikit.calendar`)
+```python
+from parsikit import CalendarEngine
+
+tj = CalendarEngine("TJ")
+ir = CalendarEngine("IR")
+af = CalendarEngine("AF")
+
+print(tj.format_date(2025, 3, 21, pattern="DD MMMM YYYY"))  # "21 Март 2025"
+print(tj.get_holidays(2025)[:2])
+print(tj.count_workdays((2025, 3, 20), (2025, 3, 25)))
+```
+
+#### Истихроҷгари ягонаи додаҳои эронӣ (`parsikit.extraction`)
+```python
+from parsikit import extract_iranian_data
+
+text = "تماس: ۰۹۱۲۳۴۵۶۷۸۹ | شبا: IR062960000000100324200001"
+for m in extract_iranian_data(text, mask=True):
+    print(m.type, m.normalized_value, m.masked_value)
+```
+
+#### Табдили санаи милодӣ ба шамсӣ (мутобиқати пурра бо версияҳои пешина)
 ```python
 import parsikit
 import datetime

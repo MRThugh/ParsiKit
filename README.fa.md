@@ -12,7 +12,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Author](https://img.shields.io/badge/author-Ali%20Kamrani-purple.svg)](https://github.com/MRThugh)
-[![Version](https://img.shields.io/badge/version-3.3.2-blue.svg)](https://github.com/MRThugh/ParsiKit)
+[![Version](https://img.shields.io/badge/version-3.3.3-blue.svg)](https://github.com/MRThugh/ParsiKit)
 [![Official Website](https://img.shields.io/badge/وبسایت-parsikit-teal.svg)](https://mrthugh.github.io/parsikit-website/)
 
 ---
@@ -50,11 +50,18 @@
 
 کتابخانه‌ی **ParsiKit** (که در کدهایتان به صورت `parsikit` ایمپورت می‌کنید) یک ابزار همه‌فن‌حریف و بدون هیچ وابستگی خارجی (Zero-Dependency) است که طراحی شده تا تمام چالش‌های کار با داده‌های فارسی در برنامه‌نویسی پایتون را حل کند.
 
-در نسخه **v3.3.2**، پارسی‌کیت با رفع مشکلات یکپارچه‌سازی Pydantic v2 (در اعتبارسنجی پایتون و JSON و سریال‌سازی تمام مدل‌ها)، سخت‌گیری بیشتر روی محدوده‌های تاریخ و یونیکد، و حفظ کامل زیرساخت برنامه‌نویسی همه‌جانبه، پایداری بالاتری ارائه می‌دهد. علاوه بر معماری شیءگرا و یکپارچه، ابزارهای پیشرفته عیب‌یابی متن، فرمت‌دهی هوشمند و سازگار با تراز بصری فارسی، ابزارهای امنیتی (ماسک کردن اطلاعات) و تشخیص خودکار نوع داده‌ها در دسترس است تا بتوانید کدهای تمیزتر، امن‌تر و حرفه‌ای‌تری بنویسید.
+در نسخه **v3.3.3**، پارسی‌کیت با حفظ کامل سازگاری با نسخه‌های پیشین، دو زیرسیستم اصلی و بدون وابستگی خارجی را معرفی می‌کند:
+
+1. **موتور ماژولار تقویم چندکشوری (`parsikit.calendar`)**: پشتیبانی از پروفایل‌های مستقل **ایران (`IR`)**، **افغانستان (`AF`)** و **تاجیکستان (`TJ`)** با تقویم‌های رسمی مجزا (`iranian_solar_hijri`، `afghan_solar_hijri` و `gregorian`)، محاسبه قمری برآوردی (`islamic_lunar`)، اعتدال بهاری نجومی، قوانین تکرار رویداد، تفکیک شفاف وضعیت `official` از `estimated`، جست‌وجوی `O(1)` کش‌شده با `ThreadSafeLRUCache` و بومی‌سازی در ۵ زبان/لهجه (`en`، `fa-IR`، `fa-AF`، `ps-AF`، `tg-TJ`).
+2. **استخراج‌گر جامع داده‌های ایرانی (`parsikit.extraction`)**: استخراج معتبر ۹ نوع داده ایرانی (`mobile`، `landline`، `national_code`، `corporate_id`، `bank_card`، `sheba`، `postal_code`، `vehicle_plate`، `bill`) از متن آزاد با مختصات دقیق `start`/`end`، پشتیبانی از ارقام فارسی/عربی/انگلیسی، حذف هم‌پوشانی، ماسک کردن اختیاری و بدون لاگ‌کردن داده‌های حساس.
 
 ---
 
-## 🚀 ستون‌های اصلی پارسی‌کیت در نسخه v3.3.2
+## 🚀 ستون‌های اصلی پارسی‌کیت در نسخه v3.3.3
+
+### ۰. موتور تقویم چندکشوری و استخراج داده‌های ایرانی (`parsikit.calendar` و `parsikit.extraction`)
+* **پروفایل‌های کشوری و تعطیلات رسمی**: کار با تقویم رسمی ایران، افغانستان (فارسی دری و پشتو با حالت نجومی کابل) و تاجیکستان (تقویم مدنی میلادی تاجیکی) همراه با محاسبه روزهای کاری. مطالعه بیشتر در [مرجع موتور تقویم](docs/fa/api/calendar.md) و [آموزش تقویم](docs/fa/tutorials/calendar.md).
+* **استخراج دقیق موجودیت‌ها**: استخراج، اعتبارسنجی و نرمال‌سازی اطلاعات از متن خام با تضمین `text[start:end] == raw_value`. مطالعه بیشتر در [مرجع استخراج داده](docs/fa/api/extraction.md).
 
 ### ۱. تنظیمات سراسری و کش سریع (`parsikit.config` و `parsikit.cache`)
 * **کش سریع و امن**: کارهای سنگین پردازشی (مثل تبدیل رقم‌های خیلی بزرگ به حروف فارسی یا محاسبات تاریخی) به صورت خودکار با یک سیستم کش روان و امن (Thread-safe) بهینه‌سازی می‌شوند تا سرعت برنامه‌تان به حداکثر برسد.
@@ -362,10 +369,36 @@ print(parsikit.mask_email("kamrani.exe@gmail.com"))
 
 ---
 
-### ۵. مبدل تقویم، ابزارهای مالی، مرتب‌سازی و ری‌شیپر (قابلیت‌های پایدار)
-تمام قابلیت‌های قدرتمند نسخه‌های قبلی همچنان با همان ثبات و بدون هیچ تغییری پشتیبانی می‌شوند.
+### ۵. موتور تقویم چندکشوری، استخراج داده، مبدل تقویم، ابزارهای مالی و ری‌شیپر
+تمام قابلیت‌های نسخه‌های قبلی بدون هیچ تغییری پشتیبانی می‌شوند و ابزارهای جدید **v3.3.3** نیز در دسترس هستند.
 
-#### مبدل تقویم جلالی و زمان انسان‌پسند
+#### موتور ماژولار تقویم چندکشوری (`parsikit.calendar`)
+```python
+from parsikit import CalendarEngine
+
+ir = CalendarEngine("IR")
+af = CalendarEngine("AF")
+tj = CalendarEngine("TJ")
+
+print(ir.format_date(1404, 1, 1, pattern="DD MMMM YYYY"))  # "۰۱ فروردین ۱۴۰۴"
+print(af.format_date(1404, 1, 1, locale="ps-AF", pattern="DD MMMM YYYY"))  # "۰۱ وری ۱۴۰۴"
+print(tj.format_date(2025, 3, 21, pattern="DD MMMM YYYY"))  # "21 Март 2025"
+
+print(ir.is_holiday(1404, 1, 1))
+print(ir.count_workdays((1404, 1, 1), (1404, 1, 31)))
+```
+
+#### استخراج‌گر جامع داده‌های ایرانی (`parsikit.extraction`)
+```python
+from parsikit import extract_iranian_data
+
+text = "تماس: ۰۹۱۲۳۴۵۶۷۸۹ | کد ملی: 7730123452 | شبا: IR062960000000100324200001"
+for m in extract_iranian_data(text, mask=True):
+    assert text[m.start:m.end] == m.raw_value
+    print(m.type, m.normalized_value, m.masked_value)
+```
+
+#### مبدل تقویم جلالی و زمان انسان‌پسند (سازگاری کامل با نسخه‌های قبلی)
 ```python
 import parsikit
 import datetime

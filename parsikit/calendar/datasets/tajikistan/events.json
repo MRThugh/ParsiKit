@@ -1,0 +1,2771 @@
+{
+  "schema_version": "1.0.0",
+  "country": "TJ",
+  "calendar_system": "gregorian",
+  "events": [
+    {
+      "id": "tj.new_year",
+      "country": "TJ",
+      "title": "New Year's Day",
+      "localized_titles": {
+        "en": "New Year's Day",
+        "tg-TJ": "Соли нав"
+      },
+      "description": "Official non-working public holiday on January 1 (Articles 2 & 3, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official non-working public holiday marking the Gregorian New Year on January 1.",
+        "tg-TJ": "Рӯзи иди ғайрикорӣ — Соли нав (1 январ)."
+      },
+      "category": "national",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 1,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Articles 2 & 3)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.anticorruption_day",
+      "country": "TJ",
+      "title": "Day of State Financial Control and Anti-Corruption Authorities Employees",
+      "localized_titles": {
+        "en": "Financial Control and Anti-Corruption Authorities Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти назорати давлатии молиявӣ ва мубориза бо коррупсия"
+      },
+      "description": "Official working professional holiday on January 10 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday established under Article 2 on January 10.",
+        "tg-TJ": "Рӯзи иди касбии корӣ — 10 январ."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 1,
+        "day": 10
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.antimonopoly_day",
+      "country": "TJ",
+      "title": "Day of Antimonopoly Authorities Employees",
+      "localized_titles": {
+        "en": "Antimonopoly Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти зиддиинҳисорӣ"
+      },
+      "description": "Official working professional holiday on January 11 (Article 2, Law on Holidays; Law No. 2146 of 2025-02-11).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday established under Article 2 on January 11.",
+        "tg-TJ": "Рӯзи иди касбии корӣ — 11 январ (Қонуни ҶТ № 2146 аз 11.02.2025)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 1,
+        "day": 11
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2026,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 2146 of 2025-02-11)",
+      "source_url": "https://mmih.adlia.tj/Search/DocumentView?DocumentId=167602",
+      "notes": "Enacted 2025-02-11 (after January 11, 2025); first legally valid recurring occurrence is 2026-01-11 (effective_from=2026)."
+    },
+    {
+      "id": "tj.customs_day",
+      "country": "TJ",
+      "title": "Customs Authorities Employees Day",
+      "localized_titles": {
+        "en": "Customs Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти гумрук"
+      },
+      "description": "Official working professional holiday on January 22 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on January 22.",
+        "tg-TJ": "Рӯзи иди касбии корӣ — 22 январ."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 1,
+        "day": 22
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.labor_social_protection_day",
+      "country": "TJ",
+      "title": "Labor and Social Protection Employees Day",
+      "localized_titles": {
+        "en": "Labor and Social Protection Employees Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи меҳнат ва ҳифзи иҷтимоии аҳолӣ"
+      },
+      "description": "Official working professional holiday on January 25 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on January 25.",
+        "tg-TJ": "Рӯзи иди касбии корӣ — 25 январ."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 1,
+        "day": 25
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.sada",
+      "country": "TJ",
+      "title": "Sada Festival",
+      "localized_titles": {
+        "en": "Sada Festival",
+        "tg-TJ": "Иди Сада",
+        "fa-IR": "جشن سده"
+      },
+      "description": "Official working cultural holiday celebrated annually on January 30 under Article 2 of the Law on Holidays.",
+      "localized_descriptions": {
+        "en": "Statutory Tajik cultural festival celebrated on fixed Gregorian date January 30 (working day).",
+        "tg-TJ": "Ҷашни расмии фарҳангӣ ва миллӣ — Иди Сада (30 январ, рӯзи корӣ)."
+      },
+      "category": "persian",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 1,
+        "day": 30
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, amended Jan 2, 2018 No. 1480)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921",
+      "notes": "Fixed on Gregorian January 30 by Tajikistan legislation (distinct from 10 Bahman in Solar Hijri calendars)."
+    },
+    {
+      "id": "tj.armed_forces_day",
+      "country": "TJ",
+      "title": "Armed Forces Day of the Republic of Tajikistan",
+      "localized_titles": {
+        "en": "Armed Forces Day",
+        "tg-TJ": "Рӯзи Қувваҳои Мусаллаҳи Ҷумҳурии Тоҷикистон"
+      },
+      "description": "Official working national holiday on February 23 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working national holiday commemorating the Armed Forces on February 23.",
+        "tg-TJ": "Рӯзи Қувваҳои Мусаллаҳи Ҷумҳурии Тоҷикистон (23 феврал, рӯзи корӣ)."
+      },
+      "category": "national",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 2,
+        "day": 23
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.mothers_day",
+      "country": "TJ",
+      "title": "Mother's Day",
+      "localized_titles": {
+        "en": "Mother's Day",
+        "tg-TJ": "Рӯзи Модар"
+      },
+      "description": "Official non-working public holiday on March 8 (Articles 2 & 3, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official non-working public holiday celebrating mothers on March 8.",
+        "tg-TJ": "Рӯзи иди ғайрикорӣ — Рӯзи Модар (8 март)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 3,
+        "day": 8
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Articles 2 & 3)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.press_day",
+      "country": "TJ",
+      "title": "Tajik Press Day",
+      "localized_titles": {
+        "en": "Tajik Press Day",
+        "tg-TJ": "Рӯзи матбуоти тоҷик"
+      },
+      "description": "Official working professional holiday on March 11 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working holiday commemorating the first Tajik newspaper on March 11.",
+        "tg-TJ": "Рӯзи матбуоти тоҷик (11 март, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 3,
+        "day": 11
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.prosecutors_day",
+      "country": "TJ",
+      "title": "Prosecutor's Office Employees Day",
+      "localized_titles": {
+        "en": "Prosecutor's Office Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти прокуратура"
+      },
+      "description": "Official working professional holiday on March 14 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on March 14.",
+        "tg-TJ": "Рӯзи кормандони мақомоти прокуратура (14 март, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 3,
+        "day": 14
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.consumer_rights_day",
+      "country": "TJ",
+      "title": "World Consumer Rights Day",
+      "localized_titles": {
+        "en": "World Consumer Rights Day",
+        "tg-TJ": "Рӯзи байналмилалии ҳимояи ҳуқуқи истеъмолкунандагон"
+      },
+      "description": "Official working international observance on March 15 (Article 2, Law on Holidays; Law No. 1878 of 2022-06-08).",
+      "localized_descriptions": {
+        "en": "Official working holiday added by Law No. 1878 on March 15.",
+        "tg-TJ": "Рӯзи байналмилалии ҳимояи ҳуқуқи истеъмолкунандагон (15 март, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 3,
+        "day": 15
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2023,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 1878)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.culture_and_intelligentsia_day",
+      "country": "TJ",
+      "title": "Culture Day and Creative Intelligentsia Day",
+      "localized_titles": {
+        "en": "Culture Day and Creative Intelligentsia Day",
+        "tg-TJ": "Рӯзи фарҳанг ва Рӯзи зиёиёни эҷодкор"
+      },
+      "description": "Official working cultural holiday on March 20 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working cultural holiday on March 20.",
+        "tg-TJ": "Рӯзи фарҳанг ва Рӯзи зиёиёни эҷодкор (20 март, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 3,
+        "day": 20
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.glaciers_day",
+      "country": "TJ",
+      "title": "World Day for Glaciers",
+      "localized_titles": {
+        "en": "World Day for Glaciers",
+        "tg-TJ": "Рӯзи байналмилалии ҳифзи пиряхҳо"
+      },
+      "description": "Official observance on March 21 under Article 2 (Law No. 2092 of 2024-11-13); non-working status derives from Nowruz.",
+      "localized_descriptions": {
+        "en": "International observance established under Article 2 by Law No. 2092 on March 21.",
+        "tg-TJ": "Рӯзи байналмилалии ҳифзи пиряхҳо (21 март, Қонуни ҶТ № 2092 аз 13.11.2024)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 3,
+        "day": 21
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2025,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 2092)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.nowruz",
+      "country": "TJ",
+      "title": "International Holiday Nowruz",
+      "localized_titles": {
+        "en": "International Holiday Nowruz",
+        "tg-TJ": "Иди байналмилалии Наврӯз",
+        "fa-IR": "جشن بین‌المللی نوروز",
+        "fa-AF": "جشن بین‌المللی نوروز"
+      },
+      "description": "Four consecutive official non-working days from March 21 to March 24 (Articles 2 & 3, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official four-day non-working national and cultural holiday (March 21-24).",
+        "tg-TJ": "Иди байналмилалии Наврӯз — чор рӯзи истироҳати расмӣ (21-24 март)."
+      },
+      "category": "persian",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "date_range",
+        "calendar_system": "gregorian",
+        "month": 3,
+        "day": 21,
+        "end_month": 3,
+        "end_day": 24,
+        "duration_days": 4
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Articles 2 & 3)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.enforcement_service_day",
+      "country": "TJ",
+      "title": "Enforcement Authorities Employees Day",
+      "localized_titles": {
+        "en": "Enforcement Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти иҷро"
+      },
+      "description": "Official working professional holiday on April 5 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on April 5.",
+        "tg-TJ": "Рӯзи кормандони мақомоти иҷро (5 апрел, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 4,
+        "day": 5
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.economists_day",
+      "country": "TJ",
+      "title": "Economists' Day",
+      "localized_titles": {
+        "en": "Economists' Day",
+        "tg-TJ": "Рӯзи иқтисодчиён"
+      },
+      "description": "Official working professional holiday on April 8 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on April 8.",
+        "tg-TJ": "Рӯзи иқтисодчиён (8 апрел, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 4,
+        "day": 8
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.internal_troops_day",
+      "country": "TJ",
+      "title": "Internal Troops Day",
+      "localized_titles": {
+        "en": "Internal Troops Day",
+        "tg-TJ": "Рӯзи Қӯшунҳои дохилӣ"
+      },
+      "description": "Official working professional holiday on April 10 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on April 10.",
+        "tg-TJ": "Рӯзи Қӯшунҳои дохилӣ (10 апрел, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 4,
+        "day": 10
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.dushanbe_capital_day",
+      "country": "TJ",
+      "title": "Day of Dushanbe, Capital of the Republic of Tajikistan",
+      "localized_titles": {
+        "en": "Dushanbe Capital Day",
+        "tg-TJ": "Рӯзи пойтахти Ҷумҳурии Тоҷикистон — шаҳри Душанбе"
+      },
+      "description": "Official holiday on the third Saturday of April (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the third Saturday of April.",
+        "tg-TJ": "Рӯзи пойтахти Ҷумҳурии Тоҷикистон — шаҳри Душанбе (шанбеи сеюми моҳи апрел)."
+      },
+      "category": "national",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 4,
+        "weekday": 5,
+        "nth": 3
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.science_day",
+      "country": "TJ",
+      "title": "Tajik Science Day",
+      "localized_titles": {
+        "en": "Tajik Science Day",
+        "tg-TJ": "Рӯзи илми тоҷик"
+      },
+      "description": "Official holiday on the third Sunday of April (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the third Sunday of April.",
+        "tg-TJ": "Рӯзи илми тоҷик (якшанбеи сеюми моҳи апрел)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 4,
+        "weekday": 6,
+        "nth": 3
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.monuments_day",
+      "country": "TJ",
+      "title": "International Day for Monuments and Sites",
+      "localized_titles": {
+        "en": "International Day for Monuments and Sites",
+        "tg-TJ": "Рӯзи байналмилалии ҳифзи ёдгориҳои таърихӣ, меъморӣ ва фарҳангӣ"
+      },
+      "description": "Official working observance on April 18 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working observance on April 18.",
+        "tg-TJ": "Рӯзи байналмилалии ҳифзи ёдгориҳои таърихӣ, меъморӣ ва фарҳангӣ (18 апрел, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 4,
+        "day": 18
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.justice_day",
+      "country": "TJ",
+      "title": "Justice Authorities Employees Day",
+      "localized_titles": {
+        "en": "Justice Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти адлия"
+      },
+      "description": "Official working professional holiday on April 20 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on April 20.",
+        "tg-TJ": "Рӯзи кормандони мақомоти адлия (20 апрел, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 4,
+        "day": 20
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2022,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.innovation_digital_tech_day",
+      "country": "TJ",
+      "title": "Innovation and Digital Technologies Employees Day",
+      "localized_titles": {
+        "en": "Innovation and Digital Technologies Employees Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи инноватсия ва технологияҳои рақамӣ"
+      },
+      "description": "Official working professional holiday on April 21 (Article 2, Law No. 2182 of 2025-05-14).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday added by Law No. 2182 on April 21.",
+        "tg-TJ": "Рӯзи кормандони соҳаи инноватсия ва технологияҳои рақамӣ (21 апрел, Қонуни ҶТ № 2182 аз 14.05.2025)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 4,
+        "day": 21
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2026,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 2182 of 2025-05-14)",
+      "source_url": "https://mmih.adlia.tj/Search/DocumentView?DocumentId=169262",
+      "notes": "Enacted 2025-05-14, entered into force 2025-05-16 (after April 21, 2025); first legally valid recurring occurrence is 2026-04-21 (effective_from=2026)."
+    },
+    {
+      "id": "tj.intellectual_property_day",
+      "country": "TJ",
+      "title": "World Intellectual Property Day",
+      "localized_titles": {
+        "en": "World Intellectual Property Day",
+        "tg-TJ": "Рӯзи байналмилалии моликияти зеҳнӣ"
+      },
+      "description": "Official working international observance on April 26 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working international observance on April 26.",
+        "tg-TJ": "Рӯзи байналмилалии моликияти зеҳнӣ (26 апрел, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 4,
+        "day": 26
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.workers_day",
+      "country": "TJ",
+      "title": "International Workers' Solidarity Day",
+      "localized_titles": {
+        "en": "International Workers' Solidarity Day",
+        "tg-TJ": "Рӯзи байналмилалии якдилии меҳнаткашон"
+      },
+      "description": "Official working public holiday on May 1 (Article 2, Law on Holidays; removed from Article 3 non-working days since 2017).",
+      "localized_descriptions": {
+        "en": "Official working public holiday on May 1 (working day under current legislation since 2017).",
+        "tg-TJ": "Рӯзи байналмилалии якдилии меҳнаткашон (1 май, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2; Art. 3 amended Nov 2016)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921",
+      "notes": "Excluded from Article 3 non-working holidays effective 2017; remains an Article 2 official working holiday."
+    },
+    {
+      "id": "tj.tax_authorities_day",
+      "country": "TJ",
+      "title": "Tax Authorities Employees Day",
+      "localized_titles": {
+        "en": "Tax Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти андоз"
+      },
+      "description": "Official working professional holiday on May 4 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on May 4.",
+        "tg-TJ": "Рӯзи кормандони мақомоти андоз (4 май, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 4
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.state_secrets_day",
+      "country": "TJ",
+      "title": "State Secrets Protection Authorities Employees Day",
+      "localized_titles": {
+        "en": "State Secrets Protection Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти ҳифзи сирри давлатӣ"
+      },
+      "description": "Official working professional holiday on May 6 (Article 2, Law No. 1935 of 2022-12-24).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday added by Law No. 1935 on May 6.",
+        "tg-TJ": "Рӯзи кормандони мақомоти ҳифзи сирри давлатӣ (6 май, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 6
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2023,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 1935)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.tv_radio_telecom_day",
+      "country": "TJ",
+      "title": "Day of Television, Radio and Telecommunications Workers",
+      "localized_titles": {
+        "en": "Day of Television, Radio and Telecommunications Workers",
+        "tg-TJ": "Рӯзи телевизион, радио ва кормандони соҳаҳои алоқа"
+      },
+      "description": "Official working professional holiday on May 7 (Article 2, wording updated by Law No. 2094 of 2024-11-13).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on May 7.",
+        "tg-TJ": "Рӯзи телевизион, радио ва кормандони соҳаҳои алоқа (7 май, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 7
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 2094)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.victory_day",
+      "country": "TJ",
+      "title": "Victory Day",
+      "localized_titles": {
+        "en": "Victory Day (WWII)",
+        "tg-TJ": "Рӯзи Ғалаба дар Ҷанги Бузурги Ватанӣ"
+      },
+      "description": "Official non-working public holiday on May 9 (Articles 2 & 3, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official non-working public holiday commemorating Victory Day on May 9.",
+        "tg-TJ": "Рӯзи истироҳати расмӣ — Рӯзи Ғалаба (9 май)."
+      },
+      "category": "historical",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 9
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Articles 2 & 3)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.shashmaqom_day",
+      "country": "TJ",
+      "title": "Shashmaqom Day",
+      "localized_titles": {
+        "en": "Shashmaqom Day",
+        "tg-TJ": "Рӯзи Шашмақом"
+      },
+      "description": "Official working cultural holiday honoring Shashmaqom classical music on May 12 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working cultural holiday on May 12.",
+        "tg-TJ": "Рӯзи Шашмақом (12 май, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 12
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.family_day",
+      "country": "TJ",
+      "title": "International Day of Families",
+      "localized_titles": {
+        "en": "International Day of Families",
+        "tg-TJ": "Рӯзи байналмилалии оила"
+      },
+      "description": "Official working international holiday on May 15 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working international holiday on May 15.",
+        "tg-TJ": "Рӯзи байналмилалии оила (15 май, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 15
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.youth_day",
+      "country": "TJ",
+      "title": "Tajikistan Youth Day",
+      "localized_titles": {
+        "en": "Tajikistan Youth Day",
+        "tg-TJ": "Рӯзи ҷавонони Тоҷикистон"
+      },
+      "description": "Official working national holiday on May 23 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working national holiday on May 23.",
+        "tg-TJ": "Рӯзи ҷавонони Тоҷикистон (23 май, рӯзи корӣ)."
+      },
+      "category": "national",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 23
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.standardization_metrology_day",
+      "country": "TJ",
+      "title": "Standardization and Metrology Workers Day",
+      "localized_titles": {
+        "en": "Standardization and Metrology Workers Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи стандартизатсия ва метрология"
+      },
+      "description": "Official working professional holiday on May 25 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on May 25.",
+        "tg-TJ": "Рӯзи кормандони соҳаи стандартизатсия ва метрология (25 май, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 25
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.world_football_day",
+      "country": "TJ",
+      "title": "World Football Day",
+      "localized_titles": {
+        "en": "World Football Day",
+        "tg-TJ": "Рӯзи ҷаҳонии футбол"
+      },
+      "description": "Official working international holiday on May 25 (Article 2, Law No. 2093 of 2024-11-13).",
+      "localized_descriptions": {
+        "en": "Official working international observance added by Law No. 2093 on May 25.",
+        "tg-TJ": "Рӯзи ҷаҳонии футбол (25 май, Қонуни ҶТ № 2093 аз 13.11.2024)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 25
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "effective_from": 2025,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 2093)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.advocates_day",
+      "country": "TJ",
+      "title": "Advocates' Day",
+      "localized_titles": {
+        "en": "Advocates' Day",
+        "tg-TJ": "Рӯзи адвокатҳо"
+      },
+      "description": "Official working professional holiday on May 26 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on May 26.",
+        "tg-TJ": "Рӯзи адвокатҳо (26 май, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 26
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.chemists_day",
+      "country": "TJ",
+      "title": "Chemists' Day",
+      "localized_titles": {
+        "en": "Chemists' Day",
+        "tg-TJ": "Рӯзи кимёгарон"
+      },
+      "description": "Official holiday on the last Sunday of May (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the last Sunday of May.",
+        "tg-TJ": "Рӯзи кимёгарон (якшанбеи охирини моҳи май)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "weekday": 6,
+        "nth": -1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.childrens_day",
+      "country": "TJ",
+      "title": "International Children's Day",
+      "localized_titles": {
+        "en": "International Children's Day",
+        "tg-TJ": "Рӯзи байналмилалии ҳифзи кӯдакон"
+      },
+      "description": "Official working international observance on June 1 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working international observance on June 1.",
+        "tg-TJ": "Рӯзи байналмилалии ҳифзи кӯдакон (1 июн, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 6,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.drug_control_day",
+      "country": "TJ",
+      "title": "Drug Control Authorities Employees Day",
+      "localized_titles": {
+        "en": "Drug Control Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти назорати маводи нашъаовар"
+      },
+      "description": "Official working professional holiday on June 1 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on June 1.",
+        "tg-TJ": "Рӯзи кормандони мақомоти назорати маводи нашъаовар (1 июн, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 6,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.trade_utilities_day",
+      "country": "TJ",
+      "title": "Trade, Consumer Services and Municipal Utilities Workers Day",
+      "localized_titles": {
+        "en": "Trade and Municipal Utilities Workers Day",
+        "tg-TJ": "Рӯзи кормандони савдо, хидмати маишӣ ва хоҷагии манзилию коммуналӣ"
+      },
+      "description": "Official holiday on the first Sunday of June (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the first Sunday of June.",
+        "tg-TJ": "Рӯзи кормандони савдо, хидмати маишӣ ва хоҷагии манзилию коммуналӣ (якшанбеи якуми моҳи июн)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 6,
+        "weekday": 6,
+        "nth": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.environment_day",
+      "country": "TJ",
+      "title": "World Environment Day",
+      "localized_titles": {
+        "en": "World Environment Day",
+        "tg-TJ": "Рӯзи байналмилалии муҳити зист"
+      },
+      "description": "Official working international observance on June 5 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working international observance on June 5.",
+        "tg-TJ": "Рӯзи байналмилалии муҳити зист (5 июн, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 6,
+        "day": 5
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.food_security_day",
+      "country": "TJ",
+      "title": "Day of Food Security Authorities Employees",
+      "localized_titles": {
+        "en": "Food Security Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти амнияти озуқаворӣ"
+      },
+      "description": "Official working professional holiday on June 7 (Article 2, added by Law No. 2317 of 2026-10-21).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday added by Law No. 2317 of October 21, 2026 on June 7.",
+        "tg-TJ": "Рӯзи кормандони мақомоти амнияти озуқаворӣ (7 июн, Қонуни ҶТ № 2317 аз 21.10.2026)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 6,
+        "day": 7
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2027,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 2317 of 2026-10-21)",
+      "source_url": "https://mmih.adlia.tj/SEARCH/DocumentView?DocumentId=174599",
+      "notes": "Enacted 2026-10-21 (after June 7, 2026), enters into force after official publication; first legally valid recurring occurrence is 2027-06-07 (effective_from=2027)."
+    },
+    {
+      "id": "tj.light_industry_day",
+      "country": "TJ",
+      "title": "Light Industry Workers Day",
+      "localized_titles": {
+        "en": "Light Industry Workers Day",
+        "tg-TJ": "Рӯзи кормандони саноати сабук"
+      },
+      "description": "Official holiday on the second Sunday of June (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the second Sunday of June.",
+        "tg-TJ": "Рӯзи кормандони саноати сабук (якшанбеи дуюми моҳи июн)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 6,
+        "weekday": 6,
+        "nth": 2
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.civil_servant_day",
+      "country": "TJ",
+      "title": "Civil Servant's Day",
+      "localized_titles": {
+        "en": "Civil Servant's Day",
+        "tg-TJ": "Рӯзи хизматчии давлатӣ"
+      },
+      "description": "Official working professional holiday on June 23 (Article 2, Law No. 2264 of 2026-06-17).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday added by Law No. 2264 of June 17, 2026 on June 23.",
+        "tg-TJ": "Рӯзи хизматчии давлатӣ (23 июн, Қонуни ҶТ № 2264 аз 17.06.2026)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 6,
+        "day": 23
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2026,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 2264 of 2026-06-17)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921",
+      "notes": "Adopted by lower chamber 2026-03-18, approved by upper chamber 2026-06-16, signed 2026-06-17; first annual observance occurs 2026-06-23 (effective_from=2026)."
+    },
+    {
+      "id": "tj.national_unity_day",
+      "country": "TJ",
+      "title": "National Unity Day",
+      "localized_titles": {
+        "en": "National Unity Day",
+        "tg-TJ": "Рӯзи Ваҳдати миллӣ"
+      },
+      "description": "Official non-working public holiday commemorating the 1997 Peace Accord on June 27 (Articles 2 & 3, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official non-working public holiday on June 27.",
+        "tg-TJ": "Рӯзи истироҳати расмӣ — Рӯзи Ваҳдати миллӣ (27 июн)."
+      },
+      "category": "national",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 6,
+        "day": 27
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Articles 2 & 3)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.tirgon",
+      "country": "TJ",
+      "title": "Tirgon Festival",
+      "localized_titles": {
+        "en": "Tirgon Festival",
+        "tg-TJ": "Иди Тиргон",
+        "fa-IR": "جشن تیرگان"
+      },
+      "description": "Official working cultural holiday celebrated annually on July 1 under Article 2 of the Law on Holidays (added in early 2025).",
+      "localized_descriptions": {
+        "en": "Statutory Tajik seasonal festival celebrated on fixed Gregorian date July 1 (working day).",
+        "tg-TJ": "Ҷашни расмии миллӣ — Иди Тиргон (1 июл, рӯзи корӣ)."
+      },
+      "category": "persian",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 7,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "effective_from": 2025,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, amended Feb 11, 2025)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921",
+      "notes": "Fixed on Gregorian July 1 by 2025 Tajikistan legislation (distinct from 13 Tir in Solar Hijri calendars)."
+    },
+    {
+      "id": "tj.social_insurance_pension_day",
+      "country": "TJ",
+      "title": "Social Insurance and Pension Employees Day",
+      "localized_titles": {
+        "en": "Social Insurance and Pension Employees Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи суғуртаи иҷтимоӣ ва нафақа"
+      },
+      "description": "Official working professional holiday on July 1 (Article 2, Law No. 2255 of 2026-02-16).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday added by Law No. 2255 of February 16, 2026 on July 1.",
+        "tg-TJ": "Рӯзи кормандони соҳаи суғуртаи иҷтимоӣ ва нафақа (1 июл, Қонуни ҶТ № 2255 аз 16.02.2026)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 7,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2026,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 2255 of 2026-02-16)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921",
+      "notes": "Enacted 2026-02-16 (prior to July 1, 2026); first valid annual occurrence is 2026-07-01 (effective_from=2026)."
+    },
+    {
+      "id": "tj.cooperatives_day",
+      "country": "TJ",
+      "title": "International Day of Cooperatives Workers",
+      "localized_titles": {
+        "en": "International Cooperatives Workers Day",
+        "tg-TJ": "Рӯзи байналмилалии кормандони соҳаи кооператсия"
+      },
+      "description": "Official working professional holiday on July 6 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working holiday on July 6.",
+        "tg-TJ": "Рӯзи байналмилалии кормандони соҳаи кооператсия (6 июл, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 7,
+        "day": 6
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.persons_with_disabilities_day",
+      "country": "TJ",
+      "title": "Day of Persons with Disabilities",
+      "localized_titles": {
+        "en": "Day of Persons with Disabilities",
+        "tg-TJ": "Рӯзи маъюбон"
+      },
+      "description": "Official working observance on July 8 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working observance on July 8.",
+        "tg-TJ": "Рӯзи маъюбон (8 июл, рӯзи корӣ)."
+      },
+      "category": "national",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 7,
+        "day": 8
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.fisheries_day",
+      "country": "TJ",
+      "title": "Fisheries Workers Day",
+      "localized_titles": {
+        "en": "Fisheries Workers Day",
+        "tg-TJ": "Рӯзи моҳипарварон"
+      },
+      "description": "Official holiday on the second Sunday of July (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the second Sunday of July.",
+        "tg-TJ": "Рӯзи моҳипарварон (якшанбеи дуюми моҳи июл)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 7,
+        "weekday": 6,
+        "nth": 2
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.metallurgists_day",
+      "country": "TJ",
+      "title": "Metallurgy Workers Day",
+      "localized_titles": {
+        "en": "Metallurgy Workers Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи металлургӣ"
+      },
+      "description": "Official holiday on the third Sunday of July (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the third Sunday of July.",
+        "tg-TJ": "Рӯзи кормандони соҳаи металлургӣ (якшанбеи сеюми моҳи июл)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 7,
+        "weekday": 6,
+        "nth": 3
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.road_transport_day",
+      "country": "TJ",
+      "title": "Road Transport Workers Day",
+      "localized_titles": {
+        "en": "Road Transport Workers Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи нақлиёти автомобилӣ"
+      },
+      "description": "Official working professional holiday on July 25 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on July 25.",
+        "tg-TJ": "Рӯзи кормандони соҳаи нақлиёти автомобилӣ (25 июл, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 7,
+        "day": 25
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.penitentiary_service_day",
+      "country": "TJ",
+      "title": "Criminal Punishment Enforcement Authorities Employees Day",
+      "localized_titles": {
+        "en": "Penitentiary Service Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти иҷрои ҷазои ҷиноятӣ"
+      },
+      "description": "Official working professional holiday on July 26 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on July 26.",
+        "tg-TJ": "Рӯзи кормандони мақомоти иҷрои ҷазои ҷиноятӣ (26 июл, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 7,
+        "day": 26
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2022,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.firefighters_day",
+      "country": "TJ",
+      "title": "Firefighting Service Employees Day",
+      "localized_titles": {
+        "en": "Firefighters' Day",
+        "tg-TJ": "Рӯзи кормандони хадамоти оташнишонӣ"
+      },
+      "description": "Official working professional holiday on July 30 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on July 30.",
+        "tg-TJ": "Рӯзи кормандони хадамоти оташнишонӣ (30 июл, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 7,
+        "day": 30
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.athletes_day",
+      "country": "TJ",
+      "title": "Athletes' Day",
+      "localized_titles": {
+        "en": "Athletes' Day",
+        "tg-TJ": "Рӯзи варзишгарон"
+      },
+      "description": "Official working observance on August 10 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working observance on August 10.",
+        "tg-TJ": "Рӯзи варзишгарон (10 август, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 8,
+        "day": 10
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.builders_day",
+      "country": "TJ",
+      "title": "Construction Workers Day",
+      "localized_titles": {
+        "en": "Construction Workers Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи сохтмон"
+      },
+      "description": "Official holiday on the second Sunday of August (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the second Sunday of August.",
+        "tg-TJ": "Рӯзи кормандони соҳаи сохтмон (якшанбеи дуюми моҳи август)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 8,
+        "weekday": 6,
+        "nth": 2
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.emergency_civil_defense_day",
+      "country": "TJ",
+      "title": "Emergency Situations and Civil Defense Service Day",
+      "localized_titles": {
+        "en": "Emergency Situations and Civil Defense Day",
+        "tg-TJ": "Рӯзи кормандони хадамоти ҳолатҳои фавқулодда ва мудофиаи гражданӣ"
+      },
+      "description": "Official working professional holiday on August 17 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on August 17.",
+        "tg-TJ": "Рӯзи кормандони хадамоти ҳолатҳои фавқулодда ва мудофиаи гражданӣ (17 август, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 8,
+        "day": 17
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.railway_workers_day",
+      "country": "TJ",
+      "title": "Railway Workers Day",
+      "localized_titles": {
+        "en": "Railway Workers Day",
+        "tg-TJ": "Рӯзи кормандони роҳи оҳан"
+      },
+      "description": "Official working professional holiday on August 17 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on August 17.",
+        "tg-TJ": "Рӯзи кормандони роҳи оҳан (17 август, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 8,
+        "day": 17
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.medical_workers_day",
+      "country": "TJ",
+      "title": "Medical Workers Day",
+      "localized_titles": {
+        "en": "Medical Workers Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи тиб"
+      },
+      "description": "Official working professional holiday on August 18 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on August 18.",
+        "tg-TJ": "Рӯзи кормандони соҳаи тиб (18 август, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 8,
+        "day": 18
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.inventors_day",
+      "country": "TJ",
+      "title": "Inventors and Innovators Day",
+      "localized_titles": {
+        "en": "Inventors and Innovators Day",
+        "tg-TJ": "Рӯзи ихтироъкорон ва навоварон"
+      },
+      "description": "Official holiday on the third Sunday of August (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the third Sunday of August.",
+        "tg-TJ": "Рӯзи ихтироъкорон ва навоварон (якшанбеи сеюми моҳи август)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 8,
+        "weekday": 6,
+        "nth": 3
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.coal_miners_day",
+      "country": "TJ",
+      "title": "Coal Mining Workers Day",
+      "localized_titles": {
+        "en": "Coal Mining Workers Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи истихроҷи ангишт"
+      },
+      "description": "Official holiday on the last Sunday of August (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the last Sunday of August.",
+        "tg-TJ": "Рӯзи кормандони соҳаи истихроҷи ангишт (якшанбеи охирини моҳи август)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 8,
+        "weekday": 6,
+        "nth": -1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.knowledge_day",
+      "country": "TJ",
+      "title": "Day of Knowledge and Trade Union Action for Peace",
+      "localized_titles": {
+        "en": "Day of Knowledge",
+        "tg-TJ": "Рӯзи дониш ва Рӯзи амалиёти иттифоқи касаба барои сулҳ"
+      },
+      "description": "Official working observance on September 1 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working observance on September 1.",
+        "tg-TJ": "Рӯзи дониш ва Рӯзи амалиёти иттифоқи касаба барои сулҳ (1 сентябр, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.aviation_day",
+      "country": "TJ",
+      "title": "Aviation Day",
+      "localized_titles": {
+        "en": "Aviation Day",
+        "tg-TJ": "Рӯзи авиатсия"
+      },
+      "description": "Official working professional holiday on September 3 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on September 3.",
+        "tg-TJ": "Рӯзи авиатсия (3 сентябр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "day": 3
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.national_guard_day",
+      "country": "TJ",
+      "title": "National Guard Day",
+      "localized_titles": {
+        "en": "National Guard Day",
+        "tg-TJ": "Рӯзи Гвардияи миллӣ"
+      },
+      "description": "Official working professional holiday on September 3 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on September 3.",
+        "tg-TJ": "Рӯзи Гвардияи миллӣ (3 сентябр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "day": 3
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.book_day",
+      "country": "TJ",
+      "title": "Book Day",
+      "localized_titles": {
+        "en": "Book Day",
+        "tg-TJ": "Рӯзи китоб"
+      },
+      "description": "Official working cultural holiday on September 4 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working cultural holiday on September 4.",
+        "tg-TJ": "Рӯзи китоб (4 сентябр, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "day": 4
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.oil_gas_workers_day",
+      "country": "TJ",
+      "title": "Oil and Gas Industry Workers Day",
+      "localized_titles": {
+        "en": "Oil and Gas Workers Day",
+        "tg-TJ": "Рӯзи кормандони саноати нафту газ"
+      },
+      "description": "Official holiday on the first Sunday of September (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the first Sunday of September.",
+        "tg-TJ": "Рӯзи кормандони саноати нафту газ (якшанбеи аввали моҳи сентябр)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "weekday": 6,
+        "nth": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.independence_day",
+      "country": "TJ",
+      "title": "State Independence Day of the Republic of Tajikistan",
+      "localized_titles": {
+        "en": "State Independence Day",
+        "tg-TJ": "Рӯзи истиқлолияти давлатии Ҷумҳурии Тоҷикистон"
+      },
+      "description": "Official non-working national holiday on September 9 (Articles 2 & 3, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official non-working national holiday marking Tajikistan's independence on September 9.",
+        "tg-TJ": "Рӯзи истироҳати расмӣ — Ҷашни истиқлолияти давлатӣ (9 сентябр)."
+      },
+      "category": "national",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "day": 9
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Articles 2 & 3)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.melioration_workers_day",
+      "country": "TJ",
+      "title": "Land Reclamation Workers Day",
+      "localized_titles": {
+        "en": "Land Reclamation Workers Day",
+        "tg-TJ": "Рӯзи мелиораторон"
+      },
+      "description": "Official working professional holiday on September 13 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on September 13.",
+        "tg-TJ": "Рӯзи мелиораторон (13 сентябр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "day": 13
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.road_builders_day",
+      "country": "TJ",
+      "title": "Road Builders Day",
+      "localized_titles": {
+        "en": "Road Builders Day",
+        "tg-TJ": "Рӯзи роҳсозон"
+      },
+      "description": "Official holiday on the second Sunday of September (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the second Sunday of September.",
+        "tg-TJ": "Рӯзи роҳсозон (якшанбеи дуюми моҳи сентябр)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "weekday": 6,
+        "nth": 2
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.forestry_workers_day",
+      "country": "TJ",
+      "title": "Forestry Workers Day",
+      "localized_titles": {
+        "en": "Forestry Workers Day",
+        "tg-TJ": "Рӯзи кормандони хоҷагии ҷангал"
+      },
+      "description": "Official holiday on the third Sunday of September (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the third Sunday of September.",
+        "tg-TJ": "Рӯзи кормандони хоҷагии ҷангал (якшанбеи сеюми моҳи сентябр)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "weekday": 6,
+        "nth": 3
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.rudaki_day",
+      "country": "TJ",
+      "title": "Rudaki Day",
+      "localized_titles": {
+        "en": "Rudaki Day",
+        "tg-TJ": "Рӯзи Рӯдакӣ"
+      },
+      "description": "Official working cultural holiday honoring Abuabdullo Rudaki on September 22 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working cultural holiday honoring poet Rudaki on September 22.",
+        "tg-TJ": "Рӯзи Рӯдакӣ (22 сентябр, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "day": 22
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.parliament_day",
+      "country": "TJ",
+      "title": "Day of Majlisi Oli (Parliament of the Republic of Tajikistan)",
+      "localized_titles": {
+        "en": "Parliament Day (Majlisi Oli)",
+        "tg-TJ": "Рӯзи Маҷлиси Олии Ҷумҳурии Тоҷикистон"
+      },
+      "description": "Official working state holiday on September 26 (Article 2, Law No. 1973 of 2023-06-22).",
+      "localized_descriptions": {
+        "en": "Official working state holiday added by Law No. 1973 on September 26.",
+        "tg-TJ": "Рӯзи Маҷлиси Олии Ҷумҳурии Тоҷикистон (26 сентябр, Қонуни ҶТ № 1973 аз 22.06.2023)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "day": 26
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2023,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 1973)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.machine_builders_day",
+      "country": "TJ",
+      "title": "Machine Builders Day",
+      "localized_titles": {
+        "en": "Machine Builders Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи мошинсозӣ"
+      },
+      "description": "Official holiday on the last Sunday of September (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the last Sunday of September.",
+        "tg-TJ": "Рӯзи кормандони соҳаи мошинсозӣ (якшанбеи охирини моҳи сентябр)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "weekday": 6,
+        "nth": -1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.diplomatic_service_day",
+      "country": "TJ",
+      "title": "Diplomatic Service Employees Day",
+      "localized_titles": {
+        "en": "Diplomatic Service Day",
+        "tg-TJ": "Рӯзи кормандони хизмати дипломатӣ"
+      },
+      "description": "Official working professional holiday on September 29 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on September 29.",
+        "tg-TJ": "Рӯзи кормандони хизмати дипломатӣ (29 сентябр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "day": 29
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.balkhi_day",
+      "country": "TJ",
+      "title": "Mawlana Jalaluddin Balkhi Day",
+      "localized_titles": {
+        "en": "Mawlana Balkhi Day",
+        "tg-TJ": "Рӯзи Мавлоно Ҷалолиддини Балхӣ"
+      },
+      "description": "Official working cultural holiday honoring Mawlana Balkhi on September 30 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working cultural holiday honoring Mawlana Jalaluddin Balkhi on September 30.",
+        "tg-TJ": "Рӯзи Мавлоно Ҷалолиддини Балхӣ (30 сентябр, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 9,
+        "day": 30
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.elderly_day",
+      "country": "TJ",
+      "title": "Day of Older Persons",
+      "localized_titles": {
+        "en": "Day of Older Persons",
+        "tg-TJ": "Рӯзи пиронсолон"
+      },
+      "description": "Official working observance on October 1 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working observance on October 1.",
+        "tg-TJ": "Рӯзи пиронсолон (1 октябр, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 10,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.tajik_language_day",
+      "country": "TJ",
+      "title": "State Language Day",
+      "localized_titles": {
+        "en": "State Language Day",
+        "tg-TJ": "Рӯзи забони давлатӣ"
+      },
+      "description": "Official working observance celebrating the Tajik state language on October 5 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working holiday and cultural observance on October 5.",
+        "tg-TJ": "Рӯзи забони давлатии Ҷумҳурии Тоҷикистон (5 октябр, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 10,
+        "day": 5
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.teachers_day",
+      "country": "TJ",
+      "title": "Teachers' Day",
+      "localized_titles": {
+        "en": "Teachers' Day",
+        "tg-TJ": "Рӯзи омӯзгорон"
+      },
+      "description": "Official holiday on the first Sunday of October (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Observed annually on the first Sunday of October.",
+        "tg-TJ": "Рӯзи омӯзгорон (якшанбеи якуми моҳи октябр)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "gregorian",
+        "month": 10,
+        "weekday": 6,
+        "nth": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.falak_day",
+      "country": "TJ",
+      "title": "Falak Day",
+      "localized_titles": {
+        "en": "Falak Day",
+        "tg-TJ": "Рӯзи Фалак"
+      },
+      "description": "Official working cultural holiday honoring Falak music on October 10 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working cultural holiday on October 10.",
+        "tg-TJ": "Рӯзи Фалак (10 октябр, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 10,
+        "day": 10
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.entrepreneurs_day",
+      "country": "TJ",
+      "title": "Entrepreneurs' Day",
+      "localized_titles": {
+        "en": "Entrepreneurs' Day",
+        "tg-TJ": "Рӯзи соҳибкорон"
+      },
+      "description": "Official working holiday on October 14 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working holiday on October 14.",
+        "tg-TJ": "Рӯзи соҳибкорон (14 октябр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 10,
+        "day": 14
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.mehrgon",
+      "country": "TJ",
+      "title": "Mehrgon Harvest Festival and Agriculture Workers Day",
+      "localized_titles": {
+        "en": "Mehrgon Festival and Agriculture Workers Day",
+        "tg-TJ": "Иди Меҳргон ва рӯзи кормандони соҳаи кишоварзӣ",
+        "fa-IR": "جشن مهرگان"
+      },
+      "description": "Official working national and harvest festival on October 15 under Article 2 of the Law on Holidays.",
+      "localized_descriptions": {
+        "en": "Statutory Tajik harvest festival celebrated on fixed Gregorian date October 15 (working day).",
+        "tg-TJ": "Иди Меҳргон ва рӯзи кормандони соҳаи кишоварзӣ (15 октябр, рӯзи корӣ)."
+      },
+      "category": "persian",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 10,
+        "day": 15
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, amended Jan 2, 2018 No. 1480)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921",
+      "notes": "Fixed on Gregorian October 15 by Tajikistan legislation (distinct from 10 Mehr in Solar Hijri calendars)."
+    },
+    {
+      "id": "tj.tajik_cinema_day",
+      "country": "TJ",
+      "title": "Tajik Cinema Day",
+      "localized_titles": {
+        "en": "Tajik Cinema Day",
+        "tg-TJ": "Рӯзи кинои тоҷик"
+      },
+      "description": "Official working cultural holiday on October 16 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working cultural holiday on October 16.",
+        "tg-TJ": "Рӯзи кинои тоҷик (16 октябр, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 10,
+        "day": 16
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.trade_unions_day",
+      "country": "TJ",
+      "title": "Trade Unions Day of Tajikistan",
+      "localized_titles": {
+        "en": "Trade Unions Day",
+        "tg-TJ": "Рӯзи иттифоқҳои касабаи Тоҷикистон"
+      },
+      "description": "Official working holiday on October 24 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working holiday on October 24.",
+        "tg-TJ": "Рӯзи иттифоқҳои касабаи Тоҷикистон (24 октябр, рӯзи корӣ)."
+      },
+      "category": "national",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 10,
+        "day": 24
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.judicial_authorities_day",
+      "country": "TJ",
+      "title": "Judicial Authorities Employees Day",
+      "localized_titles": {
+        "en": "Judicial Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти судӣ"
+      },
+      "description": "Official working professional holiday on October 26 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on October 26.",
+        "tg-TJ": "Рӯзи кормандони мақомоти судӣ (26 октябр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 10,
+        "day": 26
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.constitution_day",
+      "country": "TJ",
+      "title": "Constitution Day",
+      "localized_titles": {
+        "en": "Constitution Day",
+        "tg-TJ": "Рӯзи Конститутсияи Ҷумҳурии Тоҷикистон"
+      },
+      "description": "Official non-working public holiday commemorating the 1994 Constitution on November 6 (Articles 2 & 3, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official non-working national holiday on November 6.",
+        "tg-TJ": "Рӯзи истироҳати расмӣ — Рӯзи Конститутсия (6 ноябр)."
+      },
+      "category": "national",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 11,
+        "day": 6
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Articles 2 & 3)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.tajik_theater_day",
+      "country": "TJ",
+      "title": "Tajik Theater Day",
+      "localized_titles": {
+        "en": "Tajik Theater Day",
+        "tg-TJ": "Рӯзи театри тоҷик"
+      },
+      "description": "Official working cultural holiday on November 7 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working cultural holiday on November 7.",
+        "tg-TJ": "Рӯзи театри тоҷик (7 ноябр, рӯзи корӣ)."
+      },
+      "category": "cultural",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 11,
+        "day": 7
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.police_day",
+      "country": "TJ",
+      "title": "Police (Militia) Day",
+      "localized_titles": {
+        "en": "Police (Militia) Day",
+        "tg-TJ": "Рӯзи кормандони милитсия"
+      },
+      "description": "Official working professional holiday on November 10 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on November 10.",
+        "tg-TJ": "Рӯзи кормандони милитсия (10 ноябр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 11,
+        "day": 10
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.presidents_day",
+      "country": "TJ",
+      "title": "President's Day",
+      "localized_titles": {
+        "en": "Day of the President of the Republic of Tajikistan",
+        "tg-TJ": "Рӯзи Президенти Ҷумҳурии Тоҷикистон"
+      },
+      "description": "Official working state holiday observed on November 16 (Article 2, Law on Holidays; working day).",
+      "localized_descriptions": {
+        "en": "Official working state holiday on November 16.",
+        "tg-TJ": "Рӯзи Президенти Ҷумҳурии Тоҷикистон (16 ноябр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 11,
+        "day": 16
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.national_flag_day",
+      "country": "TJ",
+      "title": "National Flag Day",
+      "localized_titles": {
+        "en": "National Flag Day",
+        "tg-TJ": "Рӯзи Парчами давлатии Ҷумҳурии Тоҷикистон"
+      },
+      "description": "Official working state holiday honoring the National Flag on November 24 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working holiday on November 24.",
+        "tg-TJ": "Рӯзи Парчами давлатии Ҷумҳурии Тоҷикистон (24 ноябр, рӯзи корӣ)."
+      },
+      "category": "national",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 11,
+        "day": 24
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.local_governance_day",
+      "country": "TJ",
+      "title": "Day of Local State Executive Authorities and Self-Government",
+      "localized_titles": {
+        "en": "Local Governance Authorities Day",
+        "tg-TJ": "Рӯзи мақомоти маҳаллии ҳокимияти давлатӣ ва худидоракунӣ"
+      },
+      "description": "Official working state holiday on December 1 (Article 2, Law No. 1973 of 2023-06-22).",
+      "localized_descriptions": {
+        "en": "Official working state holiday added by Law No. 1973 on December 1.",
+        "tg-TJ": "Рӯзи мақомоти маҳаллии ҳокимияти давлатӣ ва худидоракунӣ (1 декабр, Қонуни ҶТ № 1973 аз 22.06.2023)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 12,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2023,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 1973)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.financial_authorities_day",
+      "country": "TJ",
+      "title": "Financial Authorities Employees Day",
+      "localized_titles": {
+        "en": "Financial Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти молия"
+      },
+      "description": "Official working professional holiday on December 7 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on December 7.",
+        "tg-TJ": "Рӯзи кормандони мақомоти молия (7 декабр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 12,
+        "day": 7
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.geologists_day",
+      "country": "TJ",
+      "title": "Geologists' Day",
+      "localized_titles": {
+        "en": "Geologists' Day",
+        "tg-TJ": "Рӯзи геологҳо"
+      },
+      "description": "Official working professional holiday on December 9 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on December 9.",
+        "tg-TJ": "Рӯзи геологҳо (9 декабр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 12,
+        "day": 9
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.human_rights_day",
+      "country": "TJ",
+      "title": "Human Rights Day",
+      "localized_titles": {
+        "en": "Human Rights Day",
+        "tg-TJ": "Рӯзи ҳуқуқи инсон"
+      },
+      "description": "Official working observance on December 10 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working observance on December 10.",
+        "tg-TJ": "Рӯзи ҳуқуқи инсон (10 декабр, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 12,
+        "day": 10
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.state_audit_day",
+      "country": "TJ",
+      "title": "Day of State Audit Authorities Employees",
+      "localized_titles": {
+        "en": "State Audit Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти аудити давлатӣ"
+      },
+      "description": "Official working professional holiday on December 12 (Article 2, Law No. 2263 of 2026-06-17).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday added by Law No. 2263 of June 17, 2026 on December 12.",
+        "tg-TJ": "Рӯзи кормандони мақомоти аудити давлатӣ (12 декабр, Қонуни ҶТ № 2263 аз 17.06.2026)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 12,
+        "day": 12
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "effective_from": 2026,
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2, Law No. 2263 of 2026-06-17)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921",
+      "notes": "Enacted 2026-06-17 (prior to December 12, 2026); first valid annual occurrence is 2026-12-12 (effective_from=2026)."
+    },
+    {
+      "id": "tj.migrants_day",
+      "country": "TJ",
+      "title": "International Migrants Day",
+      "localized_titles": {
+        "en": "International Migrants Day",
+        "tg-TJ": "Рӯзи байналмилалии муҳоҷирон"
+      },
+      "description": "Official working international observance on December 18 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working international observance on December 18.",
+        "tg-TJ": "Рӯзи байналмилалии муҳоҷирон (18 декабр, рӯзи корӣ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 12,
+        "day": 18
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.energy_workers_day",
+      "country": "TJ",
+      "title": "Energy Industry Workers Day",
+      "localized_titles": {
+        "en": "Energy Workers Day",
+        "tg-TJ": "Рӯзи кормандони соҳаи энергетика"
+      },
+      "description": "Official working professional holiday on December 22 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on December 22.",
+        "tg-TJ": "Рӯзи кормандони соҳаи энергетика (22 декабр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 12,
+        "day": 22
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.national_security_day",
+      "country": "TJ",
+      "title": "National Security Authorities Employees Day",
+      "localized_titles": {
+        "en": "National Security Authorities Employees Day",
+        "tg-TJ": "Рӯзи кормандони мақомоти амнияти миллӣ"
+      },
+      "description": "Official working professional holiday on December 28 (Article 2, Law on Holidays).",
+      "localized_descriptions": {
+        "en": "Official working professional holiday on December 28.",
+        "tg-TJ": "Рӯзи кормандони мақомоти амнияти миллӣ (28 декабр, рӯзи корӣ)."
+      },
+      "category": "governmental",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "gregorian",
+        "month": 12,
+        "day": 28
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Article 2)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.idi_ramazon",
+      "country": "TJ",
+      "title": "Idi Ramazon (Eid al-Fitr)",
+      "localized_titles": {
+        "en": "Idi Ramazon (Eid al-Fitr)",
+        "tg-TJ": "Иди Рамазон"
+      },
+      "description": "1st of Shawwal (1 non-working public holiday under Article 3; official date announced annually).",
+      "localized_descriptions": {
+        "en": "Official non-working religious holiday on 1 Shawwal (lunar estimate unless officially confirmed).",
+        "tg-TJ": "Иди Рамазон — рӯзи истироҳати расмӣ (таърихи дақиқ ҳамасола эълон мешавад)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 10,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Articles 2 & 3)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    },
+    {
+      "id": "tj.idi_qurbon",
+      "country": "TJ",
+      "title": "Idi Qurbon (Eid al-Adha)",
+      "localized_titles": {
+        "en": "Idi Qurbon (Eid al-Adha)",
+        "tg-TJ": "Иди Қурбон"
+      },
+      "description": "10th of Dhu al-Hijjah (1 non-working public holiday under Article 3; official date announced annually).",
+      "localized_descriptions": {
+        "en": "Official non-working religious holiday on 10 Dhu al-Hijjah (lunar estimate unless officially confirmed).",
+        "tg-TJ": "Иди Қурбон — рӯзи истироҳати расмӣ (таърихи дақиқ ҳамасола эълон мешавад)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 12,
+        "day": 10
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Law of the Republic of Tajikistan 'On Holidays' (Articles 2 & 3)",
+      "source_url": "https://mmih.tj/SEARCH/DocumentView?DocumentId=114921"
+    }
+  ]
+}

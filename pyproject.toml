@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "parsikit"
-version = "3.3.2"
-description = "A production-grade pure Python library for Persian data infrastructure."
+version = "3.3.3"
+description = "A production-grade pure Python library for Persian and regional data infrastructure."
 readme = "README.md"
 authors = [
     { name = "Ali Kamrani", email = "kamrani.exe@gmail.com" }
@@ -28,6 +28,16 @@ classifiers = [
 [project.optional-dependencies]
 pydantic = ["pydantic>=2.0"]
 
+[tool.setuptools]
+include-package-data = true
+
 [tool.setuptools.packages.find]
 include = ["parsikit*"]
 exclude = ["tests*", "docs*", "examples*"]
+
+[tool.setuptools.package-data]
+"parsikit" = [
+    "calendar/datasets/*.json",
+    "calendar/datasets/*/*.json",
+    "calendar/locales/*.json",
+]

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "description": "ParsiKit Calendar Engine Event & Override Dataset Schema (effective_from denotes the first calendar year in which a recurring event is generated, not the legal enactment year)",
+  "valid_countries": ["IR", "AF", "TJ"],
+  "valid_categories": [
+    "national",
+    "religious",
+    "persian",
+    "historical",
+    "cultural",
+    "international",
+    "governmental"
+  ],
+  "valid_statuses": ["official", "calculated", "estimated", "provisional"],
+  "valid_rule_types": [
+    "fixed_date",
+    "gregorian_fixed",
+    "solar_hijri_fixed",
+    "one_time",
+    "date_range",
+    "nth_weekday",
+    "cross_calendar",
+    "lunar_estimated"
+  ],
+  "valid_calendar_systems": [
+    "iranian_solar_hijri",
+    "afghan_solar_hijri",
+    "gregorian",
+    "islamic_lunar"
+  ],
+  "valid_override_actions": ["replace_date", "cancel", "add", "update_status"],
+  "required_event_fields": [
+    "id",
+    "country",
+    "title",
+    "localized_titles",
+    "category",
+    "calendar_system",
+    "date_rule",
+    "is_public_holiday",
+    "is_non_working_day",
+    "is_cultural_observance",
+    "status",
+    "source",
+    "source_url"
+  ],
+  "required_override_fields": [
+    "id",
+    "country",
+    "year",
+    "action",
+    "status",
+    "source",
+    "source_url"
+  ],
+  "required_workday_fields": [
+    "id",
+    "country",
+    "year",
+    "month",
+    "day",
+    "is_non_working_day",
+    "source",
+    "source_url"
+  ]
+}

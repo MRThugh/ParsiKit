@@ -1,0 +1,29 @@
+{
+  "locale": "en",
+  "digits": "latin",
+  "months": {
+    "gregorian": [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ],
+    "iranian_solar_hijri": [
+      "Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar",
+      "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"
+    ],
+    "afghan_solar_hijri": [
+      "Hamal", "Sawr", "Jawza", "Saratan", "Asad", "Sunbula",
+      "Mizan", "Aqrab", "Qaws", "Jadi", "Dalw", "Hut"
+    ],
+    "islamic_lunar": [
+      "Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani",
+      "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",
+      "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"
+    ]
+  },
+  "weekdays": [
+    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+  ],
+  "weekdays_short": [
+    "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+  ]
+}

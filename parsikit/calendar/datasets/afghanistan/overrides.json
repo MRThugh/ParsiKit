@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "country": "AF",
+  "overrides": [
+    {
+      "id": "af.override.1403.eid_al_fitr",
+      "country": "AF",
+      "target_event_id": "af.eid_al_fitr",
+      "year": 1403,
+      "action": "replace_date",
+      "month": 1,
+      "day": 22,
+      "duration_days": 3,
+      "status": "official",
+      "override_scope": "yearly",
+      "source": "Official Lunar Sighting Announcement (1445 AH / 1403 SH)",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en",
+      "notes": "Eid al-Fitr 1403 observed starting 22 Hamal 1403 (2024-04-10)."
+    },
+    {
+      "id": "af.override.1404.eid_al_fitr",
+      "country": "AF",
+      "target_event_id": "af.eid_al_fitr",
+      "year": 1404,
+      "action": "replace_date",
+      "month": 1,
+      "day": 10,
+      "duration_days": 3,
+      "status": "official",
+      "override_scope": "yearly",
+      "source": "Official Lunar Sighting Announcement (1446 AH / 1404 SH)",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en",
+      "notes": "Eid al-Fitr 1404 observed starting 10 Hamal 1404 (2025-03-30)."
+    }
+  ]
+}

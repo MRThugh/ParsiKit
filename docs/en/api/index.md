@@ -4,6 +4,8 @@ Complete reference for all public modules and functions in **ParsiKit**:
 
 | Module | Description | Documentation |
 |---|---|---|
+| `parsikit.calendar` | Multi-country Modular Calendar Engine (`IR`, `AF`, `TJ`), events, overrides, and grids | [Calendar Engine Reference](calendar.md) |
+| `parsikit.extraction` | Universal Iranian Data Extractor for unstructured text with exact offsets & masking | [Extraction Reference](extraction.md) |
 | `parsikit.text` | Character standardization, ZWNJ, diacritics stripping, entity extraction, and masking | [Text Reference](text.md) |
 | `parsikit.validators` | National Code, mobile, landline, card, Sheba, bill, and plate validators | [Validators Reference](validators.md) |
 | `parsikit.models` | Rich domain models for identity and financial types (with Pydantic support) | [Models Reference](models.md) |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ParsiKit Documentation Completeness & Link Validation Engine (v3.3.2)
+ParsiKit Documentation Completeness & Link Validation Engine (v3.3.3)
 Author: Ali Kamrani (MRThugh)
 
 Validates:
@@ -34,8 +34,10 @@ CANONICAL_DOC_PAGES = [
     "troubleshooting.md",
     "api/index.md",
     "api/cache.md",
+    "api/calendar.md",
     "api/datetime.md",
     "api/dev_and_gui.md",
+    "api/extraction.md",
     "api/models.md",
     "api/number_and_currency.md",
     "api/reshaper.md",
@@ -44,6 +46,7 @@ CANONICAL_DOC_PAGES = [
     "guides/forms_and_security.md",
     "guides/gui_integration.md",
     "guides/web_backends.md",
+    "tutorials/calendar.md",
     "tutorials/datetime.md",
     "tutorials/models.md",
     "tutorials/numbers_and_currency.md",
@@ -95,9 +98,9 @@ def check_root_readmes():
         if "https://mrthugh.github.io/parsikit-website/" not in content:
             errors.append(f"{fname} lacks official website link 'https://mrthugh.github.io/parsikit-website/'")
             
-        # Check version 3.3.2
-        if "3.3.2" not in content:
-            errors.append(f"{fname} lacks version 3.3.2 reference")
+        # Check version 3.3.3
+        if "3.3.3" not in content:
+            errors.append(f"{fname} lacks version 3.3.3 reference")
             
     return errors
 

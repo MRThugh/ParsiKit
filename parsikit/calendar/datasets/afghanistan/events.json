@@ -1,0 +1,460 @@
+{
+  "schema_version": "1.0.0",
+  "country": "AF",
+  "calendar_system": "afghan_solar_hijri",
+  "events": [
+    {
+      "id": "af.nowruz",
+      "country": "AF",
+      "title": "Nowruz (Afghan New Year)",
+      "localized_titles": {
+        "en": "Nowruz (New Year / Farmers' Day)",
+        "fa-AF": "نوروز (جشن دهقان)",
+        "ps-AF": "نوروز (د بزګر ورځ)",
+        "fa-IR": "نوروز"
+      },
+      "description": "First day of the Afghan Solar Hijri year (1 Hamal).",
+      "localized_descriptions": {
+        "en": "Traditional Solar Hijri New Year on 1 Hamal.",
+        "fa-AF": "نخستین روز سال هجری شمسی در ۱ حمل.",
+        "ps-AF": "د لمریز هجري کال لومړۍ ورځ (۱ وري)."
+      },
+      "category": "persian",
+      "calendar_system": "afghan_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "afghan_solar_hijri",
+        "month": 1,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Official Afghan Taqwim & Constitutional Calendar Tradition",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.mujahideen_victory",
+      "country": "AF",
+      "title": "Mujahideen Victory Day",
+      "localized_titles": {
+        "en": "Mujahideen Victory Day",
+        "fa-AF": "روز پیروزی مجاهدین (۸ ثور)",
+        "ps-AF": "د مجاهدینو د بریا ورځ (۸ غویی)"
+      },
+      "description": "Commemorates April 28, 1992 (8 Sawr 1371).",
+      "localized_descriptions": {
+        "en": "Commemorates 8 Sawr 1371 (April 28, 1992).",
+        "fa-AF": "سالروز پیروزی مجاهدین در ۸ ثور ۱۳۷۱.",
+        "ps-AF": "د ۱۳۷۱ کال د غویي د ۸مې نېټې یادګار."
+      },
+      "category": "national",
+      "calendar_system": "afghan_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "afghan_solar_hijri",
+        "month": 2,
+        "day": 8
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Official Public Holidays of Afghanistan",
+      "source_url": "https://moj.gov.af/en/enforced-constitution-afghanistan"
+    },
+    {
+      "id": "af.independence_day",
+      "country": "AF",
+      "title": "Afghan Independence Day",
+      "localized_titles": {
+        "en": "Afghan Independence Day",
+        "fa-AF": "روز استرداد استقلال افغانستان (۲۸ اسد)",
+        "ps-AF": "د افغانستان د خپلواکۍ ورځ (۲۸ زمری)"
+      },
+      "description": "Commemorates the Treaty of Rawalpindi of August 19, 1919 (28 Asad 1298).",
+      "localized_descriptions": {
+        "en": "National Day celebrating the 1919 restoration of full sovereignty (28 Asad).",
+        "fa-AF": "سالروز استرداد استقلال افغانستان در ۲۸ اسد ۱۲۹۸.",
+        "ps-AF": "د ۱۹۱۹ کال د راولپنډۍ د تړون او خپلواکۍ یادګار (۲۸ زمری)."
+      },
+      "category": "national",
+      "calendar_system": "afghan_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "afghan_solar_hijri",
+        "month": 5,
+        "day": 28
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Official Public Holidays of Afghanistan",
+      "source_url": "https://moj.gov.af/en/enforced-constitution-afghanistan"
+    },
+    {
+      "id": "af.mehregan",
+      "country": "AF",
+      "title": "Mehregan",
+      "localized_titles": {
+        "en": "Mehregan Autumn Festival",
+        "fa-AF": "جشن مهرگان",
+        "ps-AF": "د مهرګان جشن"
+      },
+      "description": "Traditional Persian/Khorasani autumn harvest observance on 10 Mizan.",
+      "localized_descriptions": {
+        "en": "Cultural autumn harvest observance on 10 Mizan.",
+        "fa-AF": "آیین فرهنگی و خزانی مهرگان در ۱۰ میزان.",
+        "ps-AF": "د مني د حاصلاتو دودیز جشن (۱۰ تله)."
+      },
+      "category": "persian",
+      "calendar_system": "afghan_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "afghan_solar_hijri",
+        "month": 7,
+        "day": 10
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Afghan & Regional Cultural Heritage",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.yalda",
+      "country": "AF",
+      "title": "Shab-e Yalda (Chilla)",
+      "localized_titles": {
+        "en": "Yalda Night (Shab-e Chilla)",
+        "fa-AF": "شب یلدا (شب چله)",
+        "ps-AF": "د یلدا شپه (د چلې لومړۍ شپه)"
+      },
+      "description": "Traditional winter solstice eve celebrated on 30 Qaws.",
+      "localized_descriptions": {
+        "en": "Traditional winter solstice observance on 30 Qaws.",
+        "fa-AF": "آیین سنتی شب چله در ۳۰ قوس.",
+        "ps-AF": "د ژمي د لومړۍ شپې دودیزه نمانځنه (۳۰ لیندۍ)."
+      },
+      "category": "persian",
+      "calendar_system": "afghan_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "afghan_solar_hijri",
+        "month": 9,
+        "day": 30
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Afghan & Regional Cultural Heritage",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.sadeh",
+      "country": "AF",
+      "title": "Sadeh Festival",
+      "localized_titles": {
+        "en": "Sadeh Festival",
+        "fa-AF": "جشن سده",
+        "ps-AF": "د سده جشن"
+      },
+      "description": "Traditional mid-winter cultural observance on 10 Dalw.",
+      "localized_descriptions": {
+        "en": "Traditional cultural observance on 10 Dalw.",
+        "fa-AF": "جشن فرهنگی و تاریخی سده در ۱۰ دلو.",
+        "ps-AF": "تاریخي کلتوري جشن (۱۰ سلواغه)."
+      },
+      "category": "persian",
+      "calendar_system": "afghan_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "afghan_solar_hijri",
+        "month": 11,
+        "day": 10
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Afghan & Regional Cultural Heritage",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.liberation_day",
+      "country": "AF",
+      "title": "Liberation Day (Soviet Withdrawal)",
+      "localized_titles": {
+        "en": "Liberation Day (1989 Soviet Withdrawal)",
+        "fa-AF": "روز خروج نیروهای شوروی (۲۶ دلو)",
+        "ps-AF": "د شوروي ځواکونو د وتلو ورځ (۲۶ سلواغه)"
+      },
+      "description": "Marks the completion of the Soviet troop withdrawal on February 15, 1989 (26 Dalw 1367).",
+      "localized_descriptions": {
+        "en": "Historical commemoration of February 15, 1989.",
+        "fa-AF": "سالروز خروج کامل قوای شوروی در ۱۵ فبروری ۱۹۸۹.",
+        "ps-AF": "د ۱۹۸۹ کال د فبروري ۱۵مې تاریخي ورځ."
+      },
+      "category": "historical",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "gregorian_fixed",
+        "calendar_system": "gregorian",
+        "month": 2,
+        "day": 15
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "calculated",
+      "source": "Official Public Holidays of Afghanistan",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.intl_womens_day",
+      "country": "AF",
+      "title": "International Women's Day",
+      "localized_titles": {
+        "en": "International Women's Day",
+        "fa-AF": "روز جهانی زن",
+        "ps-AF": "د ښځو نړیواله ورځ"
+      },
+      "description": "United Nations International Women's Day (March 8).",
+      "localized_descriptions": {
+        "en": "International observance held on March 8.",
+        "fa-AF": "روز جهانی زن (۸ مارچ).",
+        "ps-AF": "د ښځو نړیواله ورځ (۸ مارچ)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "gregorian_fixed",
+        "calendar_system": "gregorian",
+        "month": 3,
+        "day": 8
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "calculated",
+      "source": "United Nations International Observances",
+      "source_url": "https://www.un.org/en/observances/womens-day"
+    },
+    {
+      "id": "af.intl_workers_day",
+      "country": "AF",
+      "title": "International Workers' Day",
+      "localized_titles": {
+        "en": "International Workers' Day",
+        "fa-AF": "روز جهانی کارگر",
+        "ps-AF": "د کارګرانو نړیواله ورځ"
+      },
+      "description": "International Workers' Day observed on May 1.",
+      "localized_descriptions": {
+        "en": "Public holiday on May 1.",
+        "fa-AF": "روز جهانی کارگر (۱ می).",
+        "ps-AF": "د کارګرانو نړیواله ورځ (۱ می)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "gregorian_fixed",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "calculated",
+      "source": "Official Public Holidays of Afghanistan",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.ashura",
+      "country": "AF",
+      "title": "Ashura",
+      "localized_titles": {
+        "en": "Ashura",
+        "fa-AF": "روز عاشورا (۱۰ محرم)",
+        "ps-AF": "د عاشورا ورځ (۱۰ محرم)"
+      },
+      "description": "10th of Muharram observance (subject to crescent sighting).",
+      "localized_descriptions": {
+        "en": "10 Muharram religious holiday (lunar estimate unless officially confirmed).",
+        "fa-AF": "دهم محرم الحرام (بر پایه تقویم قمری).",
+        "ps-AF": "د محرم لسمه ورځ (قمري تقویم)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 1,
+        "day": 10
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Public Holidays of Afghanistan",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.mawlid",
+      "country": "AF",
+      "title": "Mawlid al-Nabi",
+      "localized_titles": {
+        "en": "Mawlid al-Nabi (Prophet's Birthday)",
+        "fa-AF": "میلاد النبی (۱۲ ربیع‌الاول)",
+        "ps-AF": "د حضرت محمد (ص) میلاد (۱۲ ربیع‌الاول)"
+      },
+      "description": "12th of Rabi al-Awwal religious holiday.",
+      "localized_descriptions": {
+        "en": "12 Rabi al-Awwal religious holiday (lunar estimate).",
+        "fa-AF": "دوازدهم ربیع‌الاول (بر پایه تقویم قمری).",
+        "ps-AF": "د ربیع‌الاول ۱۲مه نېټه (قمري تقویم)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 3,
+        "day": 12
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Public Holidays of Afghanistan",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.first_ramadan",
+      "country": "AF",
+      "title": "First Day of Ramadan",
+      "localized_titles": {
+        "en": "First Day of Ramadan",
+        "fa-AF": "اول ماه مبارک رمضان",
+        "ps-AF": "د روژې مبارکې لومړۍ ورځ"
+      },
+      "description": "1st of Ramadan observance.",
+      "localized_descriptions": {
+        "en": "First day of Ramadan (lunar estimate).",
+        "fa-AF": "نخستین روز ماه رمضان.",
+        "ps-AF": "د رمضان المبارک لومړۍ ورځ."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 9,
+        "day": 1
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Public Holidays of Afghanistan",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.eid_al_fitr",
+      "country": "AF",
+      "title": "Eid al-Fitr",
+      "localized_titles": {
+        "en": "Eid al-Fitr",
+        "fa-AF": "عید سعید فطر",
+        "ps-AF": "کوچنی اختر"
+      },
+      "description": "1st to 3rd of Shawwal.",
+      "localized_descriptions": {
+        "en": "Three-day public holiday for Eid al-Fitr (1-3 Shawwal, lunar estimate).",
+        "fa-AF": "عید سعید فطر (۱ تا ۳ شوال).",
+        "ps-AF": "د کوچني اختر درې ورځې (۱ تر ۳ شوال)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 10,
+        "day": 1,
+        "duration_days": 3
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Public Holidays of Afghanistan",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.day_of_arafa",
+      "country": "AF",
+      "title": "Day of Arafa",
+      "localized_titles": {
+        "en": "Day of Arafa",
+        "fa-AF": "روز عرفه (۹ ذی‌الحجه)",
+        "ps-AF": "د عرفې ورځ (۹ ذی‌الحجه)"
+      },
+      "description": "9th of Dhu al-Hijjah.",
+      "localized_descriptions": {
+        "en": "9 Dhu al-Hijjah public holiday (lunar estimate).",
+        "fa-AF": "نهم ذی‌الحجه (روز عرفه).",
+        "ps-AF": "د ذی‌الحجې نهمه (د عرفې ورځ)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 12,
+        "day": 9
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Public Holidays of Afghanistan",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    },
+    {
+      "id": "af.eid_al_adha",
+      "country": "AF",
+      "title": "Eid al-Adha",
+      "localized_titles": {
+        "en": "Eid al-Adha",
+        "fa-AF": "عید سعید قربان (عید اضحی)",
+        "ps-AF": "لوی اختر"
+      },
+      "description": "10th to 12th of Dhu al-Hijjah.",
+      "localized_descriptions": {
+        "en": "Three-day public holiday for Eid al-Adha (10-12 Dhu al-Hijjah, lunar estimate).",
+        "fa-AF": "عید سعید اضحی (۱۰ تا ۱۲ ذی‌الحجه).",
+        "ps-AF": "د لوی اختر درې ورځې (۱۰ تر ۱۲ ذی‌الحجه)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 12,
+        "day": 10,
+        "duration_days": 3
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Public Holidays of Afghanistan",
+      "source_url": "https://afghanistan.af/pages/taqwim/?lang=en"
+    }
+  ]
+}

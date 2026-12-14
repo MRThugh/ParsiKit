@@ -1,0 +1,994 @@
+{
+  "schema_version": "1.0.0",
+  "country": "IR",
+  "calendar_system": "iranian_solar_hijri",
+  "events": [
+    {
+      "id": "ir.nowruz",
+      "country": "IR",
+      "title": "Nowruz (New Year)",
+      "localized_titles": {
+        "en": "Nowruz (Persian New Year)",
+        "fa-IR": "عید نوروز",
+        "fa-AF": "نوروز",
+        "tg-TJ": "Наврӯз"
+      },
+      "description": "Official Iranian New Year celebration spanning 1 to 4 Farvardin.",
+      "localized_descriptions": {
+        "en": "Official Iranian New Year public holiday from 1 to 4 Farvardin.",
+        "fa-IR": "جشن سال نو خورشیدی و تعطیلات رسمی نوروز از ۱ تا ۴ فروردین."
+      },
+      "category": "persian",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "date_range",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 1,
+        "day": 1,
+        "end_month": 1,
+        "end_day": 4,
+        "duration_days": 4
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.islamic_republic_day",
+      "country": "IR",
+      "title": "Islamic Republic Day",
+      "localized_titles": {
+        "en": "Islamic Republic Day",
+        "fa-IR": "روز جمهوری اسلامی ایران"
+      },
+      "description": "Commemorates the 1979 referendum establishing the Islamic Republic.",
+      "localized_descriptions": {
+        "en": "Official national holiday on 12 Farvardin.",
+        "fa-IR": "سالروز همه‌پرسی نظام جمهوری اسلامی ایران (۱۲ فروردین ۱۳۵۸)."
+      },
+      "category": "national",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 1,
+        "day": 12
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.sizdah_bedar",
+      "country": "IR",
+      "title": "Nature Day (Sizdah Bedar)",
+      "localized_titles": {
+        "en": "Nature Day (Sizdah Bedar)",
+        "fa-IR": "روز طبیعت (سیزده‌به‌در)"
+      },
+      "description": "Traditional Persian Nature Day marking the end of Nowruz festivities.",
+      "localized_descriptions": {
+        "en": "Traditional Nature Day on 13 Farvardin.",
+        "fa-IR": "روز طبیعت و پایان جشن‌های نوروزی در ۱۳ فروردین."
+      },
+      "category": "persian",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 1,
+        "day": 13
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.saadi_day",
+      "country": "IR",
+      "title": "Saadi Commemoration Day",
+      "localized_titles": {
+        "en": "Saadi Commemoration Day",
+        "fa-IR": "روز بزرگداشت سعدی"
+      },
+      "description": "Cultural day honoring classical Persian poet Saadi Shirazi.",
+      "localized_descriptions": {
+        "en": "National cultural observance honoring Saadi Shirazi on 1 Ordibehesht.",
+        "fa-IR": "روز بزرگداشت استاد سخن سعدی شیرازی در ۱ اردیبهشت."
+      },
+      "category": "cultural",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 2,
+        "day": 1
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Supreme Council of the Cultural Revolution Official Calendar",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.ferdowsi_day",
+      "country": "IR",
+      "title": "Ferdowsi & Persian Language Day",
+      "localized_titles": {
+        "en": "Ferdowsi & Persian Language Day",
+        "fa-IR": "روز بزرگداشت فردوسی و پاسداشت زبان فارسی"
+      },
+      "description": "Cultural observance honoring Abu al-Qasim Ferdowsi and the Persian language.",
+      "localized_descriptions": {
+        "en": "Cultural observance on 25 Ordibehesht.",
+        "fa-IR": "روز بزرگداشت حکیم ابوالقاسم فردوسی و پاسداشت زبان فارسی در ۲۵ اردیبهشت."
+      },
+      "category": "cultural",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 2,
+        "day": 25
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.khomeini_demise",
+      "country": "IR",
+      "title": "Demise of Imam Khomeini",
+      "localized_titles": {
+        "en": "Anniversary of the Demise of Imam Khomeini",
+        "fa-IR": "رحلت امام خمینی"
+      },
+      "description": "Official public holiday commemorating the passing of Ayatollah Ruhollah Khomeini in 1989.",
+      "localized_descriptions": {
+        "en": "Official holiday on 14 Khordad.",
+        "fa-IR": "سالروز رحلت بنیان‌گذار جمهوری اسلامی ایران (۱۴ خرداد ۱۳۶۸)."
+      },
+      "category": "historical",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 3,
+        "day": 14
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.khordad_15_uprising",
+      "country": "IR",
+      "title": "15 Khordad Uprising",
+      "localized_titles": {
+        "en": "15 Khordad Uprising Anniversary",
+        "fa-IR": "قیام ۱۵ خرداد"
+      },
+      "description": "Commemorates the 15 Khordad 1342 (June 5, 1963) uprising.",
+      "localized_descriptions": {
+        "en": "Official holiday on 15 Khordad.",
+        "fa-IR": "سالروز قیام ۱۵ خرداد ۱۳۴۲."
+      },
+      "category": "historical",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 3,
+        "day": 15
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.tirgan",
+      "country": "IR",
+      "title": "Tirgan Festival",
+      "localized_titles": {
+        "en": "Tirgan Festival",
+        "fa-IR": "جشن تیرگان"
+      },
+      "description": "Traditional Persian midsummer festival observed on 13 Tir.",
+      "localized_descriptions": {
+        "en": "Traditional Persian cultural festival on 13 Tir.",
+        "fa-IR": "جشن باستانی تیرگان در ۱۳ تیر."
+      },
+      "category": "persian",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 4,
+        "day": 13
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Iranian Cultural Heritage & Historical Calendar Records",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.constitutional_revolution_day",
+      "country": "IR",
+      "title": "Persian Constitutional Revolution Day",
+      "localized_titles": {
+        "en": "Constitutional Revolution Day",
+        "fa-IR": "روز صدور فرمان مشروطیت"
+      },
+      "description": "Anniversary of the 1906 Constitutional Decree (14 Mordad 1285).",
+      "localized_descriptions": {
+        "en": "Historical anniversary of the 1906 Persian Constitutional Decree.",
+        "fa-IR": "سالروز صدور فرمان مشروطیت (۱۴ مرداد ۱۲۸۵)."
+      },
+      "category": "historical",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 5,
+        "day": 14
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.mehregan",
+      "country": "IR",
+      "title": "Mehregan Festival",
+      "localized_titles": {
+        "en": "Mehregan Festival",
+        "fa-IR": "جشن مهرگان"
+      },
+      "description": "Traditional Persian autumn harvest and friendship festival on 10 Mehr.",
+      "localized_descriptions": {
+        "en": "Traditional Persian autumn festival observed on 10 Mehr (historically 16 Mehr).",
+        "fa-IR": "جشن باستانی مهرگان در ۱۰ مهر."
+      },
+      "category": "persian",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 7,
+        "day": 10
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Iranian Cultural Heritage & Historical Calendar Records",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.hafez_day",
+      "country": "IR",
+      "title": "Hafez Commemoration Day",
+      "localized_titles": {
+        "en": "Hafez Commemoration Day",
+        "fa-IR": "روز بزرگداشت حافظ"
+      },
+      "description": "Cultural observance honoring classical Persian poet Hafez Shirazi.",
+      "localized_descriptions": {
+        "en": "Cultural observance on 20 Mehr.",
+        "fa-IR": "روز بزرگداشت حافظ شیرازی در ۲۰ مهر."
+      },
+      "category": "cultural",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 7,
+        "day": 20
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.yalda",
+      "country": "IR",
+      "title": "Yalda Night (Shab-e Yalda)",
+      "localized_titles": {
+        "en": "Yalda Night (Winter Solstice Eve)",
+        "fa-IR": "شب یلدا (چله)"
+      },
+      "description": "Traditional Persian winter solstice celebration on the night of 30 Azar.",
+      "localized_descriptions": {
+        "en": "Traditional Persian celebration on 30 Azar marking the longest night of the year.",
+        "fa-IR": "آیین باستانی شب یلدا (شب چله) در ۳۰ آذر."
+      },
+      "category": "persian",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 9,
+        "day": 30
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.sadeh",
+      "country": "IR",
+      "title": "Sadeh Festival",
+      "localized_titles": {
+        "en": "Sadeh Festival",
+        "fa-IR": "جشن سده"
+      },
+      "description": "Ancient Persian mid-winter fire festival observed on 10 Bahman.",
+      "localized_descriptions": {
+        "en": "Traditional Persian mid-winter festival on 10 Bahman.",
+        "fa-IR": "جشن باستانی سده در ۱۰ بهمن."
+      },
+      "category": "persian",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 11,
+        "day": 10
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Iranian Cultural Heritage & Historical Calendar Records",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.islamic_revolution_victory",
+      "country": "IR",
+      "title": "Islamic Revolution Victory Day",
+      "localized_titles": {
+        "en": "Islamic Revolution Victory Day",
+        "fa-IR": "پیروزی انقلاب اسلامی"
+      },
+      "description": "National day commemorating the 1979 Iranian Revolution on 22 Bahman.",
+      "localized_descriptions": {
+        "en": "Official national holiday on 22 Bahman.",
+        "fa-IR": "سالروز پیروزی انقلاب اسلامی ایران در ۲۲ بهمن ۱۳۵۷."
+      },
+      "category": "national",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 11,
+        "day": 22
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.sepandarmazgan",
+      "country": "IR",
+      "title": "Sepandarmazgan",
+      "localized_titles": {
+        "en": "Sepandarmazgan (Day of Love & Earth)",
+        "fa-IR": "جشن سپندارمذگان"
+      },
+      "description": "Ancient Persian festival honoring earth, devotion, and love on 5 Esfand.",
+      "localized_descriptions": {
+        "en": "Traditional Persian cultural observance on 5 Esfand.",
+        "fa-IR": "جشن باستانی سپندارمذگان در ۵ اسفند."
+      },
+      "category": "persian",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 12,
+        "day": 5
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "official",
+      "source": "Iranian Cultural Heritage & Historical Calendar Records",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.chaharshanbe_suri",
+      "country": "IR",
+      "title": "Chaharshanbe Suri",
+      "localized_titles": {
+        "en": "Chaharshanbe Suri",
+        "fa-IR": "چهارشنبه‌سوری"
+      },
+      "description": "Traditional Persian Festival of Fire celebrated on the eve of the last Wednesday of Esfand.",
+      "localized_descriptions": {
+        "en": "Traditional fire festival occurring on the last Wednesday of the Solar Hijri year (celebrated Tuesday eve).",
+        "fa-IR": "جشن سنتی چهارشنبه‌سوری در آخرین چهارشنبه سال (عصر سه‌شنبه آخر سال)."
+      },
+      "category": "persian",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "nth_weekday",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 12,
+        "weekday": 2,
+        "nth": -1
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "calculated",
+      "source": "Traditional Iranian Calendar Customs",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.oil_nationalization",
+      "country": "IR",
+      "title": "Oil Industry Nationalization Day",
+      "localized_titles": {
+        "en": "Oil Industry Nationalization Day",
+        "fa-IR": "روز ملی شدن صنعت نفت"
+      },
+      "description": "Commemorates the nationalization of the Iranian oil industry on 29 Esfand 1329.",
+      "localized_descriptions": {
+        "en": "Official holiday on 29 Esfand.",
+        "fa-IR": "سالروز ملی شدن صنعت نفت ایران (۲۹ اسفند ۱۳۲۹)."
+      },
+      "category": "historical",
+      "calendar_system": "iranian_solar_hijri",
+      "date_rule": {
+        "rule_type": "fixed_date",
+        "calendar_system": "iranian_solar_hijri",
+        "month": 12,
+        "day": 29
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "official",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.intl_womens_day",
+      "country": "IR",
+      "title": "International Women's Day",
+      "localized_titles": {
+        "en": "International Women's Day",
+        "fa-IR": "روز جهانی زن"
+      },
+      "description": "United Nations International Women's Day (March 8).",
+      "localized_descriptions": {
+        "en": "International observance held on March 8.",
+        "fa-IR": "روز جهانی زن (۸ مارس)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "gregorian_fixed",
+        "calendar_system": "gregorian",
+        "month": 3,
+        "day": 8
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "calculated",
+      "source": "United Nations International Observances",
+      "source_url": "https://www.un.org/en/observances/womens-day"
+    },
+    {
+      "id": "ir.intl_workers_day",
+      "country": "IR",
+      "title": "International Workers' Day",
+      "localized_titles": {
+        "en": "International Workers' Day",
+        "fa-IR": "روز جهانی کارگر"
+      },
+      "description": "International Workers' Day observed on May 1.",
+      "localized_descriptions": {
+        "en": "International observance held on May 1.",
+        "fa-IR": "روز جهانی کارگر (۱ مه)."
+      },
+      "category": "international",
+      "calendar_system": "gregorian",
+      "date_rule": {
+        "rule_type": "gregorian_fixed",
+        "calendar_system": "gregorian",
+        "month": 5,
+        "day": 1
+      },
+      "is_public_holiday": false,
+      "is_non_working_day": false,
+      "is_cultural_observance": true,
+      "status": "calculated",
+      "source": "International Labour Observances",
+      "source_url": "https://www.un.org/en/observances"
+    },
+    {
+      "id": "ir.tasua",
+      "country": "IR",
+      "title": "Tasua",
+      "localized_titles": {
+        "en": "Tasua",
+        "fa-IR": "تاسوعای حسینی"
+      },
+      "description": "9th of Muharram observance.",
+      "localized_descriptions": {
+        "en": "Ninth day of Muharram (lunar calendar; subject to official crescent announcement).",
+        "fa-IR": "تاسوعای حسینی (۹ محرم)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 1,
+        "day": 9
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.ashura",
+      "country": "IR",
+      "title": "Ashura",
+      "localized_titles": {
+        "en": "Ashura",
+        "fa-IR": "عاشورای حسینی"
+      },
+      "description": "10th of Muharram observance.",
+      "localized_descriptions": {
+        "en": "Tenth day of Muharram (lunar calendar; subject to official crescent announcement).",
+        "fa-IR": "عاشورای حسینی (۱۰ محرم)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 1,
+        "day": 10
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.arbaeen",
+      "country": "IR",
+      "title": "Arbaeen",
+      "localized_titles": {
+        "en": "Arbaeen",
+        "fa-IR": "اربعین حسینی"
+      },
+      "description": "20th of Safar observance.",
+      "localized_descriptions": {
+        "en": "Twentieth day of Safar (lunar calendar).",
+        "fa-IR": "اربعین حسینی (۲۰ صفر)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 2,
+        "day": 20
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.prophet_demise",
+      "country": "IR",
+      "title": "Demise of Prophet Muhammad & Martyrdom of Imam Hasan",
+      "localized_titles": {
+        "en": "Demise of Prophet Muhammad & Martyrdom of Imam Hasan",
+        "fa-IR": "رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)"
+      },
+      "description": "28th of Safar religious observance.",
+      "localized_descriptions": {
+        "en": "28 Safar (lunar calendar).",
+        "fa-IR": "رحلت حضرت رسول اکرم (ص) و شهادت امام حسن مجتبی (ع) (۲۸ صفر)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 2,
+        "day": 28
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.imam_reza_martyrdom",
+      "country": "IR",
+      "title": "Martyrdom of Imam Reza",
+      "localized_titles": {
+        "en": "Martyrdom of Imam Reza",
+        "fa-IR": "شهادت امام رضا (ع)"
+      },
+      "description": "Last day of Safar (29 or 30 Safar).",
+      "localized_descriptions": {
+        "en": "End of Safar religious observance (lunar calendar).",
+        "fa-IR": "شهادت امام رضا (ع) (پایان ماه صفر)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 2,
+        "day": 29
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.imam_askari_martyrdom",
+      "country": "IR",
+      "title": "Martyrdom of Imam Hasan al-Askari",
+      "localized_titles": {
+        "en": "Martyrdom of Imam Hasan al-Askari",
+        "fa-IR": "شهادت امام حسن عسکری (ع)"
+      },
+      "description": "8th of Rabi al-Awwal.",
+      "localized_descriptions": {
+        "en": "8 Rabi al-Awwal religious observance (lunar calendar).",
+        "fa-IR": "شهادت امام حسن عسکری (ع) (۸ ربیع‌الاول)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 3,
+        "day": 8
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.prophet_imam_sadiq_birth",
+      "country": "IR",
+      "title": "Birth of Prophet Muhammad & Imam Sadiq",
+      "localized_titles": {
+        "en": "Birth of Prophet Muhammad & Imam Sadiq",
+        "fa-IR": "ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)"
+      },
+      "description": "17th of Rabi al-Awwal.",
+      "localized_descriptions": {
+        "en": "17 Rabi al-Awwal religious holiday (lunar calendar).",
+        "fa-IR": "ولادت حضرت رسول اکرم (ص) و امام جعفر صادق (ع) (۱۷ ربیع‌الاول)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 3,
+        "day": 17
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.fatima_martyrdom",
+      "country": "IR",
+      "title": "Martyrdom of Lady Fatimah",
+      "localized_titles": {
+        "en": "Martyrdom of Lady Fatimah",
+        "fa-IR": "شهادت حضرت فاطمه زهرا (س)"
+      },
+      "description": "3rd of Jumada al-Thani.",
+      "localized_descriptions": {
+        "en": "3 Jumada al-Thani religious observance (lunar calendar).",
+        "fa-IR": "شهادت حضرت فاطمه زهرا (س) (۳ جمادی‌الثانی)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 6,
+        "day": 3
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.imam_ali_birth",
+      "country": "IR",
+      "title": "Birth of Imam Ali",
+      "localized_titles": {
+        "en": "Birth of Imam Ali",
+        "fa-IR": "ولادت امام علی (ع)"
+      },
+      "description": "13th of Rajab.",
+      "localized_descriptions": {
+        "en": "13 Rajab religious holiday (lunar calendar).",
+        "fa-IR": "ولادت حضرت علی (ع) (۱۳ رجب)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 7,
+        "day": 13
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.mabath",
+      "country": "IR",
+      "title": "Mab'ath",
+      "localized_titles": {
+        "en": "Mab'ath (Prophet's Appointment)",
+        "fa-IR": "مبعث پیامبر اکرم (ص)"
+      },
+      "description": "27th of Rajab.",
+      "localized_descriptions": {
+        "en": "27 Rajab religious holiday (lunar calendar).",
+        "fa-IR": "عید مبعث حضرت رسول اکرم (ص) (۲۷ رجب)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 7,
+        "day": 27
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.imam_mahdi_birth",
+      "country": "IR",
+      "title": "Birth of Imam Mahdi (Mid-Sha'ban)",
+      "localized_titles": {
+        "en": "Birth of Imam Mahdi (Mid-Sha'ban)",
+        "fa-IR": "ولادت حضرت قائم (عج) - نیمه شعبان"
+      },
+      "description": "15th of Sha'ban.",
+      "localized_descriptions": {
+        "en": "15 Sha'ban religious holiday (lunar calendar).",
+        "fa-IR": "ولادت حضرت مهدی (عج) در نیمه شعبان (۱۵ شعبان)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 8,
+        "day": 15
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.imam_ali_martyrdom",
+      "country": "IR",
+      "title": "Martyrdom of Imam Ali",
+      "localized_titles": {
+        "en": "Martyrdom of Imam Ali",
+        "fa-IR": "شهادت حضرت علی (ع)"
+      },
+      "description": "21st of Ramadan.",
+      "localized_descriptions": {
+        "en": "21 Ramadan religious observance (lunar calendar).",
+        "fa-IR": "شهادت حضرت علی (ع) (۲۱ رمضان)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 9,
+        "day": 21
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.eid_al_fitr",
+      "country": "IR",
+      "title": "Eid al-Fitr",
+      "localized_titles": {
+        "en": "Eid al-Fitr",
+        "fa-IR": "عید سعید فطر"
+      },
+      "description": "1st and 2nd of Shawwal.",
+      "localized_descriptions": {
+        "en": "Two-day public holiday celebrating the end of Ramadan (1-2 Shawwal).",
+        "fa-IR": "عید سعید فطر و روز بعد از آن (۱ و ۲ شوال)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 10,
+        "day": 1,
+        "duration_days": 2
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.imam_sadiq_martyrdom",
+      "country": "IR",
+      "title": "Martyrdom of Imam Jafar al-Sadiq",
+      "localized_titles": {
+        "en": "Martyrdom of Imam Jafar al-Sadiq",
+        "fa-IR": "شهادت امام جعفر صادق (ع)"
+      },
+      "description": "25th of Shawwal.",
+      "localized_descriptions": {
+        "en": "25 Shawwal religious observance (lunar calendar).",
+        "fa-IR": "شهادت امام جعفر صادق (ع) (۲۵ شوال)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 10,
+        "day": 25
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.eid_al_adha",
+      "country": "IR",
+      "title": "Eid al-Adha (Eid-e Qorban)",
+      "localized_titles": {
+        "en": "Eid al-Adha",
+        "fa-IR": "عید سعید قربان"
+      },
+      "description": "10th of Dhu al-Hijjah.",
+      "localized_descriptions": {
+        "en": "10 Dhu al-Hijjah public holiday (lunar calendar).",
+        "fa-IR": "عید سعید قربان (۱۰ ذی‌الحجه)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 12,
+        "day": 10
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    },
+    {
+      "id": "ir.eid_al_ghadir",
+      "country": "IR",
+      "title": "Eid al-Ghadir",
+      "localized_titles": {
+        "en": "Eid al-Ghadir",
+        "fa-IR": "عید سعید غدیر خم"
+      },
+      "description": "18th of Dhu al-Hijjah.",
+      "localized_descriptions": {
+        "en": "18 Dhu al-Hijjah public holiday (lunar calendar).",
+        "fa-IR": "عید سعید غدیر خم (۱۸ ذی‌الحجه)."
+      },
+      "category": "religious",
+      "calendar_system": "islamic_lunar",
+      "date_rule": {
+        "rule_type": "lunar_estimated",
+        "calendar_system": "islamic_lunar",
+        "month": 12,
+        "day": 18
+      },
+      "is_public_holiday": true,
+      "is_non_working_day": true,
+      "is_cultural_observance": false,
+      "status": "estimated",
+      "source": "Official Calendar of the Institute of Geophysics, University of Tehran",
+      "source_url": "https://calendar.ut.ac.ir/"
+    }
+  ]
+}
