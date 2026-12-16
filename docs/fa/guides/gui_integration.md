@@ -52,7 +52,7 @@ layout = QVBoxLayout()
 
 card_input = QLineEdit()
 card_input.setPlaceholderText("شماره کارت ۱۶ رقمی...")
-parsikit.bind_persian_input(card_input, input_type="card")
+parsikit.bind_persian_input(card_input, input_type="card_number")
 
 layout.addWidget(card_input)
 window.setLayout(layout)
@@ -64,7 +64,7 @@ app.exec_()
 
 ## ۳. قابلیت‌های پیشرفته تایپ هوشمند و حفظ نشانگر (Cursor Tracking)
 
-در نسخه‌ی ۳.۳.۱ با استفاده از محاسبه‌ی موقعیت نسبی کاراکترها، نشانگر ماوس/کیبورد در زمان تایپ، حذف و جایگزینی در میانه‌ی کلمات هرگز به انتهای سطر پرش نمی‌کند.
+با استفاده از الگوریتم حفظ مکان‌نما، تبدیل شاخص‌های UTF-16 در Qt و نگهداری رویدادهای موجود با `add="+"` در Tkinter، نشانگر در زمان تایپ، حذف و جایگزینی در میانه متن پرش نمی‌کند.
 
 ```python
 # فعال‌سازی میانبرهای متنی، اصلاح هوشمند نیم‌فاصله و ارقام فارسی
@@ -77,16 +77,17 @@ parsikit.bind_persian_input(
     enable_shortcuts=True
 )
 
-# آزادسازی و قطع اتصال در زمان تخریب ویجت
+# آزادسازی و قطع اتصال ایمن تنها هندلرهای پارسی‌کیت
 parsikit.unbind_persian_input(entry)
 ```
 
 ---
 
 ## انواع فیلدهای پشتیبانی شده در `bind_persian_input`:
-- `"text"`: زیباسازی و استانداردسازی فاصله‌های متن فارسی
-- `"national_code"`: قالب ۳-۶-۱ کد ملی
-- `"card"` یا `"card_number"`: قالب ۴ تکه‌ای شماره کارت بانکی
+- `"text"`: زیباسازی و استانداردسازی حروف و فاصله‌های متن فارسی (برای `tk.Entry`، `tk.Text`، `ctk.CTkEntry`، `ctk.CTkTextbox`، `QLineEdit`، `QTextEdit` و `QPlainTextEdit`)
+- `"national_code"`: قالب ۳-۶-۱ کد ملی (`XXX-XXXXXX-X`)
+- `"card_number"`: قالب ۴ تکه‌ای شماره کارت بانکی (`XXXX-XXXX-XXXX-XXXX`)
 - `"postal_code"`: قالب ۵-۵ کد پستی (`XXXXX-XXXXX`)
 - `"sheba"`: قالب استاندارد شماره شبا با پیشوند `IR` و فواصل ۴ تایی
-- `"mobile"`: قالب شماره تلفن همراه با پیشوند استاندارد
+
+> **وابستگی‌های اختیاری و محیط بدون نمایشگر:** پارسی‌کیت فریم‌ورک‌های گرافیکی را همراه خود نصب نمی‌کند؛ بسته مورد نیاز (`tkinter`، `customtkinter`، `PySide6`، `PyQt6`) را جداگانه نصب کنید و برای اجرای تست‌های Qt در سرورهای بدون نمایشگر مقدار `QT_QPA_PLATFORM=offscreen` را تنظیم نمایید.

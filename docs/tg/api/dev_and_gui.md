@@ -29,20 +29,22 @@
 ### `reshape_paragraph_for_graphics(text: str, max_chars_per_line: int, reverse: bool = True) -> list[str]`
 Тақсим ва бозсозии бандҳои дарози матнӣ ба сатрҳои мувофиқ барои расмкашӣ.
 
-### `bind_persian_input(widget, input_type: str = "text", *, digit_style: str = "auto", smart_spacing: bool = False, snippets: dict[str, str] | None = None, enable_shortcuts: bool = True) -> None`
+### `bind_persian_input(widget, input_type: Literal["text", "national_code", "card_number", "postal_code", "sheba"] = "text", *, digit_style: Literal["persian", "english", "native", "none"] | None = None, smart_spacing: bool = False, snippets: dict[str, str] | None = None, enable_shortcuts: bool = False) -> None`
 Пайваст кардани ёвари худкори навишти форсӣ ба майдонҳои вуруди графикӣ:
-- **Китобхонаҳои дастгиришаванда**:
-  - Майдонҳои Tkinter (`tk.Entry`, `tk.Text`)
-  - Элементҳои CustomTkinter (`ctk.CTkEntry`)
+- **Китобхонаҳои дастгиришаванда (вобастагиҳои ихтиёрии беруна)**:
+  - Майдонҳои Tkinter (`tk.Entry`, `ttk.Entry`, `tk.Text`)
+  - Элементҳои CustomTkinter (`ctk.CTkEntry`, `ctk.CTkTextbox`)
   - Фреймворки Qt (`QLineEdit`, `QTextEdit`, `QPlainTextEdit` дар PyQt5, PyQt6, PySide2, PySide6)
+  - *Эзоҳ:* Китобхонаҳои графикӣ бо ParsiKit насб намешаванд ва танҳо ҳангоми ниёз алоҳида насб мегарданд.
 - **Нигоҳдории ҳушманди мавқеи курсор (Cursor Tracking)**:
-  - Пешгирӣ аз ҷаҳиши ногаҳонии курсор ба охири сатр ҳангоми воридкунӣ, поксозӣ ё таҳрир дар миёнаи матн.
+  - Пешгирӣ аз ҷаҳиши курсор бо `SequenceMatcher` ва табдили дақиқи индекси UTF-16 барои эмоҷиҳо дар Qt.
+  - Ҳифзи рӯйдодҳои мавҷудаи барнома дар Tkinter (`add="+"`), сарфи назар кардани тугмаҳои `Ctrl`/`Alt` ва ивази забон ва нигоҳдории таърихи Undo.
 - **Параметрҳо**:
-  - `input_type`: навъи вурудӣ (`"text"`, `"national_code"`, `"mobile"`, `"card"`, ё `"sheba"`).
-  - `digit_style`: тарзи табдили рақамҳо (`"auto"`, `"persian"`, `"english"`, ё `"none"`).
-  - `smart_spacing`: ислоҳи худкори нимафосилаҳо (`ме-`, `-ҳо`).
+  - `input_type`: навъи вурудӣ (`"text"`, `"national_code"`, `"card_number"`, `"postal_code"`, ё `"sheba"`).
+  - `digit_style`: тарзи табдили рақамҳо (`None`, `"persian"`, `"english"`, `"native"`, ё `"none"`).
+  - `smart_spacing`: ислоҳи худкори нимафосилаҳо (`ме-`, `-ҳо`) бо ҳифзи фосилаи фаъоли чоп.
   - `snippets`: луғати ихтисорот барои ҷойгузинии зуд.
-  - `enable_shortcuts`: фаъолсозии тугмаҳои ёрирасон ба мисли Shift+Space.
+  - `enable_shortcuts`: пешфарз `False`; ҳангоми `True` тугмаҳои `Shift+Space`-ро фаъол месозад.
 
 ### `unbind_persian_input(widget) -> None`
-Қатъи бехатари пайвасти ҳолати навишт аз виҷети графикӣ.
+Қатъи бехатари пайвасти идоракунандаҳои ParsiKit (аз ҷумла ҷудосозии `QShortcut` дар Qt) бе таъсир ба функсияҳои дигари барнома ё виҷетҳои нестшуда.

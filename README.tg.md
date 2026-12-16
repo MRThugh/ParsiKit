@@ -286,6 +286,7 @@ print(parsikit.mask_national_code("7730123452"))
 print(parsikit.mask_email("kamrani.exe@gmail.com"))
 # Натиҷа: "ka******e@gmail.com"
 ```
+> Эзоҳ: Функсияҳои `mask_*` барои пинҳонсозии намоишӣ ва бехатарӣ дар логҳо сохта шудаанд (на барои рамзгузорӣ). Вурудоти нопурра ё нодуруст (ба мисли `"0912345678"` ё `"alice@bad!domain.com"`) ба таври пурра ниқобпӯш карда мешаванд (`"**********"`, `"***@***"`).
 
 ---
 
@@ -339,6 +340,22 @@ import parsikit
 shaped = parsikit.reshape_for_graphics("عَلِیّ", reverse=False)
 print(shaped) # "ﻋَﻠِﻲّ"
 ```
+
+#### Пайвастшавӣ бо интерфейсҳои графикӣ (Tkinter / CustomTkinter / PySide / PyQt)
+```python
+import parsikit
+from PySide6.QtWidgets import QLineEdit, QApplication
+
+app = QApplication([])
+card_input = QLineEdit()
+
+# Қолаббандии худкори рақамҳои корт ҳангоми навиштан бо ҳифзи мавқеи курсор
+parsikit.bind_persian_input(card_input, "card_number")
+
+card_input.show()
+app.exec()
+```
+> Эзоҳ: ParsiKit ҳеҷ вобастагии ҳатмии беруна надорад; китобхонаҳои графикӣ (`tkinter`, `CustomTkinter`, `PySide6`, `PyQt6`) ихтиёрӣ мебошанд ва танҳо ҳангоми сохтани барномаҳои мизи корӣ насб карда мешаванд.
 
 ---
 

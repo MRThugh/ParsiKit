@@ -76,7 +76,7 @@ root.mainloop()
 
 ## 4. PyQt & PySide Integration
 
-`bind_persian_input` seamlessly integrates with Qt's `QLineEdit`, `QTextEdit`, and `QPlainTextEdit`:
+`bind_persian_input` seamlessly integrates with Qt's `QLineEdit`, `QTextEdit`, and `QPlainTextEdit`, including UTF-16 emoji offset translation and minimal-diff undo preservation:
 
 ```python
 from PyQt6.QtWidgets import QApplication, QLineEdit, QVBoxLayout, QWidget
@@ -88,7 +88,7 @@ layout = QVBoxLayout()
 
 card_input = QLineEdit()
 card_input.setPlaceholderText("Bank card number...")
-parsikit.bind_persian_input(card_input, input_type="card")
+parsikit.bind_persian_input(card_input, input_type="card_number")
 
 layout.addWidget(card_input)
 window.setLayout(layout)
@@ -96,11 +96,15 @@ window.show()
 app.exec()
 ```
 
+Supported `input_type` values are `"text"`, `"national_code"`, `"card_number"`, `"postal_code"`, and `"sheba"`.
+
+> **Optional Dependencies & Headless Testing:** ParsiKit bundles no GUI packages; install `tkinter`, `customtkinter` (`CTkEntry` / `CTkTextbox`), or Qt bindings (`PySide6`, `PyQt6`, `PySide2`, `PyQt5`) separately. In headless Linux/CI environments, run Qt tests with `QT_QPA_PLATFORM=offscreen`.
+
 ---
 
 ## 5. Clean Detachment (`unbind_persian_input`)
 
-To disconnect live typing handlers when destroying or reusing widgets:
+To disconnect ParsiKit live typing handlers when destroying or reusing widgets without removing your application's own event handlers:
 
 ```python
 parsikit.unbind_persian_input(entry)

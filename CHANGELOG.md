@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Hardened
+- **GUI Input Binding (`parsikit.gui`)**: Preserved existing Tkinter callbacks (`add="+"`), filtered non-editing navigation, Alt/Control shortcuts, and OS IME layout switches, fixed live `smart_spacing` trailing spaces and partial `"I"`/`"IR"` Sheba typing, switched text cursor mapping to `difflib.SequenceMatcher`, added Qt UTF-16 offset conversion and minimal-diff undo preservation, added verified adapters for `tk.Text`, `ctk.CTkTextbox`, `QTextEdit`, and `QPlainTextEdit`, and detached Qt `QShortcut` parents on `unbind_persian_input()`.
+- **Masking Security & Domain Models (`parsikit.text`, `parsikit.models`, `parsikit.extraction.iranian`)**: Enforced `mask_char` validation, removed 10-digit invalid mobile partial exposure (`"0912345678"` now full-masks to `"**********"`), unified conservative full-masking fallback on short/malformed/whitespace inputs across mobile/card/national code/email, raised `Sheba` exception/extraction edge thresholds (`>= 20`), tightened landline edge masking (`11` digits), and eliminated `< 6`-digit masking bypasses in domain model exceptions.
+- **Verification, Benchmarks & 4-Language Docs**: Expanded unit/security/regression/integration suites (with `QT_QPA_PLATFORM=offscreen` and real-Tk probes cleanly gated), added simulated widget-dispatch benchmarks, synchronized all 4 documentation editions (`en`, `fa`, `fa-AF`, `tg`) and `README.tg.md`, and strengthened `scripts/validate_docs.py` with API/consistency checks.
+
+---
+
 ## [3.3.3] - 2026-12-14
 
 ### Added

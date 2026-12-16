@@ -75,3 +75,18 @@ slug = parsikit.slugify(title)
 print(slug)
 # 'moarefi-neskheh-jadid-parsi-kit'
 ```
+
+---
+
+## ۶. پوشاندن معلومات حساس
+
+برای پنهان‌سازی نمایشی و محافظت در فایل‌های ثبت وقایع (لاگ‌ها — نه جایگزین رمزنگاری):
+
+```python
+print(parsikit.mask_mobile("09123456789"))          # '0912***6789'
+print(parsikit.mask_mobile("0912345678"))           # '**********' (ورودی نامعتبر به طور کامل پوشانده می‌شود)
+print(parsikit.mask_card("6037991122334455"))       # '6037-99**-****-4455'
+print(parsikit.mask_national_code("7730123452"))    # '773-****45-2'
+print(parsikit.mask_email("kamrani.exe@gmail.com")) # 'ka********e@gmail.com'
+```
+

@@ -47,7 +47,9 @@ def process_payment(card_number_raw: str, national_code_raw: str):
 
 ## 3. Safe Exception Handling
 
-In ParsiKit v3.3.2, exceptions like `InvalidCardNumberError` and `InvalidNationalCodeError` are sanitized by default so they do not print the raw secret card number into stack traces or Sentry events.
+Exceptions like `InvalidCardNumberError`, `InvalidNationalCodeError`, `InvalidMobileError`, `InvalidShebaError`, and `InvalidPlateError` sanitize invalid inputs by default so raw secret numbers do not leak into stack traces or APM logs (with conservative full-masking on short or malformed inputs).
+
+> **Redaction & Validation Scope:** ParsiKit's `mask_*` helpers and `.masked` properties prevent casual PII exposure in logs and UI views; they are display/logging redaction utilities, not cryptographic encryption or anonymization. Note that `mask_card()` checks 16-digit structure (not Luhn), `mask_national_code()` checks 8–10 digit structure (not modulo-11), and `mask_email()` checks structural local/domain-label syntax (not full RFC 5322) while returning `"***@***"` on malformed domains or control characters; use validators/domain models (`BankCard`, `NationalCode`, `is_valid_*`) for strict validation.
 
 ```python
 import parsikit

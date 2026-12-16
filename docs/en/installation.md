@@ -48,7 +48,15 @@ pip install -e .
 
 ---
 
-## 4. Verification
+## 4. Optional Extras & External GUI Toolkits
+
+ParsiKit works with zero mandatory dependencies. Optional integrations work automatically when the corresponding external packages are installed:
+- **Pydantic v2 (`parsikit[pydantic]`)**: `pip install "parsikit[pydantic]"` for native schema validation with domain models.
+- **Desktop GUI Binding (`parsikit.gui`)**: `bind_persian_input()` integrates with external GUI toolkits (`tkinter`, `customtkinter`, `PySide6`, `PyQt6`, `PySide2`, or `PyQt5`) only when those packages are installed in your environment.
+
+---
+
+## 5. Verification
 
 Run the following command to verify installation:
 

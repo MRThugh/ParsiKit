@@ -214,12 +214,15 @@ class TestV331Regressions(unittest.TestCase):
     def test_regression_exception_privacy_masking(self):
         """
         Bug: InvalidMobileError and InvalidShebaError exposed plaintext numbers in exception messages.
-        Fix: Mask sensitive middle digits in exception messages.
+        Fix: Mask sensitive digits in exception messages; invalid mobile numbers (including
+        10-digit typos like "0912345678") are conservatively full-masked instead of exposing 7/10 digits.
         """
         with self.assertRaises(parsikit.InvalidMobileError) as ctx_mob:
             parsikit.MobileNumber("0912345678")
         self.assertNotIn("0912345678", str(ctx_mob.exception))
-        self.assertIn("0912***678", str(ctx_mob.exception))
+        self.assertNotIn("0912***678", str(ctx_mob.exception))
+        self.assertNotIn("0912", str(ctx_mob.exception))
+        self.assertIn("**********", str(ctx_mob.exception))
 
         with self.assertRaises(parsikit.InvalidShebaError) as ctx_sheba:
             parsikit.Sheba("IR000123456789012345678901")

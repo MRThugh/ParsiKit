@@ -51,20 +51,23 @@ print(report)
 ### `reshape_paragraph_for_graphics(text: str, max_chars_per_line: int, reverse: bool = True) -> str`
 پاراگراف چندخطی را شکسته و هر سطر را به صورت متصل و آینه‌ای آماده رسم می‌کند.
 
-### `bind_persian_input(widget, input_type: str = "text", *, digit_style: str = "auto", smart_spacing: bool = False, snippets: dict[str, str] | None = None, enable_shortcuts: bool = True) -> None`
-ویجت‌های ورودی متنی را در فریم‌ورک‌های گرافیکی به دستیار تایپ فارسی زنده مجهز می‌سازد:
-- **فریم‌ورک‌های پشتیبانی‌شده**:
-  - فریم‌ورک Tkinter: ویجت‌های `tk.Entry` و `tk.Text`
-  - فریم‌ورک CustomTkinter: ویجت `ctk.CTkEntry`
+### `bind_persian_input(widget, input_type: Literal["text", "national_code", "card_number", "postal_code", "sheba"] = "text", *, digit_style: Literal["persian", "english", "native", "none"] | None = None, smart_spacing: bool = False, snippets: dict[str, str] | None = None, enable_shortcuts: bool = False) -> None`
+ویجت‌های ورودی متنی را در فریم‌ورک‌های گرافیکی به دستیار تایپ فارسی زنده و محافظ مکان‌نما مجهز می‌سازد:
+- **فریم‌ورک‌های پشتیبانی‌شده (وابستگی‌های اختیاری بیرونی)**:
+  - فریم‌ورک Tkinter: ویجت‌های `tk.Entry`، `ttk.Entry` و `tk.Text`
+  - فریم‌ورک CustomTkinter: ویجت‌های `ctk.CTkEntry` و `ctk.CTkTextbox`
   - فریم‌ورک Qt: ویجت‌های `QLineEdit`، `QTextEdit` و `QPlainTextEdit` در نسخه‌های PyQt5، PyQt6، PySide2 و PySide6
-- **حفظ هوشمند مکان‌نما (Cursor Tracking)**:
-  - با رهگیری موقعیت نسبی محتوا از پرش ناگهانی نشانگر به انتهای متن هنگام درج، حذف یا ویرایش در میانه کلمات جلوگیری می‌کند.
+  - *نکته:* پارسی‌کیت فریم‌ورک‌های گرافیکی را همراه خود نصب نمی‌کند؛ ابزار مورد نیاز دسکتاپ را به‌صورت جداگانه نصب کنید.
+- **حفظ هوشمند مکان‌نما، انتخاب متن و هماهنگی با ابزارک‌ها**:
+  - از تطبیق توالی `SequenceMatcher` برای متن و ردیابی ارقام معنایی برای فیلدهای ساختاریافته استفاده می‌کند.
+  - در ویجت‌های Qt شاخص‌های UTF-16 را به کدپوینت‌های پایتون تبدیل می‌کند تا ایموجی‌ها باعث خطای آفست نشوند.
+  - رویدادهای موجود برنامه در Tkinter را با `add="+"` حفظ می‌کند، کلیدهای ناوبری، میانبرهای `Ctrl+A/C/Z/Y`، ترکیب‌های `Alt` و کلیدهای تغییر زبان کیبورد را نادیده می‌گیرد (در حالی که `Shift`/`CapsLock`/`NumLock` فعال می‌مانند)، فاصله انتهایی حین تایپ در `smart_spacing=True` را حفظ می‌کند و تاریخچه Undo را با ویرایش کمینه نگه می‌دارد.
 - **پارامترها**:
-  - `input_type`: نوع ورودی شامل `"text"`، `"national_code"`، `"mobile"`، `"card"`، یا `"sheba"`.
-  - `digit_style`: شیوه تبدیل ارقام (`"auto"`، `"persian"`، `"english"`، یا `"none"`).
-  - `smart_spacing`: فعال‌سازی اصلاح خودکار نیم‌فاصله‌ها حین تایپ (`می‌` و `‌ها`).
-  - `snippets`: دیکشنری جایگزینی میانبرهای متنی پرکاربرد (مثلاً `{"ق.ظ": "قبل از ظهر"}`).
-  - `enable_shortcuts`: فعال‌سازی کلیدهای ترکیبی دستکتاپ مانند `Shift+Space` برای نیم‌فاصله در Tkinter.
+  - `input_type`: نوع ورودی شامل `"text"`، `"national_code"`، `"card_number"`، `"postal_code"` یا `"sheba"` (در غیر این صورت `ValueError`).
+  - `digit_style`: شیوه تبدیل ارقام (`None`، `"persian"`، `"english"`، `"native"` یا `"none"`).
+  - `smart_spacing`: فعال‌سازی اصلاح خودکار نیم‌فاصله‌ها حین تایپ (`می‌` و `‌ها`) با حفظ فاصله‌های در حال تایپ.
+  - `snippets`: دیکشنری جایگزینی میانبرهای متنی (مثلاً `{"//salam": "سلام و درود"}`).
+  - `enable_shortcuts`: پیش‌فرض `False`؛ در صورت `True` میانبر `Shift+Space` را برای درج نیم‌فاصله فعال می‌کند.
 
 ### `unbind_persian_input(widget) -> None`
-اتصال رویدادها، شنونده‌ها و سیگنال‌های کمکی تایپ فارسی را بدون ایجاد اختلال در ویجت قطع می‌نماید.
+اتصال رویدادها، میانبرها (از جمله جداسازی `QShortcut` در Qt) و سیگنال‌های مدیریت‌شده توسط پارسی‌کیت را بدون حذف هندلرهای اختصاصی برنامه و بدون خطا روی ویجت‌های تخریب‌شده قطع می‌نماید.

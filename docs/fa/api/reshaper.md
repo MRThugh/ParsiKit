@@ -43,7 +43,7 @@
 ```python
 import parsikit
 
-raw_text = "سلام دنیا (نسخه 3.3.2)"
+raw_text = "سلام دنیا (نسخه 3.3.3)"
 
 # آماده‌سازی جهت رندر روی Pygame یا OpenCV:
 display_text = parsikit.reshape_for_graphics(raw_text)
@@ -82,4 +82,4 @@ for line in lines:
 ## ۳. ارتباط با سایر ماژول‌ها
 
 - توصیه می‌شود قبل از ارسال متن به `reshape_for_graphics`، آن را با تابع `parsikit.text.standardize_persian` استاندارد کنید.
-- برای فرم‌های ورود اطلاعات زنده در Tkinter یا PyQt از ماژول `parsikit.gui.bind_persian_input` استفاده کنید.
+- برای فرم‌های ورود اطلاعات زنده در فریم‌ورک‌های گرافیکی (`Tkinter`، `CustomTkinter`، `PyQt`/`PySide`) از `parsikit.gui.bind_persian_input` استفاده کنید.

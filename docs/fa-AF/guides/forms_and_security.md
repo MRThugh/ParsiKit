@@ -47,7 +47,9 @@ def process_payment(card_number_raw: str, national_code_raw: str):
 
 ## ۳. مدیریت مصئون استثنائات
 
-در ParsiKit نسخه v3.3.2 تمامی پیام‌های خطای استثنائات به گونه‌ی پیش‌فرض پالایش شده‌اند تا دیتای خام در ردگیری خطاها (Stack Traces) ظاهر نشود:
+تمامی پیام‌های خطای استثنائات (`InvalidCardNumberError`, `InvalidNationalCodeError`, `InvalidMobileError`, `InvalidShebaError`, `InvalidPlateError`) به‌گونه‌ی پیش‌فرض پالایش شده‌اند و در ورودی‌های کوتاه یا ناقص ماسک کامل اعمال می‌کنند تا دیتای خام در ردگیری خطاها (Stack Traces) ظاهر نشود.
+
+> **محدوده‌ی کاربرد و اعتبارسنجی:** توابع `mask_*` و `.masked` برای پنهان‌سازی در لاگ و نمایش اند و جایگزین رمزنگاری نیستند. هم‌چنان `mask_card()` ساختار ۱۶ رقمی (نه چک‌سام Luhn)، `mask_national_code()` ساختار ۸ تا ۱۰ رقمی (نه چک‌سام ۱۱) و `mask_email()` ساختار بخش محلی/دامنه (نه تمام RFC 5322) را بررسی می‌کنند و بر روی دامنه‌های نامعتبر یا کاراکترهای کنترلی مقدار `"***@***"` برمی‌گردانند؛ برای اعتبارسنجی دقیق از `BankCard`، `NationalCode` یا توابع `is_valid_*` کار بگیرید.
 
 ```python
 import parsikit

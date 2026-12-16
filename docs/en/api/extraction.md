@@ -52,4 +52,5 @@ matches = extract_iranian_data(
 ## Privacy & Overlap Guarantees
 
 - **Zero Automatic Logging:** Extraction never writes sensitive PII (`raw_value`, cards, Sheba, national codes) to Python logs.
+- **Conservative Masking (`mask=True`):** Reuses `parsikit.text` masking rules (full-masking invalid/short mobile or national-code candidates, keeping Sheba edges only for lengths `>= 20`, keeping landline edges only for exact 11-digit numbers, and enforcing multi-digit masking on 6-digit bill IDs). Note that masking is intended for display/log redaction, not cryptographic anonymization.
 - **Overlap Suppression:** Higher-specificity structures (such as 26-char Sheba IBANs or 16-digit cards) suppress nested digit substrings so inner digits are never misclassified as national or postal codes.

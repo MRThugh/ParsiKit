@@ -169,11 +169,116 @@ def check_internal_markdown_links():
     print(f"    Verified {checked_count} internal Markdown links.")
     return errors
 
+def check_api_and_consistency():
+    errors = []
+    print("--> Checking 4-language API parity and anti-regression rules...")
+
+    # 1. Every root README must cover both GUI binding and masking
+    for _lang, fname in ROOT_READMES.items():
+        content = (ROOT_DIR / fname).read_text(encoding="utf-8")
+        if "bind_persian_input" not in content:
+            errors.append(f"{fname} is missing bind_persian_input GUI documentation")
+        if "mask_mobile" not in content:
+            errors.append(f"{fname} is missing mask_mobile masking documentation")
+
+    # 1b. Validate docs/README.md hub links and audit/remediation report references
+    docs_hub = ROOT_DIR / "docs" / "README.md"
+    if not docs_hub.exists():
+        errors.append("Missing docs/README.md hub file")
+    else:
+        hub_txt = docs_hub.read_text(encoding="utf-8")
+        if len(hub_txt.strip()) < 1000:
+            errors.append(f"docs/README.md is too short ({len(hub_txt)} bytes)")
+        for fname in ROOT_READMES.values():
+            if fname not in hub_txt:
+                errors.append(f"docs/README.md lacks link or reference to {fname}")
+        for report_name in (
+            "AUDIT_GUI_MASKING_3.3.4.md",
+            "DOCUMENTATION_AUDIT_3.3.4.md",
+            "FINAL_REMEDIATION_REPORT_3.3.4.md",
+        ):
+            if report_name not in hub_txt:
+                errors.append(f"docs/README.md lacks reference to development/{report_name}")
+
+    # 1c. Validate CHANGELOG.md has [Unreleased] section for 3.3.4 hardening
+    changelog_path = ROOT_DIR / "CHANGELOG.md"
+    if not changelog_path.exists():
+        errors.append("Missing CHANGELOG.md")
+    else:
+        changelog_txt = changelog_path.read_text(encoding="utf-8")
+        if "## [Unreleased]" not in changelog_txt:
+            errors.append("CHANGELOG.md is missing '## [Unreleased]' section")
+
+    # 2. Stale/incorrect API documentation patterns banned across localized docs
+    banned_gui_patterns = [
+        (re.compile(r'digit_style[^"\n]*["\']auto["\']'), "stale digit_style='auto' claim"),
+        (re.compile(r'input_type\s*=\s*["\']card["\']'), "invalid input_type='card' (use 'card_number')"),
+        (re.compile(r'input_type\s*=\s*["\']mobile["\']'), "invalid input_type='mobile'"),
+        (re.compile(r'enable_shortcuts\s*:\s*bool\s*=\s*True'), "wrong enable_shortcuts default (must be False)"),
+    ]
+    banned_mask_false_claims = [
+        (re.compile(r'(?<!not\s)full\s+RFC\s*5322\s+validation', re.IGNORECASE), "false claim of full RFC 5322 validation"),
+        (re.compile(r'(?:mask_card|mask_national_code)[^\n]*(?<!not\s)(?:runs|validates|checks)\s+(?:Luhn|modulo-11)', re.IGNORECASE), "false claim of Luhn/modulo-11 checksum validation in masking"),
+    ]
+    required_input_types = ("text", "national_code", "card_number", "postal_code", "sheba")
+
+    for lang in LANGUAGES:
+        for rel in (
+            "installation.md",
+            "troubleshooting.md",
+            "faq.md",
+            "guides/forms_and_security.md",
+            "api/reshaper.md",
+        ):
+            doc_txt = (ROOT_DIR / "docs" / lang / rel).read_text(encoding="utf-8")
+            if "3.3.2" in doc_txt:
+                errors.append(f"docs/{lang}/{rel} references stale version 3.3.2")
+
+        dev_gui_doc = (ROOT_DIR / "docs" / lang / "api/dev_and_gui.md").read_text(encoding="utf-8")
+        for itype in required_input_types:
+            if f'"{itype}"' not in dev_gui_doc:
+                errors.append(f"docs/{lang}/api/dev_and_gui.md missing supported input_type '{itype}'")
+        if "CTkTextbox" not in dev_gui_doc:
+            errors.append(f"docs/{lang}/api/dev_and_gui.md missing CTkTextbox widget support")
+
+        for rel in ("api/dev_and_gui.md", "guides/gui_integration.md"):
+            txt = (ROOT_DIR / "docs" / lang / rel).read_text(encoding="utf-8")
+            for pat, reason in banned_gui_patterns:
+                if pat.search(txt):
+                    errors.append(f"docs/{lang}/{rel} contains {reason}")
+
+        for rel in ("api/text.md", "troubleshooting.md", "tutorials/text_processing.md"):
+            txt = (ROOT_DIR / "docs" / lang / rel).read_text(encoding="utf-8")
+            if "0912***678" in txt and "0912***6789" not in txt:
+                errors.append(f"docs/{lang}/{rel} documents deprecated 10-digit mobile leak '0912***678'")
+
+        text_api_doc = (ROOT_DIR / "docs" / lang / "api/text.md").read_text(encoding="utf-8")
+        if "***@***" not in text_api_doc or "mask_email" not in text_api_doc:
+            errors.append(f"docs/{lang}/api/text.md missing updated mask_email '***@***' domain/control-char documentation")
+        if "RFC 5322" not in text_api_doc:
+            errors.append(f"docs/{lang}/api/text.md missing explicit non-RFC-5322 structural scope caveat")
+        for pat, reason in banned_mask_false_claims:
+            if pat.search(text_api_doc):
+                errors.append(f"docs/{lang}/api/text.md contains {reason}")
+
+        ts_doc = (ROOT_DIR / "docs" / lang / "troubleshooting.md").read_text(encoding="utf-8")
+        for sym in ("is_jalali_leap", "mask_mobile", "mask_email", "***@***", "bind_persian_input"):
+            if sym not in ts_doc:
+                errors.append(f"docs/{lang}/troubleshooting.md missing required section covering '{sym}'")
+
+        tp_doc = (ROOT_DIR / "docs" / lang / "tutorials/text_processing.md").read_text(encoding="utf-8")
+        if "mask_mobile" not in tp_doc:
+            errors.append(f"docs/{lang}/tutorials/text_processing.md missing masking section")
+
+    return errors
+
+
 def validate_all():
     all_errors = []
     all_errors.extend(check_root_readmes())
     all_errors.extend(check_doc_coverage())
     all_errors.extend(check_internal_markdown_links())
+    all_errors.extend(check_api_and_consistency())
     
     if all_errors:
         print("\n❌ DOCUMENTATION VALIDATION FAILED WITH ERRORS:")

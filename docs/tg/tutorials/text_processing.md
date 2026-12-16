@@ -73,3 +73,18 @@ title = "Муаррифии версияи нави ParsiKit"
 slug = parsikit.slugify(title)
 print(slug)
 ```
+
+---
+
+## 6. Ниқоббандии маълумоти ҳассос
+
+Барои пинҳонсозии намоишӣ ва бехатарӣ дар логҳо (на ҷойгузини рамзгузорӣ):
+
+```python
+print(parsikit.mask_mobile("09123456789"))          # '0912***6789'
+print(parsikit.mask_mobile("0912345678"))           # '**********' (вуруди нодуруст пурра ниқобпӯш мешавад)
+print(parsikit.mask_card("6037991122334455"))       # '6037-99**-****-4455'
+print(parsikit.mask_national_code("7730123452"))    # '773-****45-2'
+print(parsikit.mask_email("kamrani.exe@gmail.com")) # 'ka********e@gmail.com'
+```
+

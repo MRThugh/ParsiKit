@@ -88,13 +88,17 @@ layout = QVBoxLayout()
 
 card_input = QLineEdit()
 card_input.setPlaceholderText("شماره کارت بانکی...")
-parsikit.bind_persian_input(card_input, input_type="card")
+parsikit.bind_persian_input(card_input, input_type="card_number")
 
 layout.addWidget(card_input)
 window.setLayout(layout)
 window.show()
 app.exec()
 ```
+
+مقادیر پشتیبانی‌شده برای `input_type`: `"text"`, `"national_code"`, `"card_number"`, `"postal_code"`, `"sheba"`.
+
+> **بسته‌های اختیاری و محیط‌های بدون نمایشگر:** پارسی‌کیت وابستگی گرافیکی اجباری ندارد؛ کتابخانه‌های `tkinter`، `customtkinter` (`CTkEntry` / `CTkTextbox`) یا Qt را جداگانه نصب کنید و در محیط‌های بدون صفحه نمایش از `QT_QPA_PLATFORM=offscreen` برای Qt استفاده نمایید.
 
 ---
 

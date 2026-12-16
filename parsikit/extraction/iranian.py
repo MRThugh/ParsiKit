@@ -107,19 +107,35 @@ class InvalidExtractionTypeError(ParsiKitError, ValueError):
 
 def _mask_sheba(norm_sheba: str) -> str:
     clean = norm_sheba.replace(" ", "").replace("-", "")
+    if not clean:
+        return ""
     if len(clean) == 26:
         return f"{clean[:4]}{'*' * 18}{clean[-4:]}"
-    return f"{clean[:4]}{'*' * max(4, len(clean) - 8)}{clean[-4:]}"
+    if len(clean) >= 20:
+        return f"{clean[:4]}{'*' * (len(clean) - 8)}{clean[-4:]}"
+    return "*" * max(4, min(len(clean), 19))
 
 
 def _mask_landline(norm_phone: str) -> str:
-    if len(norm_phone) == 11:
-        return f"{norm_phone[:3]}****{norm_phone[-4:]}"
-    return f"{norm_phone[:3]}***{norm_phone[-3:]}"
+    clean = "".join(c for c in norm_phone if c.isdigit())
+    if not clean:
+        return ""
+    if len(clean) == 11:
+        return f"{clean[:3]}****{clean[-4:]}"
+    return "*" * max(4, min(len(clean), 11))
 
 
 def _mask_digits_keep_edges(value: str, left: int = 3, right: int = 3) -> str:
     digits = "".join(c for c in value if c.isdigit())
+    if not digits:
+        return ""
+    if len(digits) <= 6:
+        keep_left = min(2, left) if len(digits) == 6 else 0
+        keep_right = 1 if len(digits) == 6 else 0
+        if keep_left + keep_right >= len(digits):
+            return "*" * len(digits)
+        right_part = digits[-keep_right:] if keep_right else ""
+        return f"{digits[:keep_left]}{'*' * (len(digits) - keep_left - keep_right)}{right_part}"
     if len(digits) <= left + right:
         return "*" * len(digits)
     return f"{digits[:left]}{'*' * (len(digits) - left - right)}{digits[-right:]}"

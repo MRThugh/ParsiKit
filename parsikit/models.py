@@ -164,7 +164,7 @@ class NationalCode(StringLikeMixin, PydanticValidationMixin):
 
         self._is_valid = is_valid_national_code(self._raw)
         if strict and not self._is_valid:
-            safe_code = mask_national_code(self._raw) if len(self._clean) >= 6 else self._raw
+            safe_code = mask_national_code(self._raw)
             raise InvalidNationalCodeError(f"The national code '{safe_code}' is invalid.")
 
     @property
@@ -190,7 +190,10 @@ class NationalCode(StringLikeMixin, PydanticValidationMixin):
     @property
     def masked(self) -> str:
         """Masked XXX-****XX-X layout."""
-        return mask_national_code(self._clean)
+        raw_digits = "".join(c for c in self._raw.translate(_TO_ENGLISH) if c.isdigit())
+        if self._is_valid or (8 <= len(raw_digits) <= 10 and len(self._clean) == 10):
+            return mask_national_code(self._clean)
+        return mask_national_code(self._raw)
 
     @property
     def location(self) -> dict[str, str] | None:
@@ -226,7 +229,7 @@ class MobileNumber(StringLikeMixin, PydanticValidationMixin):
         self._is_valid = is_valid_mobile(self._raw)
         self._clean = "".join(c for c in self._raw.translate(_TO_ENGLISH) if c.isdigit())
         if strict and not self._is_valid:
-            safe_mobile = mask_mobile(self._raw) if len(self._clean) >= 6 else self._raw
+            safe_mobile = mask_mobile(self._raw)
             raise InvalidMobileError(f"The mobile number '{safe_mobile}' is invalid.")
             
         self._base = self._clean[-10:] if self._is_valid or len(self._clean) >= 10 else self._clean
@@ -255,7 +258,9 @@ class MobileNumber(StringLikeMixin, PydanticValidationMixin):
     @property
     def masked(self) -> str:
         """Masked 0912***6789 format."""
-        return mask_mobile(self.to_national())
+        if self._is_valid:
+            return mask_mobile(self.to_national())
+        return mask_mobile(self._raw)
 
     def to_dict(self) -> dict[str, Any]:
         """Export all mobile properties into a standardized dictionary."""
@@ -286,7 +291,7 @@ class FixedLine(StringLikeMixin, PydanticValidationMixin):
         self._is_valid = is_valid_landline(self._raw)
         self._clean = "".join(c for c in self._raw.translate(_TO_ENGLISH) if c.isdigit())
         if strict and not self._is_valid:
-            safe_phone = mask_mobile(self._raw) if len(self._clean) >= 6 else self._raw
+            safe_phone = mask_mobile(self._raw)
             raise ValidationError(f"The fixed landline phone number '{safe_phone}' is invalid.")
 
         self._base = self._clean[-10:] if self._is_valid or len(self._clean) >= 10 else self._clean
@@ -347,7 +352,7 @@ class BankCard(StringLikeMixin, PydanticValidationMixin):
 
         self._is_valid = is_valid_card_number(self._raw)
         if strict and not self._is_valid:
-            safe_card = mask_card(self._raw) if len(self._clean) >= 6 else self._raw
+            safe_card = mask_card(self._raw)
             raise InvalidCardNumberError(f"The bank card number '{safe_card}' is invalid.")
 
     @property
@@ -373,7 +378,7 @@ class BankCard(StringLikeMixin, PydanticValidationMixin):
     @property
     def masked(self) -> str:
         """Masked 6037-99**-****-4455 layout."""
-        return mask_card(self._clean) if self._clean else self._raw
+        return mask_card(self._raw)
 
     @property
     def bank(self) -> BankDetails | None:
@@ -413,7 +418,12 @@ class Sheba(StringLikeMixin, PydanticValidationMixin):
 
         self._is_valid = is_valid_sheba(self._raw)
         if strict and not self._is_valid:
-            safe_sheba = f"{self._clean[:4]}****{self._clean[-4:]}" if len(self._clean) >= 8 else self._raw
+            if len(self._clean) >= 20:
+                safe_sheba = f"{self._clean[:4]}{'*' * max(4, min(len(self._clean) - 8, 18))}{self._clean[-4:]}"
+            elif self._clean:
+                safe_sheba = "*" * max(4, min(len(self._clean), 19))
+            else:
+                safe_sheba = "*" * max(4, min(len(self._raw.strip()), 16)) if self._raw.strip() else ""
             raise InvalidShebaError(f"The Sheba code '{safe_sheba}' is invalid.")
 
     @property
@@ -476,7 +486,8 @@ class VehiclePlate(StringLikeMixin, PydanticValidationMixin):
         self._details = parse_plate(self._raw)
         
         if strict and self._details is None:
-            raise InvalidPlateError(f"The license plate structure '{self._raw}' is invalid.")
+            safe_plate = "*" * max(4, min(len(self._raw.strip()), 12)) if self._raw.strip() else ""
+            raise InvalidPlateError(f"The license plate structure '{safe_plate}' is invalid.")
 
     @property
     def raw(self) -> str:

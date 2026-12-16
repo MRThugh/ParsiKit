@@ -6,7 +6,7 @@ ParsiKit supports Python **3.10 and newer** (including 3.10, 3.11, 3.12, and 3.1
 ---
 
 ### 2. Does ParsiKit have external dependencies?
-No. ParsiKit is 100% pure Python with zero external runtime dependencies. It installs instantly and has minimal overhead.
+No. ParsiKit is 100% pure Python with zero mandatory external runtime dependencies. Optional integrations—such as `pydantic>=2.0` for model schemas or external GUI toolkits (`tkinter`, `CustomTkinter`, `PyQt5/6`, `PySide2/6`) for `bind_persian_input()`—are only needed when you use those integrations in your application.
 
 ---
 
@@ -22,7 +22,7 @@ Yes. Global configurations and the internal cache use Python's re-entrant locks 
 ---
 
 ### 5. Does ParsiKit expose sensitive customer data in logs?
-No. Since v3.3.1 (and continuing in v3.3.2), exceptions like `InvalidCardNumberError` sanitize messages, and all domain models provide a `.masked` property for safe logging and administration dashboards.
+No. Validation exceptions (such as `InvalidCardNumberError`, `InvalidNationalCodeError`, `InvalidMobileError`, `InvalidShebaError`, and `InvalidPlateError`) mask sensitive values instead of printing raw PII, and domain models expose `.masked` (with safe full-masking fallbacks on malformed or short invalid inputs). Note that masking functions (`mask_*`) are designed for log and UI redaction—not cryptographic anonymization.
 
 ---
 

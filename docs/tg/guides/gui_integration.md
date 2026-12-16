@@ -87,13 +87,17 @@ layout = QVBoxLayout()
 
 card_input = QLineEdit()
 card_input.setPlaceholderText("Рақами корт...")
-parsikit.bind_persian_input(card_input, input_type="card")
+parsikit.bind_persian_input(card_input, input_type="card_number")
 
 layout.addWidget(card_input)
 window.setLayout(layout)
 window.show()
 app.exec()
 ```
+
+Қиматҳои дастгиришаванда барои `input_type`: `"text"`, `"national_code"`, `"card_number"`, `"postal_code"`, `"sheba"`.
+
+> **Вобастагиҳои ихтиёрӣ ва муҳити беэкран:** ParsiKit китобхонаҳои GUI-ро дар дохили худ надорад; `tkinter`, `customtkinter` (`CTkEntry` / `CTkTextbox`), ё `PySide6`/`PyQt6`-ро алоҳида насб кунед ва барои санҷиши беэкрани Qt аз `QT_QPA_PLATFORM=offscreen` истифода баред.
 
 ---
 

@@ -934,86 +934,203 @@ def convert_numbers(text: str, to: Literal["persian", "english"] = "persian") ->
         raise ValueError("Invalid target representation style. Choose 'persian' or 'english'.")
 
 
+def _validate_mask_char(mask_char: str) -> str:
+    """Validate masking replacement character so outputs cannot become ambiguous or unmasked."""
+    if not isinstance(mask_char, str) or len(mask_char) != 1:
+        raise ValueError("mask_char must be a single non-empty character string.")
+    if mask_char.isspace():
+        raise ValueError("mask_char must not be whitespace.")
+    if unicodedata.category(mask_char).startswith("C"):
+        raise ValueError("mask_char must not be a control or invisible formatting character.")
+    if mask_char.isdigit() or mask_char in _TO_ENGLISH_LOCAL:
+        raise ValueError("mask_char must not be a numeric digit.")
+    return mask_char
+
+
+def _bounded_full_mask(length: int, mask_char: str, *, min_len: int = 4, max_len: int = 16) -> str:
+    """Return a deterministic, length-bounded full mask string without leaking characters."""
+    target_len = max(min_len, min(length, max_len))
+    return mask_char * target_len
+
+
+def _has_control_or_format_char(value: str) -> bool:
+    """Return True if value contains any Unicode control, format, or surrogate char ('C*')."""
+    return any(unicodedata.category(ch).startswith("C") for ch in value)
+
+
+def _is_valid_email_local(username: str) -> bool:
+    """Validate structural local-part bounds and safe characters (not full RFC 5322)."""
+    if not username or len(username) > 64:
+        return False
+    if username.startswith(".") or username.endswith(".") or ".." in username:
+        return False
+    for ch in username:
+        if ch.isspace():
+            return False
+        cat = unicodedata.category(ch)
+        if cat.startswith("C"):
+            return False
+        if not (cat[0] in ("L", "N") or cat == "Mn" or ch in "._-+"):
+            return False
+    return True
+
+
+def _is_valid_email_domain(domain: str) -> bool:
+    """Validate structural multi-label hostname/IDN rules for email domain masking."""
+    if not domain or len(domain) < 3 or len(domain) > 253 or "." not in domain:
+        return False
+    labels = domain.split(".")
+    if len(labels) < 2:
+        return False
+
+    for label in labels:
+        if not label or len(label) > 63:
+            return False
+        if label.startswith("-") or label.endswith("-"):
+            return False
+        first_cat = unicodedata.category(label[0])
+        if first_cat[0] not in ("L", "N"):
+            return False
+        for ch in label:
+            if ch == "-":
+                continue
+            cat = unicodedata.category(ch)
+            if cat.startswith("C") or ch.isspace():
+                return False
+            if not (cat[0] in ("L", "N") or cat == "Mn"):
+                return False
+
+    tld = labels[-1]
+    if len(tld) < 2 or not any(unicodedata.category(ch).startswith("L") for ch in tld):
+        return False
+
+    if not domain.isascii():
+        try:
+            ascii_domain = domain.encode("idna").decode("ascii")
+        except UnicodeError:
+            return False
+        if not ascii_domain or len(ascii_domain) > 253:
+            return False
+        ascii_labels = ascii_domain.split(".")
+        if len(ascii_labels) < 2 or any(not lbl or len(lbl) > 63 for lbl in ascii_labels):
+            return False
+
+    return True
+
+
 def mask_mobile(phone: str, mask_char: str = "*") -> str:
     """
-    Mask sensitive digits in an Iranian mobile phone number.
+    Mask sensitive digits in a valid Iranian mobile phone number for display/log redaction.
     Keeps the layout format prefix and the last 4 digits, replacing the middle with mask_char.
-    E.g., "09123456789" -> "0912***6789"
+    E.g., "09123456789" -> "0912***6789". Invalid/malformed inputs are conservatively full-masked.
     """
+    _validate_mask_char(mask_char)
     if not phone:
         return ""
-    cleaned = phone.strip()
+    raw_str = str(phone)
+    if not raw_str.strip():
+        return ""
+    if _has_control_or_format_char(raw_str):
+        return _bounded_full_mask(len(raw_str.strip()) or len(raw_str), mask_char, min_len=4, max_len=11)
+
+    cleaned = raw_str.strip(" ")
     from parsikit.validators import normalize_mobile
     try:
-        # Normalize to standard 09123456789 layout
         norm = normalize_mobile(cleaned, prefix="0")
         return norm[:4] + (mask_char * 3) + norm[7:]
     except ValueError:
-        # Fallback if phone structure is unidentifiable
-        if cleaned.startswith("09") and len(cleaned) >= 7:
-            return cleaned[:4] + (mask_char * 3) + cleaned[-3:]
-        mid = len(cleaned) // 2
-        return cleaned[:max(1, mid - 2)] + (mask_char * 3) + cleaned[min(len(cleaned), mid + 2):]
+        eng = cleaned.translate(_TO_ENGLISH_LOCAL)
+        if re.fullmatch(r"[\d \-()]+", eng):
+            digits = "".join(c for c in eng if c.isdigit())
+            return _bounded_full_mask(len(digits) if digits else len(cleaned), mask_char, min_len=4, max_len=11)
+        return _bounded_full_mask(len(cleaned), mask_char, min_len=4, max_len=16)
 
 
 def mask_card(card: str, mask_char: str = "*") -> str:
     """
-    Mask sensitive digits of a 16-digit Iranian bank card number.
-    Keeps the BIN prefix (first 6 digits) and last 4 digits, formatting as standard chunks.
+    Mask sensitive middle digits of a 16-digit Iranian bank card number for display/log redaction.
+    Checks 16-digit structure (not Luhn checksum); non-16-digit or malformed inputs are full-masked.
     E.g., "6037991122334455" -> "6037-99**-****-4455"
     """
+    _validate_mask_char(mask_char)
     if not card:
         return ""
-    cleaned = card.strip()
-    from parsikit.number import persian_to_english
-    digits = "".join(c for c in persian_to_english(cleaned) if c.isdigit())
-    if len(digits) == 16:
-        # Mask digits from index 6 to 11 inclusive (6 digits)
-        masked = digits[:6] + (mask_char * 6) + digits[12:]
-        return f"{masked[:4]}-{masked[4:8]}-{masked[8:12]}-{masked[12:]}"
-    # Fallback
-    mid = len(cleaned) // 2
-    return cleaned[:max(4, mid - 3)] + (mask_char * 6) + cleaned[min(len(cleaned), mid + 3):]
+    raw_str = str(card)
+    if not raw_str.strip():
+        return ""
+    if _has_control_or_format_char(raw_str):
+        return _bounded_full_mask(len(raw_str.strip()) or len(raw_str), mask_char, min_len=4, max_len=16)
+
+    cleaned = raw_str.strip(" ")
+    eng = cleaned.translate(_TO_ENGLISH_LOCAL)
+    if re.fullmatch(r"[\d \-]+", eng):
+        digits = "".join(c for c in eng if c.isdigit())
+        if len(digits) == 16:
+            masked = digits[:6] + (mask_char * 6) + digits[12:]
+            return f"{masked[:4]}-{masked[4:8]}-{masked[8:12]}-{masked[12:]}"
+        return _bounded_full_mask(len(digits) if digits else len(cleaned), mask_char, min_len=4, max_len=16)
+    return _bounded_full_mask(len(cleaned), mask_char, min_len=4, max_len=16)
 
 
 def mask_national_code(code: str, mask_char: str = "*") -> str:
     """
-    Mask sensitive middle digits of an Iranian 10-digit National Code (کد ملی).
-    Formats with بومی layout, keeping first 3 and last 3 digits readable.
+    Mask sensitive middle digits of an 8-10 digit Iranian National Code for display/log redaction.
+    Checks 8-10 digit structure (not modulo-11 checksum); other inputs are conservatively full-masked.
     E.g., "7730123452" -> "773-****45-2"
     """
+    _validate_mask_char(mask_char)
     if not code:
         return ""
-    cleaned = code.strip()
-    from parsikit.number import persian_to_english
-    digits = "".join(c for c in persian_to_english(cleaned) if c.isdigit())
-    if len(digits) == 10:
-        masked = digits[:3] + (mask_char * 4) + digits[7:]
-        return f"{masked[:3]}-{masked[3:9]}-{masked[9]}"
-    # Fallback
-    if len(cleaned) > 6:
-        return cleaned[:3] + (mask_char * 4) + cleaned[-3:]
-    return cleaned
+    raw_str = str(code)
+    if not raw_str.strip():
+        return ""
+    if _has_control_or_format_char(raw_str):
+        return _bounded_full_mask(len(raw_str.strip()) or len(raw_str), mask_char, min_len=4, max_len=10)
+
+    cleaned = raw_str.strip(" ")
+    eng = cleaned.translate(_TO_ENGLISH_LOCAL)
+    if re.fullmatch(r"[\d \-]+", eng):
+        digits = "".join(c for c in eng if c.isdigit())
+        if 8 <= len(digits) <= 10:
+            padded = digits.zfill(10)
+            masked = padded[:3] + (mask_char * 4) + padded[7:]
+            return f"{masked[:3]}-{masked[3:9]}-{masked[9]}"
+        return _bounded_full_mask(len(digits) if digits else len(cleaned), mask_char, min_len=4, max_len=10)
+    return _bounded_full_mask(len(cleaned), mask_char, min_len=4, max_len=10)
 
 
 def mask_email(email: str, mask_char: str = "*") -> str:
     """
-    Mask sensitive characters in the username part of an email address.
-    Keeps first 2 and last 1 character of username, masking the rest.
-    E.g., "kamrani.exe@gmail.com" -> "ka********e@gmail.com"
+    Mask sensitive characters in the username part of a structurally valid email address.
+    Performs structural local/domain-label checks (including Unicode/IDN domains, not full RFC 5322).
+    Malformed '@' inputs or control characters are conservatively masked as '***@***'.
+    Plain strings without '@' and without control chars are returned space-trimmed.
     """
-    if not email or "@" not in email:
-        return email
-    cleaned = email.strip()
-    try:
-        username, domain = cleaned.split("@", 1)
-        if len(username) <= 2:
-            # Mask short usernames simply
-            masked_user = username[:1] + mask_char
-        else:
-            middle_len = len(username) - 3
-            mask_len = max(3, middle_len)
-            masked_user = username[:2] + (mask_char * mask_len) + username[-1:]
-        return f"{masked_user}@{domain}"
-    except Exception:
-        return cleaned
+    _validate_mask_char(mask_char)
+    if not email or not isinstance(email, str):
+        return ""
+    if not email.strip():
+        return ""
+    if _has_control_or_format_char(email):
+        if "@" in email:
+            return f"{mask_char * 3}@{mask_char * 3}"
+        return _bounded_full_mask(len(email.strip()) or len(email), mask_char, min_len=4, max_len=16)
+
+    cleaned = email.strip(" ")
+    if "@" not in cleaned:
+        return cleaned
+
+    if len(cleaned) > 254 or cleaned.count("@") != 1:
+        return f"{mask_char * 3}@{mask_char * 3}"
+
+    username, domain = cleaned.split("@", 1)
+    if not _is_valid_email_local(username) or not _is_valid_email_domain(domain):
+        return f"{mask_char * 3}@{mask_char * 3}"
+
+    if len(username) <= 2:
+        masked_user = username[:1] + mask_char
+    else:
+        middle_len = len(username) - 3
+        mask_len = max(3, middle_len)
+        masked_user = username[:2] + (mask_char * mask_len) + username[-1:]
+    return f"{masked_user}@{domain}"

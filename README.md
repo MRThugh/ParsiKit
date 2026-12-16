@@ -355,6 +355,7 @@ print(parsikit.mask_national_code("7730123452"))
 print(parsikit.mask_email("kamrani.exe@gmail.com"))
 # Output: "ka******e@gmail.com"
 ```
+> Note: `mask_*` utilities provide display/log redaction (not cryptographic encryption). Malformed or invalid-length inputs (such as `"0912345678"` or `"alice@bad!domain.com"`) conservatively fall back to full masking (`"**********"`, `"***@***"`).
 
 ---
 
@@ -416,7 +417,7 @@ shaped = parsikit.reshape_for_graphics("عَلِیّ", reverse=False)
 print(shaped) # "ﻋَﻠِﻲّ"
 ```
 
-#### Cross-Framework GUI Binding (Tkinter / PySide / PyQt)
+#### Cross-Framework GUI Binding (Tkinter / CustomTkinter / PySide / PyQt)
 ```python
 import parsikit
 from PySide6.QtWidgets import QLineEdit, QApplication
@@ -430,6 +431,7 @@ parsikit.bind_persian_input(card_input, "card_number")
 card_input.show()
 app.exec()
 ```
+> Note: ParsiKit itself has zero mandatory runtime dependencies; desktop GUI toolkits (`tkinter`, `CustomTkinter`, `PySide6`, `PyQt6`, etc.) are optional external packages you install only when integrating desktop widgets.
 
 ---
 

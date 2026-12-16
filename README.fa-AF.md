@@ -331,6 +331,7 @@ print(parsikit.mask_national_code("7730123452"))
 print(parsikit.mask_email("kamrani.exe@gmail.com"))
 # خروجی: "ka******e@gmail.com"
 ```
+> یادداشت: توابع `mask_*` جهت پنهان‌سازی نمایشی و ثبت مصئون در لاگ‌ها استند (نه رمزنگاری). ورودی‌های کوتاه یا دارای ساختار نادرست (مانند `"0912345678"` یا `"alice@bad!domain.com"`) به‌گونه‌ی محافظه‌کارانه کامل ماسک می‌شوند (`"**********"`، `"***@***"`).
 
 ---
 
@@ -386,7 +387,7 @@ shaped = parsikit.reshape_for_graphics("عَلِیّ", reverse=False)
 print(shaped) # "ﻋَﻠِﻲّ"
 ```
 
-#### ارتباط با واسط‌های گرافیکی (Tkinter / PyQt / PySide)
+#### ارتباط با واسط‌های گرافیکی (Tkinter / CustomTkinter / PyQt / PySide)
 ```python
 import parsikit
 from PySide6.QtWidgets import QLineEdit, QApplication
@@ -400,6 +401,7 @@ parsikit.bind_persian_input(card_input, "card_number")
 card_input.show()
 app.exec()
 ```
+> یادداشت: پارسی‌کیت هیچ وابستگی اجباری بیرونی ندارد؛ کتابخانه‌های گرافیکی (`tkinter`، `CustomTkinter`، `PySide6`، `PyQt6`) اختیاری اند و تنها در صورت ساختن واسط دسکتاپ نصب می‌شوند.
 
 ---
 

@@ -366,6 +366,7 @@ print(parsikit.mask_national_code("7730123452"))
 print(parsikit.mask_email("kamrani.exe@gmail.com"))
 # خروجی: "ka******e@gmail.com"
 ```
+> نکته: توابع `mask_*` برای پنهان‌سازی نمایشی و لاگ طراحی شده‌اند (نه رمزنگاری). ورودی‌های ناقص یا با ساختار نامعتبر (مانند `"0912345678"` یا `"alice@bad!domain.com"`) به‌صورت محافظه‌کارانه و کامل ماسک می‌شوند (`"**********"`، `"***@***"`).
 
 ---
 
@@ -426,7 +427,7 @@ shaped = parsikit.reshape_for_graphics("عَلِیّ", reverse=False)
 print(shaped) # خروجی: "ﻋَﻠِﻲّ"
 ```
 
-#### تراز بومی فیلدهای ورودی در GUI (Tkinter / PyQt / PySide)
+#### تراز بومی فیلدهای ورودی در GUI (Tkinter / CustomTkinter / PyQt / PySide)
 تصحیح فرمت فیلدها و فاصله‌گذاری‌ها دقیقاً در همان لحظه‌ای که کاربر تایپ می‌کند، با حفظ موقعیت مکان‌نما (Cursor):
 ```python
 import parsikit
@@ -441,6 +442,7 @@ parsikit.bind_persian_input(card_input, "card_number")
 card_input.show()
 app.exec()
 ```
+> نکته: پارسی‌کیت بدون نیاز به پکیج‌های خارجی نصب می‌شود؛ فریم‌ورک‌های گرافیکی (`tkinter`، `CustomTkinter`، `PySide6`، `PyQt6` و...) ابزارهای اختیاری بیرونی هستند و تنها در صورت نیاز رابط کاربری نصب می‌شوند.
 
 ---
 

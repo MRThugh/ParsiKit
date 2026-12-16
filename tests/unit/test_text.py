@@ -295,6 +295,39 @@ class TestTextProcessing(unittest.TestCase):
         self.assertEqual(standardize_persian("الف \u200c ب"), "الف ب")
         self.assertEqual(standardize_persian("تست \u200C آزمایشی"), "تست آزمایشی")
 
+    def test_masking_comprehensive_matrix_and_validation(self):
+        """Verify masking behavior for Persian/Arabic digits, formatting, IDN emails, and mask_char checks."""
+        # Persian & Arabic digits
+        self.assertEqual(mask_mobile("۰۹۱۲۳۴۵۶۷۸۹"), "0912***6789")
+        self.assertEqual(mask_mobile("00989123456789"), "0912***6789")
+        self.assertEqual(mask_mobile("   "), "")
+        self.assertEqual(mask_card("۶۰۳۷-۹۹۱۱-۲۲۳۳-۴۴۵۵"), "6037-99**-****-4455")
+        self.assertEqual(mask_card("6037991122334455", mask_char="#"), "6037-99##-####-4455")
+        self.assertEqual(mask_national_code("۱۰۱۲۳۴۵۸"), "001-****45-8")
+        self.assertEqual(mask_national_code("   "), "")
+
+        # Subdomain, +tag, Punycode & Unicode/IDN emails
+        self.assertEqual(mask_email("user.name@mail.company.ir"), "us******e@mail.company.ir")
+        self.assertEqual(mask_email("alice@sub.example.com"), "al***e@sub.example.com")
+        self.assertEqual(mask_email("user+tag@example.com"), "us*****g@example.com")
+        self.assertEqual(mask_email("علی@مثال.ایران"), "عل***ی@مثال.ایران")
+        self.assertEqual(mask_email("alice@xn--e1afmkfd.xn--p1ai"), "al***e@xn--e1afmkfd.xn--p1ai")
+        self.assertEqual(mask_email("  alice@example.com  "), "al***e@example.com")
+        self.assertEqual(mask_email("   "), "")
+        self.assertEqual(mask_email("alice@bad!domain.com"), "***@***")
+        self.assertEqual(mask_email("alice@localhost"), "***@***")
+
+        # mask_char validation
+        for bad_char in ("", "**", " ", "\n", "0", "۵", "٥", 1):
+            with self.assertRaises(ValueError):
+                mask_mobile("09123456789", mask_char=bad_char)  # type: ignore[arg-type]
+            with self.assertRaises(ValueError):
+                mask_card("6037991122334455", mask_char=bad_char)  # type: ignore[arg-type]
+            with self.assertRaises(ValueError):
+                mask_national_code("7730123452", mask_char=bad_char)  # type: ignore[arg-type]
+            with self.assertRaises(ValueError):
+                mask_email("ali@example.com", mask_char=bad_char)  # type: ignore[arg-type]
+
 
 if __name__ == "__main__":
     unittest.main()

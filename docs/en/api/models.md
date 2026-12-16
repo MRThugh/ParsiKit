@@ -2,8 +2,8 @@
 
 Object-Oriented Domain Models (Value Objects) that perform instant validation upon creation and offer structured attributes, masked representations, comparison operators, and native Pydantic v2 support.
 - **Sorting & Comparison**: All models inherit from `StringLikeMixin` with `<, <=, >, >=, ==`, allowing direct sorting (`sorted([card1, card2])`).
-- **Resilient Fallbacks (`strict=False`)**: When constructed with `strict=False`, accessing properties such as `.formatted` or `.masked` on malformed inputs safely falls back without raising unhandled exceptions.
-- **PII Privacy in Exceptions**: Exception messages mask sensitive middle digits (e.g. `'0912***6789'`, `'IR00****'`) to prevent leaking private data into logs.
+- **Resilient Fallbacks (`strict=False`)**: When constructed with `strict=False`, accessing properties such as `.formatted` or `.masked` on malformed or short invalid inputs safely falls back without crashing or leaking raw digits (returning conservative full masks when the input does not match valid structure).
+- **PII Privacy in Exceptions**: Exception messages mask sensitive middle digits for full-length candidates (e.g. `'0912***6789'`, `'IR00****9012'` when length `>= 20`) and apply conservative full masking to shorter, malformed, or invalid plate/mobile/card/national-code inputs so raw PII is never leaked into logs.
 
 ---
 

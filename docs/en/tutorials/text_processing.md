@@ -81,3 +81,18 @@ slug = parsikit.slugify(title)
 print(slug)
 # 'moarefi-neskheh-jadid-parsi-kit'
 ```
+
+---
+
+## 6. Sensitive Data Masking
+
+For display and logging redaction (non-cryptographic), ParsiKit provides conservative masking helpers:
+
+```python
+print(parsikit.mask_mobile("09123456789"))         # '0912***6789'
+print(parsikit.mask_mobile("0912345678"))          # '**********' (invalid 10-digit input is fully masked)
+print(parsikit.mask_card("6037991122334455"))      # '6037-99**-****-4455'
+print(parsikit.mask_national_code("7730123452"))   # '773-****45-2'
+print(parsikit.mask_email("kamrani.exe@gmail.com")) # 'ka********e@gmail.com'
+```
+

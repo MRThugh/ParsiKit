@@ -211,6 +211,112 @@ class TestGuiModule(unittest.TestCase):
         unbind_persian_input(widget)
         self.assertFalse(hasattr(widget, "_parsikit_tkinter_handler"))
 
+    def test_config_validation_rejects_invalid_options(self):
+        widget = MockTkEntry("")
+        with self.assertRaises(ValueError):
+            bind_persian_input(widget, input_type="mobile")  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            bind_persian_input(widget, input_type="text", digit_style="auto")  # type: ignore[arg-type]
+        with self.assertRaises(TypeError):
+            bind_persian_input(widget, input_type="text", smart_spacing="yes")  # type: ignore[arg-type]
+        with self.assertRaises(TypeError):
+            bind_persian_input(widget, input_type="text", enable_shortcuts=1)  # type: ignore[arg-type]
+        with self.assertRaises(TypeError):
+            bind_persian_input(widget, input_type="text", snippets=["bad"])  # type: ignore[arg-type]
+        with self.assertRaises(TypeError):
+            bind_persian_input(widget, input_type="text", snippets={"//a": 123})  # type: ignore[dict-item]
+
+    def test_sheba_partial_and_digit_prefixes(self):
+        self.assertEqual(_format_sheba("i"), "I")
+        self.assertEqual(_format_sheba("I"), "I")
+        self.assertEqual(_format_sheba("ir"), "IR")
+        self.assertEqual(_format_sheba("ir05"), "IR05")
+        self.assertEqual(_format_sheba("050170"), "IR05 0170")
+        self.assertEqual(_format_sheba("abc"), "")
+
+    def test_smart_spacing_preserves_trailing_space_while_typing(self):
+        w = MockTkEntry("سلام ", cursor_pos=5)
+        bind_persian_input(w, input_type="text", smart_spacing=True)
+        w.trigger_key_release("space")
+        self.assertEqual(w.text, "سلام ")
+        self.assertEqual(w.cursor, 5)
+
+        w2 = MockTkEntry("کتاب  ها ", cursor_pos=9)
+        bind_persian_input(w2, input_type="text", smart_spacing=True)
+        w2.trigger_key_release("space")
+        self.assertEqual(w2.text, "کتاب\u200Cها ")
+
+    def test_utf16_cursor_conversion_with_emojis_in_qt(self):
+        from parsikit.gui import _py_to_utf16_index, _utf16_to_py_index
+
+        sample = "😀123"
+        self.assertEqual(_utf16_to_py_index(sample, 5), 4)
+        self.assertEqual(_py_to_utf16_index(sample, 4), 5)
+        self.assertEqual(_utf16_to_py_index(sample, 2), 1)
+        self.assertEqual(_py_to_utf16_index("😀۱۲۳", 4), 5)
+
+        q = MockQLineEdit("😀123", cursor_pos=5)
+        bind_persian_input(q, input_type="text", digit_style="persian")
+        q.textEdited.emit("😀123")
+        self.assertEqual(q.text, "😀۱۲۳")
+        self.assertEqual(q.cursor, 5)
+
+    def test_cursor_stability_simultaneous_prefix_and_suffix_edits(self):
+        # Change both before ('ي'->'ی') and after ('//salam'->'سلام و درود') cursor at index 6
+        old_val = "ي سلام //salam"
+        new_val = "ی سلام سلام و درود"
+        self.assertEqual(_compute_text_cursor_pos(old_val, new_val, old_cursor=6), 6)
+
+    def test_structured_cursor_ignores_stripped_invalid_chars_and_tracks_sheba_ir(self):
+        # Invalid 'a' before cursor in card_number should not advance cursor into next digit
+        self.assertEqual(_compute_structured_cursor_pos("6037-a991", "6037-991", 6), 5)
+        # Bare-digit sheba auto-prepends 'IR'; cursor after '05' moves after 'IR05'
+        self.assertEqual(
+            _compute_structured_cursor_pos("05", "IR05", 2, input_type="sheba"),
+            4,
+        )
+
+    def test_tk_event_filter_alt_ime_vs_caps_numlock(self):
+        from types import SimpleNamespace
+        from parsikit.gui import _should_ignore_tk_event
+
+        # Alt (X11 0x0008, Windows 0x20000) and IME layout switches must be ignored
+        self.assertTrue(_should_ignore_tk_event(SimpleNamespace(keysym="a", state=0x0008)))
+        self.assertTrue(_should_ignore_tk_event(SimpleNamespace(keysym="a", state=0x20000)))
+        self.assertTrue(_should_ignore_tk_event(SimpleNamespace(keysym="ISO_Next_Group", state=0)))
+        self.assertTrue(_should_ignore_tk_event(SimpleNamespace(keysym="XF86AudioRaiseVolume", state=0)))
+
+        # Shift (0x0001), CapsLock (0x0002), NumLock (0x0010) must NOT block normal typing
+        self.assertFalse(_should_ignore_tk_event(SimpleNamespace(keysym="A", state=0x0001)))
+        self.assertFalse(_should_ignore_tk_event(SimpleNamespace(keysym="A", state=0x0002)))
+        self.assertFalse(_should_ignore_tk_event(SimpleNamespace(keysym="1", state=0x0010)))
+
+    def test_qt_shortcut_cleanup_detaches_parent(self):
+        events: list[str] = []
+
+        class _FakeSignal:
+            def disconnect(self, slot: Any) -> None:
+                events.append("disconnect")
+
+        class _FakeShortcut:
+            activated = _FakeSignal()
+
+            def setEnabled(self, val: bool) -> None:
+                events.append(f"enabled:{val}")
+
+            def setParent(self, parent: Any) -> None:
+                events.append(f"parent:{parent}")
+
+            def deleteLater(self) -> None:
+                events.append("deleteLater")
+
+        q = MockQLineEdit("123")
+        bind_persian_input(q, input_type="text")
+        q._parsikit_qt_shortcut = (_FakeShortcut(), lambda: None)  # type: ignore[attr-defined]
+        unbind_persian_input(q)
+        self.assertEqual(events, ["disconnect", "enabled:False", "parent:None", "deleteLater"])
+        self.assertFalse(hasattr(q, "_parsikit_qt_shortcut"))
+
 
 if __name__ == "__main__":
     unittest.main()

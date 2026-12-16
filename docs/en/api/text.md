@@ -120,15 +120,19 @@ Extracts and validates all 10-digit Iranian National Codes satisfying the offici
 
 ## Sensitive Data Masking
 
+All masking functions validate `mask_char` (must be a single non-whitespace, non-control, non-digit character; otherwise `ValueError` is raised), treat whitespace-only inputs as `""`, reject Unicode control/format characters (such as `\n`, `\r`, `\x00`, `\u200c`) before trimming, and apply conservative full masking when short or malformed inputs risk exposing sensitive characters.
+
+> **Security Scope:** Masking is designed for display and log redaction—not cryptographic encryption or irreversible anonymization.
+
 ### `mask_mobile(phone: str, mask_char: str = "*") -> str`
-Masks the middle digits of an Iranian mobile number (e.g. `"09123456789"` → `"0912***6789"`).
+Masks the middle digits of valid Iranian mobile numbers accepted by `is_valid_mobile` (`09...`, `+989...`, `00989...`, `989...`, or bare `9XXXXXXXXX`, normalizing to `"0912***6789"`). Short, overlong, control-character, or invalid numbers—including 10-digit `"0912345678"`—are conservatively full-masked (`"0912"` → `"****"`, `"0912345678"` → `"**********"`).
 
 ### `mask_card(card: str, mask_char: str = "*") -> str`
-Masks the middle digits of a 16-digit debit/credit card number (e.g. `"6037991122334455"` → `"6037-99**-****-4455"`).
+Masks the middle digits of a 16-digit debit/credit card number (e.g. `"6037991122334455"` → `"6037-99**-****-4455"`). Verifies 16-digit numeric structure (not Luhn checksum validation); inputs with other lengths, control characters, or non-separator characters are fully masked (`"6037"` → `"****"`).
 
 ### `mask_national_code(code: str, mask_char: str = "*") -> str`
-Masks the middle digits of a 10-digit National Code (e.g. `"7730123452"` → `"773-****45-2"`).
+Masks the middle digits of an 8–10 digit Iranian National Code, zero-padding to 10 digits (e.g. `"7730123452"` → `"773-****45-2"`, `"10123458"` → `"001-****45-8"`). Verifies 8–10 digit numeric structure (not modulo-11 checksum validation); shorter, overlong, or control-character inputs are fully masked (`"123456"` → `"******"`).
 
 ### `mask_email(email: str, mask_char: str = "*") -> str`
-Masks username characters in an email address (e.g. `"kamrani.exe@gmail.com"` → `"ka********e@gmail.com"`).
+Masks username characters in a structurally valid single-`@` email address while preserving valid multi-label/subdomains and Unicode IDN domains (e.g. `"kamrani.exe@gmail.com"` → `"ka********e@gmail.com"`, `"a@example.com"` → `"a*@example.com"`, `"علی@مثال.ایران"` → `"عل***ی@مثال.ایران"`). Performs structural local (`<= 64` chars) and domain-label (`<= 253` chars, labels `1..63` chars, alphabetic TLD `>= 2` chars, IDNA-valid) checks—not full RFC 5322 validation. Malformed `@` strings (such as `"user@"`, `"@domain"`, `"a@b@c.com"`, `"alice@bad..com"`, `"alice@bad!domain.com"`, `"alice@-bad.com"`, `"alice@bad-.com"`, `"alice@localhost"`, `"alice@1.2.3.4"`, internal whitespace, or control chars like `\n`/`\x00`) are masked as `"***@***"`. Plain `@`-less non-email strings without control chars are returned space-trimmed (`"not-an-email"`), while `@`-less strings with control chars are full-masked.
 
