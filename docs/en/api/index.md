@@ -1,6 +1,6 @@
 # ParsiKit API Reference (English)
 
-Complete reference for all public modules and functions in **ParsiKit**:
+Complete reference for all public modules and functions in **ParsiKit v3.3.4**:
 
 | Module | Description | Documentation |
 |---|---|---|

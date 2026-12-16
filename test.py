@@ -1,5 +1,5 @@
 """
-Comprehensive test suite for ParsiKit version 3.3.2.
+Comprehensive test suite for ParsiKit version 3.3.4.
 """
 
 import unittest

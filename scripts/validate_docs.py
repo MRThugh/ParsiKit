@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ParsiKit Documentation Completeness & Link Validation Engine (v3.3.3)
+ParsiKit Documentation Completeness & Link Validation Engine (v3.3.4)
 Author: Ali Kamrani (MRThugh)
 
 Validates:
@@ -98,9 +98,9 @@ def check_root_readmes():
         if "https://mrthugh.github.io/parsikit-website/" not in content:
             errors.append(f"{fname} lacks official website link 'https://mrthugh.github.io/parsikit-website/'")
             
-        # Check version 3.3.3
-        if "3.3.3" not in content:
-            errors.append(f"{fname} lacks version 3.3.3 reference")
+        # Check version 3.3.4
+        if "3.3.4" not in content:
+            errors.append(f"{fname} lacks version 3.3.4 reference")
             
     return errors
 
@@ -192,7 +192,10 @@ def check_api_and_consistency():
         for fname in ROOT_READMES.values():
             if fname not in hub_txt:
                 errors.append(f"docs/README.md lacks link or reference to {fname}")
+        if "3.3.4" not in hub_txt:
+            errors.append("docs/README.md lacks version 3.3.4 reference")
         for report_name in (
+            "RELEASE_AUDIT_3.3.4.md",
             "AUDIT_GUI_MASKING_3.3.4.md",
             "DOCUMENTATION_AUDIT_3.3.4.md",
             "FINAL_REMEDIATION_REPORT_3.3.4.md",
@@ -200,14 +203,14 @@ def check_api_and_consistency():
             if report_name not in hub_txt:
                 errors.append(f"docs/README.md lacks reference to development/{report_name}")
 
-    # 1c. Validate CHANGELOG.md has [Unreleased] section for 3.3.4 hardening
+    # 1c. Validate CHANGELOG.md has [3.3.4] release section
     changelog_path = ROOT_DIR / "CHANGELOG.md"
     if not changelog_path.exists():
         errors.append("Missing CHANGELOG.md")
     else:
         changelog_txt = changelog_path.read_text(encoding="utf-8")
-        if "## [Unreleased]" not in changelog_txt:
-            errors.append("CHANGELOG.md is missing '## [Unreleased]' section")
+        if "## [3.3.4]" not in changelog_txt:
+            errors.append("CHANGELOG.md is missing '## [3.3.4]' section")
 
     # 2. Stale/incorrect API documentation patterns banned across localized docs
     banned_gui_patterns = [
@@ -224,15 +227,18 @@ def check_api_and_consistency():
 
     for lang in LANGUAGES:
         for rel in (
+            "index.md",
             "installation.md",
             "troubleshooting.md",
             "faq.md",
             "guides/forms_and_security.md",
+            "api/index.md",
             "api/reshaper.md",
         ):
             doc_txt = (ROOT_DIR / "docs" / lang / rel).read_text(encoding="utf-8")
-            if "3.3.2" in doc_txt:
-                errors.append(f"docs/{lang}/{rel} references stale version 3.3.2")
+            for stale_ver in ("3.3.2", "3.3.3"):
+                if stale_ver in doc_txt:
+                    errors.append(f"docs/{lang}/{rel} references stale version {stale_ver}")
 
         dev_gui_doc = (ROOT_DIR / "docs" / lang / "api/dev_and_gui.md").read_text(encoding="utf-8")
         for itype in required_input_types:

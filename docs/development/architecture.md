@@ -1,7 +1,7 @@
 # ParsiKit Architecture & Technical Design
 
 **Project Owner:** Ali Kamrani (MRThugh)  
-**Version:** 3.3.3  
+**Version:** 3.3.4  
 **Target Platform:** Pure Python >= 3.10  
 
 ---

@@ -1,5 +1,5 @@
 """
-Runnable demonstration of ParsiKit 3.3.3:
+Runnable demonstration of ParsiKit 3.3.4:
   1. Multi-country Modular Calendar Engine (IR, AF, TJ)
   2. Universal Iranian Data Extractor
 """
@@ -17,7 +17,7 @@ from parsikit import CalendarEngine, extract_iranian_data
 
 
 def main() -> None:
-    print("=== ParsiKit 3.3.3 Multi-Country Calendar Engine ===")
+    print("=== ParsiKit 3.3.4 Multi-Country Calendar Engine ===")
     for code in CalendarEngine.supported_countries():
         engine = CalendarEngine(code)
         year = 1404 if code in ("IR", "AF") else 2025
@@ -31,7 +31,7 @@ def main() -> None:
     print("Nowruz 1404 (IR):", ir.format_date(1404, 1, 1, pattern="DD MMMM YYYY"))
     print("Workdays in Farvardin 1404 (IR):", ir.count_workdays((1404, 1, 1), (1404, 1, 31)))
 
-    print("\n=== ParsiKit 3.3.3 Universal Iranian Data Extractor ===")
+    print("\n=== ParsiKit 3.3.4 Universal Iranian Data Extractor ===")
     sample = "شماره تماس: ۰۹۱۲۳۴۵۶۷۸۹ | شبا: IR062960000000100324200001 | کد پستی: ۱۱۳۶۵-۱۳۳۷۵"
     for match in extract_iranian_data(sample, mask=True):
         print(

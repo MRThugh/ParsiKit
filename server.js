@@ -189,7 +189,7 @@ except Exception as e:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ParsiKit v3.3.1 — Four-Language Documentation & Interactive Hub</title>
+  <title>ParsiKit v3.3.4 — Four-Language Documentation & Interactive Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,7 +226,7 @@ except Exception as e:
         <div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-lg text-white">ParsiKit</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-mono border border-emerald-500/30">v3.3.1</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-mono border border-emerald-500/30">v3.3.4</span>
             <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">4 Languages</span>
           </div>
           <p id="header-tagline" class="text-xs text-slate-400 hidden sm:block">زیرساخت داده‌های فارسی در پایتون — علی کامرانی (MRThugh)</p>
@@ -470,8 +470,8 @@ except Exception as e:
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
       <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
         <div>
-          <h2 class="text-lg font-bold text-white">گزارش رسمی ممیزی نهایی (Final Release Audit Report v3.3.1)</h2>
-          <p class="text-xs text-slate-400">مسیر فایل: docs/development/final-release-audit-3.3.1.md</p>
+          <h2 class="text-lg font-bold text-white">گزارش رسمی ممیزی نهایی (Final Release Audit Report v3.3.4)</h2>
+          <p class="text-xs text-slate-400">مسیر فایل: docs/development/RELEASE_AUDIT_3.3.4.md</p>
         </div>
         <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-lg text-xs font-mono border border-emerald-500/40">VERDICT: APPROVED</span>
       </div>
@@ -485,7 +485,7 @@ except Exception as e:
   <footer class="border-t border-slate-800 bg-slate-900/60 mt-auto py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div>
-        <p>ParsiKit v3.3.1 — <a href="https://github.com/MRThugh" target="_blank" class="text-emerald-400 hover:underline">Ali Kamrani (MRThugh)</a></p>
+        <p>ParsiKit v3.3.4 — <a href="https://github.com/MRThugh" target="_blank" class="text-emerald-400 hover:underline">Ali Kamrani (MRThugh)</a></p>
         <p class="text-[11px] text-slate-500">Official website: <a href="https://mrthugh.github.io/parsikit-website/" target="_blank" class="text-slate-400 hover:underline">mrthugh.github.io/parsikit-website</a></p>
       </div>
       <div class="flex items-center gap-4">
@@ -789,7 +789,7 @@ except Exception as e:
 
     async function loadAudit() {
       try {
-        const res = await fetch('/api/doc?path=docs/development/final-release-audit-3.3.1.md');
+        const res = await fetch('/api/doc?path=docs/development/RELEASE_AUDIT_3.3.4.md');
         const text = await res.text();
         document.getElementById('audit-content').innerText = text;
       } catch (err) {

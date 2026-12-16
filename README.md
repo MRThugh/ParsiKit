@@ -11,7 +11,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Author](https://img.shields.io/badge/author-Ali%20Kamrani-purple.svg)](https://github.com/MRThugh)
-[![Version](https://img.shields.io/badge/version-3.3.3-blue.svg)](https://github.com/MRThugh/ParsiKit)
+[![Version](https://img.shields.io/badge/version-3.3.4-blue.svg)](https://github.com/MRThugh/ParsiKit)
 [![English README](https://img.shields.io/badge/lang-English-blue)](README.md)
 [![Persian README](https://img.shields.io/badge/lang-فارسی-green)](README.fa.md)
 [![Dari README](https://img.shields.io/badge/lang-دری-emerald)](README.fa-AF.md)
@@ -30,6 +30,7 @@
 - 🇹🇯 **[Tajik (Tajikistan) Documentation](README.tg.md)**
 
 Official Documentation Website: **[https://mrthugh.github.io/parsikit-website/](https://mrthugh.github.io/parsikit-website/)**  
+PyPI Package: **[https://pypi.org/project/parsikit/](https://pypi.org/project/parsikit/)**  
 Full Documentation Hub: **[docs/README.md](docs/README.md)**
 
 ---
@@ -38,14 +39,15 @@ Full Documentation Hub: **[docs/README.md](docs/README.md)**
 
 **ParsiKit** (imported as `parsikit`) is a robust, zero-dependency Python library designed as a full-scale infrastructure for Persian language applications.
 
-With **v3.3.3**, ParsiKit introduces two major pure-Python, zero-dependency subsystems while preserving 100% backward compatibility across every legacy API:
+In **v3.3.4**, ParsiKit hardens its live GUI input binding and PII masking utilities while continuing to build on the two pure-Python, zero-dependency subsystems introduced in v3.3.3 and preserving 100% backward compatibility across every legacy API:
 
 1. **Modular Multi-Country Calendar Engine (`parsikit.calendar`)**: Independently configurable country profiles for **Iran (`IR`)**, **Afghanistan (`AF`)**, and **Tajikistan (`TJ`)** with distinct civil calendars (`iranian_solar_hijri`, `afghan_solar_hijri`, `gregorian`), Islamic lunar estimates (`islamic_lunar`), astronomical equinox math, recurrence rules, explicit distinction between `official` yearly overrides and `estimated` dates, `O(1)` per-year indexed lookup cached via `ThreadSafeLRUCache`, and 5-locale formatting (`en`, `fa-IR`, `fa-AF`, `ps-AF`, `tg-TJ`).
 2. **Universal Iranian Data Extractor (`parsikit.extraction`)**: Context-aware extraction via `extract_iranian_data(...)` across 9 entity types (`mobile`, `landline`, `national_code`, `corporate_id`, `bank_card`, `sheba`, `postal_code`, `vehicle_plate`, `bill`) with exact `start`/`end` character offsets (`text[start:end] == raw_value`), Persian/Arabic/English digit support, overlap suppression, optional masking, and zero silent PII logging.
+3. **Hardened GUI Binding & PII Masking (`parsikit.gui`, `parsikit.text`, `parsikit.models`)**: Conservative full-masking fallbacks on malformed or control-padded inputs, DNS/IDNA structural domain checks in `mask_email()`, Qt UTF-16 offset translation and minimal-diff undo preservation, and coexistence-safe Tkinter/CustomTkinter/Qt binding teardown.
 
 ---
 
-## 🚀 Key Architectural Pillars in v3.3.3
+## 🚀 Key Architectural Pillars in v3.3.4
 
 ### 0. Multi-Country Calendar Engine & Data Extraction (`parsikit.calendar`, `parsikit.extraction`)
 * **Country Profiles & Civil Calendars**: `CalendarEngine("IR")` (Iranian Solar Hijri, Saturday–Friday week), `CalendarEngine("AF")` (Afghan Solar Hijri with Pashto/Dari month names & `afghan_mode` astronomical option, Saturday–Friday week), and `CalendarEngine("TJ")` (Gregorian Tajik civil calendar with Monday–Sunday week). See [Calendar Engine API](docs/en/api/calendar.md) and [Calendar Tutorial](docs/en/tutorials/calendar.md).
@@ -79,7 +81,12 @@ Wrap raw strings in rich domain models like `PersianText`, `NationalCode`, `Mobi
 pip install parsikit
 ```
 
-**Requires Python 3.10+**
+To upgrade to the latest release:
+```bash
+pip install --upgrade parsikit
+```
+
+**Requires Python 3.10+** (verified on PyPI distributions for `>=3.10`; see [Installation Guide](docs/en/installation.md) for optional extras).
 
 ---
 
@@ -360,7 +367,7 @@ print(parsikit.mask_email("kamrani.exe@gmail.com"))
 ---
 
 ### 5. Multi-Country Calendar Engine, Data Extraction, Fintech, Reshapers & Legacy APIs
-All standard tools from previous versions remain completely supported alongside the new `v3.3.3` subsystems.
+All standard tools from previous versions remain completely supported alongside the `v3.3.4` updates and `parsikit.calendar` / `parsikit.extraction` subsystems.
 
 #### Multi-Country Modular Calendar Engine (`parsikit.calendar`)
 ```python

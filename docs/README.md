@@ -1,6 +1,6 @@
 # ParsiKit Documentation Hub / هاب مستندات پارسی‌کیت / Маркази ҳуҷҷатгузорӣ
 
-Welcome to the documentation for **ParsiKit** (v3.3.3), a pure Python library for Persian and regional data infrastructure, created and maintained by **Ali Kamrani (MRThugh)**.
+Welcome to the documentation for **ParsiKit** (v3.3.4), a pure Python library for Persian and regional data infrastructure, created and maintained by **Ali Kamrani (MRThugh)**.
 
 ---
 
@@ -43,19 +43,21 @@ Welcome to the documentation for **ParsiKit** (v3.3.3), a pure Python library fo
 | **FAQ** | [سوالات متداول](fa/faq.md) | [پرسش‌های متداول](fa-AF/faq.md) | [Саволҳои маъмул](tg/faq.md) | [FAQ](en/faq.md) |
 | **Architecture** | [معماری پروژه](development/architecture.md) | [معماری پروژه](development/architecture.md) | [Меъмории лоиҳа](development/architecture.md) | [Architecture](development/architecture.md) |
 | **Testing Guide** | [تست‌ها و تضمین کیفیت](development/testing.md) | [تست‌ها و تضمین کیفیت](development/testing.md) | [Санҷишҳо ва сифат](development/testing.md) | [Testing](development/testing.md) |
+| **Release Audit 3.3.4** | [گزارش ممیزی نسخه‌ی ۳.۳.۴](development/RELEASE_AUDIT_3.3.4.md) | [گزارش ممیزی نسخه‌ی ۳.۳.۴](development/RELEASE_AUDIT_3.3.4.md) | [Ҳисоботи аудит v3.3.4](development/RELEASE_AUDIT_3.3.4.md) | [Audit Report v3.3.4](development/RELEASE_AUDIT_3.3.4.md) |
 | **GUI & Masking Audit (3.3.4)** | [ممیزی GUI و ماسک (3.3.4)](development/AUDIT_GUI_MASKING_3.3.4.md) | [ممیزی GUI و ماسک (3.3.4)](development/AUDIT_GUI_MASKING_3.3.4.md) | [Аудити GUI ва ниқоббандӣ (3.3.4)](development/AUDIT_GUI_MASKING_3.3.4.md) | [Audit 3.3.4](development/AUDIT_GUI_MASKING_3.3.4.md) |
 | **Documentation Audit (3.3.4)** | [ممیزی مستندات (3.3.4)](development/DOCUMENTATION_AUDIT_3.3.4.md) | [ممیزی مستندات (3.3.4)](development/DOCUMENTATION_AUDIT_3.3.4.md) | [Аудити ҳуҷҷатҳо (3.3.4)](development/DOCUMENTATION_AUDIT_3.3.4.md) | [Doc Audit 3.3.4](development/DOCUMENTATION_AUDIT_3.3.4.md) |
 | **Final Remediation (3.3.4)** | [گزارش نهایی اصلاحات (3.3.4)](development/FINAL_REMEDIATION_REPORT_3.3.4.md) | [گزارش نهایی اصلاحات (3.3.4)](development/FINAL_REMEDIATION_REPORT_3.3.4.md) | [Ҳисоботи ниҳоии ислоҳ (3.3.4)](development/FINAL_REMEDIATION_REPORT_3.3.4.md) | [Final Remediation Report 3.3.4](development/FINAL_REMEDIATION_REPORT_3.3.4.md) |
 | **Release Audit 3.3.2** | [گزارش ممیزی نسخه‌ی ۳.۳.۲](development/RELEASE_AUDIT_3.3.2.md) | [گزارش ممیزی نسخه‌ی ۳.۳.۲](development/RELEASE_AUDIT_3.3.2.md) | [Ҳисоботи аудит v3.3.2](development/RELEASE_AUDIT_3.3.2.md) | [Audit Report v3.3.2](development/RELEASE_AUDIT_3.3.2.md) |
 | **Release Audit 3.3.1** | [گزارش ممیزی نسخه‌ی ۳.۳.۱](development/final-release-audit-3.3.1.md) | [گزارش ممیزی نسخه‌ی ۳.۳.۱](development/final-release-audit-3.3.1.md) | [Ҳисоботи аудит v3.3.1](development/final-release-audit-3.3.1.md) | [Audit Report v3.3.1](development/final-release-audit-3.3.1.md) |
 
-> **Runtime Scope:** ParsiKit (`v3.3.3` baseline, `>=3.10`) requires zero external dependencies; desktop GUI toolkits (`tkinter`, `CustomTkinter`, `PySide6`, `PyQt6`, etc.) and `pydantic>=2.0` are optional integrations. Masking APIs provide display/logging redaction rather than cryptographic anonymization.
+> **Runtime Scope:** ParsiKit (`v3.3.4`, `>=3.10`) requires zero external dependencies; desktop GUI toolkits (`tkinter`, `CustomTkinter`, `PySide6`, `PyQt6`, etc.) and `pydantic>=2.0` are optional integrations. Masking APIs provide display/logging redaction rather than cryptographic anonymization.
 
 ---
 
 ## Official Repositories & Web Portals
 
 - **Library GitHub Repository**: [https://github.com/MRThugh/ParsiKit](https://github.com/MRThugh/ParsiKit)
+- **PyPI Package**: [https://pypi.org/project/parsikit/](https://pypi.org/project/parsikit/)
 - **Documentation Website**: [https://mrthugh.github.io/parsikit-website/](https://mrthugh.github.io/parsikit-website/)
 - **Documentation Website Source**: [https://github.com/MRThugh/parsikit-website](https://github.com/MRThugh/parsikit-website)
 - **Root README Editions**:

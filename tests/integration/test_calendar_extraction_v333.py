@@ -19,7 +19,7 @@ from parsikit import (
 
 class TestV333Integration(unittest.TestCase):
     def test_top_level_version_and_exports(self) -> None:
-        self.assertEqual(parsikit.__version__, "3.3.3")
+        self.assertEqual(parsikit.__version__, "3.3.4")
         ir = CalendarEngine("IR")
         self.assertEqual(ir.to_gregorian(1404, 1, 1), datetime.date(*jalali_to_gregorian(1404, 1, 1)))
         self.assertEqual(

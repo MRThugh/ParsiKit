@@ -43,7 +43,7 @@ Connects cursive Persian characters into appropriate presentation glyphs and man
 ```python
 import parsikit
 
-raw_text = "سلام دنیا (نسخه 3.3.3)"
+raw_text = "سلام دنیا (نسخه 3.3.4)"
 # Shaped and reversed for Pygame or Pillow:
 ready_text = parsikit.reshape_for_graphics(raw_text)
 

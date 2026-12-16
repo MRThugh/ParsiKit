@@ -68,4 +68,4 @@ pip install -e .
 python3 -c "import parsikit; print('ParsiKit version:', parsikit.__version__)"
 ```
 
-Натиҷа бояд версияи `3.3.3`-ро нишон диҳад.
+Натиҷа бояд версияи `3.3.4`-ро нишон диҳад.

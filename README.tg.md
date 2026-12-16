@@ -12,7 +12,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Author](https://img.shields.io/badge/author-Ali%20Kamrani-purple.svg)](https://github.com/MRThugh)
-[![Version](https://img.shields.io/badge/version-3.3.3-blue.svg)](https://github.com/MRThugh/ParsiKit)
+[![Version](https://img.shields.io/badge/version-3.3.4-blue.svg)](https://github.com/MRThugh/ParsiKit)
 [![Official Website](https://img.shields.io/badge/сомона-parsikit-teal.svg)](https://mrthugh.github.io/parsikit-website/)
 
 ---
@@ -37,6 +37,7 @@
 ## 🔗 Пайвандҳои расмии лоиҳа
 
 - **Сомонаи расмии ҳуҷҷатгузорӣ**: [https://mrthugh.github.io/parsikit-website/](https://mrthugh.github.io/parsikit-website/)
+- **Бастаи расмӣ дар PyPI**: [https://pypi.org/project/parsikit/](https://pypi.org/project/parsikit/)
 - **Манбаи рамзи китобхона дар GitHub**: [https://github.com/MRThugh/ParsiKit](https://github.com/MRThugh/ParsiKit)
 - **Манбаи рамзи сомона**: [https://github.com/MRThugh/parsikit-website](https://github.com/MRThugh/parsikit-website)
 - **Қайди хатогиҳо ва дархостҳо**: [https://github.com/MRThugh/ParsiKit/issues](https://github.com/MRThugh/ParsiKit/issues)
@@ -50,14 +51,15 @@
 
 Китобхонаи **ParsiKit** (дар барномаҳо ба сурати `parsikit` ворид карда мешавад) як абзори мукаммал ва бидуни вобастагиҳои беруна (Zero-Dependency) мебошад, ки барои ҳалли тамоми мушкилоти кор бо додаҳо ва матнҳо дар забони барномасозии Python сохта шудааст.
 
-Дар версияи **v3.3.3**, ParsiKit бо нигоҳ доштани мутобиқати пурра бо тамоми интерфейсҳои пешина ду зерсистемаи нави холиси Python ва бидуни вобастагиҳои берунаро пешниҳод мекунад:
+Дар версияи **v3.3.4**, ParsiKit бо нигоҳ доштани мутобиқати пурра бо тамоми интерфейсҳои пешина, амнияти ниқоббандии маълумоти ҳассос ва устувории пайвастшавӣ бо интерфейсҳои графикиро тақвият дода, зерсистемаҳои холиси Python ва бидуни вобастагиҳои берунаро пешниҳод мекунад:
 
 1. **Муҳаррики модулии тақвими бисёркишварӣ (`parsikit.calendar`)**: Профилҳои мустақил барои **Эрон (`IR`)**, **Афғонистон (`AF`)** ва **Тоҷикистон (`TJ`)** бо тақвимҳои расмии алоҳида (`iranian_solar_hijri`, `afghan_solar_hijri` ва `gregorian`), тақвими тахминии қамарӣ (`islamic_lunar`), ҳисоби астрономии эътидоли баҳорӣ, ҷудосозии рӯйдодҳои `official` аз `estimated`, ҷустуҷӯи `O(1)` бо кэши `ThreadSafeLRUCache` ва маҳаллисозӣ барои 5 забон (`en`, `fa-IR`, `fa-AF`, `ps-AF`, `tg-TJ`).
 2. **Истихроҷгари ягонаи додаҳои эронӣ (`parsikit.extraction`)**: Истихроҷи 9 навъи маълумот (`mobile`, `landline`, `national_code`, `corporate_id`, `bank_card`, `sheba`, `postal_code`, `vehicle_plate`, `bill`) аз матни озод бо фосилаҳои дақиқи `start`/`end`, дастгирии рақамҳои форсӣ/арабӣ/лотинӣ, бартараф кардани такрорҳо ва ниқоббандии ихтиёрӣ бидуни сабти иттилооти маҳрамона дар логҳо.
+3. **Тақвияти амнияти ниқоббандӣ ва GUI (`parsikit.text`, `parsikit.models`, `parsikit.gui`)**: Ниқобпӯшии пурраи эҳтиётӣ барои вурудоти нодуруст ё дорои аломатҳои идоракунӣ, санҷиши сохтории домен ва IDNA дар `mask_email()`, ҳифзи таърихи Undo ва табдили мавқеи UTF-16 дар Qt ва ҷудосозии бехатари ҳодисаҳо дар Tkinter/CustomTkinter/Qt.
 
 ---
 
-## 🚀 Сутунҳои асосии меъморӣ дар версияи v3.3.3
+## 🚀 Сутунҳои асосии меъморӣ дар версияи v3.3.4
 
 ### 0. Муҳаррики тақвими бисёркишварӣ ва истихроҷи додаҳо (`parsikit.calendar`, `parsikit.extraction`)
 * **Профилҳои расмии Тоҷикистон, Эрон ва Афғонистон**: Тақвими милодии тоҷикӣ (`TJ`, оғози ҳафта Душанбе), тақвими шамсии эронӣ (`IR`) ва тақвими шамсии афғонӣ (`AF` бо забонҳои дарӣ ва пашту). Ба [Маълумотномаи тақвим](docs/tg/api/calendar.md) ва [Дастури тақвим](docs/tg/tutorials/calendar.md) нигаред.

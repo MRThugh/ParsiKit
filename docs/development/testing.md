@@ -1,6 +1,6 @@
 # ParsiKit Testing Guide
 
-**Target Version:** 3.3.2  
+**Target Version:** 3.3.4  
 **Test Runner:** `unittest` (Standard Library) / `pytest` Compatible  
 
 ---

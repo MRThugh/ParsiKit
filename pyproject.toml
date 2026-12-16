@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "parsikit"
-version = "3.3.3"
+version = "3.3.4"
 description = "A production-grade pure Python library for Persian and regional data infrastructure."
 readme = "README.md"
 authors = [
@@ -27,6 +27,12 @@ classifiers = [
 
 [project.optional-dependencies]
 pydantic = ["pydantic>=2.0"]
+
+[project.urls]
+Homepage = "https://github.com/MRThugh/ParsiKit"
+Documentation = "https://mrthugh.github.io/parsikit-website/"
+Repository = "https://github.com/MRThugh/ParsiKit"
+Issues = "https://github.com/MRThugh/ParsiKit/issues"
 
 [tool.setuptools]
 include-package-data = true

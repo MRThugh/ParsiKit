@@ -63,3 +63,5 @@ Run the following command to verify installation:
 ```bash
 python3 -c "import parsikit; print('ParsiKit version:', parsikit.__version__)"
 ```
+
+Expected output: `ParsiKit version: 3.3.4`.

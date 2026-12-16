@@ -12,7 +12,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Author](https://img.shields.io/badge/author-Ali%20Kamrani-purple.svg)](https://github.com/MRThugh)
-[![Version](https://img.shields.io/badge/version-3.3.3-blue.svg)](https://github.com/MRThugh/ParsiKit)
+[![Version](https://img.shields.io/badge/version-3.3.4-blue.svg)](https://github.com/MRThugh/ParsiKit)
 [![Official Website](https://img.shields.io/badge/ویبسایت-parsikit-teal.svg)](https://mrthugh.github.io/parsikit-website/)
 
 ---
@@ -37,6 +37,7 @@
 ## 🔗 پیوندهای رسمی پروژه
 
 - **ویبسایت رسمی مستندات**: [https://mrthugh.github.io/parsikit-website/](https://mrthugh.github.io/parsikit-website/)
+- **بسته‌ی رسمی در PyPI**: [https://pypi.org/project/parsikit/](https://pypi.org/project/parsikit/)
 - **مخزن سورس کتابخانه در گیت‌هاب**: [https://github.com/MRThugh/ParsiKit](https://github.com/MRThugh/ParsiKit)
 - **مخزن سورس ویبسایت**: [https://github.com/MRThugh/parsikit-website](https://github.com/MRThugh/parsikit-website)
 - **بخش ثبت مشکلات و پیشنهادات**: [https://github.com/MRThugh/ParsiKit/issues](https://github.com/MRThugh/ParsiKit/issues)
@@ -50,14 +51,15 @@
 
 کتابخانه‌ی **ParsiKit** (که در برنامه‌های پایتون به نام `parsikit` فراخوانی می‌شود)، یک ابزار کاری همه‌جانبه، مستقل و بدون نیاز به بسته‌های خارجی (Zero-Dependency) می‌باشد که برای حل چالش‌های روزمره‌ی پروسس داده‌های فارسی و دری در محیط پایتون طرح‌ریزی شده است.
 
-در نگارش **v3.3.3**، پارسی‌کیت با حفظ سازگاری کامل با APIهای پیشین، دو زیرسیستم عمده و بدون وابستگی خارجی را اضافه می‌نماید:
+در نگارش **v3.3.4**، پارسی‌کیت با حفظ سازگاری کامل با APIهای پیشین، مصئونیت پوشاندن معلومات حساس و پایداری اتصال به واسط‌های گرافیکی را تقویت نموده و زیرسیستم‌های عمده‌ی بدون وابستگی خارجی خود را ارائه می‌نماید:
 
 1. **انجن ماژولار تقویم چندکشوری (`parsikit.calendar`)**: پشتیبانی مستقل از پروفایل‌های **ایران (`IR`)**، **افغانستان (`AF`)** و **تاجیکستان (`TJ`)** با تقویم‌های رسمی مجزا (`iranian_solar_hijri`، `afghan_solar_hijri` و `gregorian`)، تقویم قمری تخمینی (`islamic_lunar`)، محاسبه‌ی نجومی اعتدال بهاری، تفکیک دقیق رویدادهای `official` از `estimated`، جستجوی `O(1)` با کش `ThreadSafeLRUCache` و قالب‌بندی در ۵ زبان/محل (`en`، `fa-IR`، `fa-AF`، `ps-AF`، `tg-TJ`).
 2. **استخراج‌کننده‌ی جامع معلومات ایرانی (`parsikit.extraction`)**: استخراج ۹ نوعیت معلوماتی (`mobile`، `landline`، `national_code`، `corporate_id`، `bank_card`، `sheba`، `postal_code`، `vehicle_plate`، `bill`) از متن‌های خام همراه با شاخص‌های دقیق `start`/`end`، پشتیبانی ارقام فارسی/عربی/لاتین، حذف تداخل‌ها و پوشاندن اختیاری بدون ثبت معلومات حساس در لاگ‌ها.
+3. **تقویت مصئونیت ماسک و تعامل زنده GUI (`parsikit.text`، `parsikit.models`، `parsikit.gui`)**: ماسک کامل محافظه‌کارانه برای ورودی‌های نادرست یا دارای کاراکترهای کنترلی، ارزیابی ساختاری دامنه و IDNA در `mask_email()`، حفظ تاریخچه‌ی Undo و موقعیت مکان‌نما در Qt (UTF-16) و جداسازی مصئون رویدادها در Tkinter/CustomTkinter/Qt.
 
 ---
 
-## 🚀 ستون‌های اساسی معماری در نسخه v3.3.3
+## 🚀 ستون‌های اساسی معماری در نسخه v3.3.4
 
 ### ۰. انجن تقویم چندکشوری و استخراج داده‌ها (`parsikit.calendar` و `parsikit.extraction`)
 * **تقویم افغانستان، ایران و تاجیکستان**: استفاده از نام‌های ماه‌های دری (حمل تا حوت)، پشتو (وری تا کب)، ایرانی و تاجیکی همراه با گزینه نجومی `afghan_mode="kabul_astronomical"` و شمارش روزهای کاری. ببینید: [مرجع انجن تقویم](docs/fa-AF/api/calendar.md) و [آموزش تقویم](docs/fa-AF/tutorials/calendar.md).

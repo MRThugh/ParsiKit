@@ -1,7 +1,7 @@
 # ParsiKit Release Process
 
 **Author & Maintainer:** Ali Kamrani (MRThugh)  
-**Target Version:** 3.3.2  
+**Target Version:** 3.3.4  
 
 ---
 
@@ -12,7 +12,7 @@ Before tagging or distributing a new patch release:
 1. **Verify Baseline Tests:**
    Run `python3 -m unittest discover -s tests -v` and `python3 test.py`. All tests must pass with 0 failures and 0 errors.
 2. **Version Synchronization:**
-   Ensure the target version (e.g. `3.3.2`) matches across:
+   Ensure the target version (e.g. `3.3.4`) matches across:
    - `parsikit/__init__.py` (`__version__`)
    - `pyproject.toml` (`version`)
    - `setup.py` (`version`)
@@ -35,6 +35,6 @@ Before tagging or distributing a new patch release:
    python3 -c "import parsikit; print(parsikit.__version__)"
    ```
 6. **Documentation Synchronization:**
-   Verify that Persian (`docs/fa/`) and English (`docs/en/`) documentation and examples are synchronized with current behavior.
+   Verify that all four documentation editions (`docs/en/`, `docs/fa/`, `docs/fa-AF/`, `docs/tg/`), all five READMEs, and examples are synchronized with current behavior (`python3 scripts/validate_docs.py`).
 7. **Authorization & Publishing:**
    Never publish or tag without explicit maintainer authorization.

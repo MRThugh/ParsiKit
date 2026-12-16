@@ -5,12 +5,18 @@ README = Path(__file__).parent / "README.md"
 
 setup(
     name="parsikit",
-    version="3.3.3",
+    version="3.3.4",
     author="Ali Kamrani",
     author_email="kamrani.exe@gmail.com",
     description="A production-grade pure Python library for Persian and regional data infrastructure.",
     long_description=README.read_text(encoding="utf-8") if README.exists() else "",
     long_description_content_type="text/markdown",
+    url="https://github.com/MRThugh/ParsiKit",
+    project_urls={
+        "Documentation": "https://mrthugh.github.io/parsikit-website/",
+        "Repository": "https://github.com/MRThugh/ParsiKit",
+        "Issues": "https://github.com/MRThugh/ParsiKit/issues",
+    },
     license="MIT",
     packages=find_packages(exclude=["tests*", "docs*", "examples*"]),
     include_package_data=True,

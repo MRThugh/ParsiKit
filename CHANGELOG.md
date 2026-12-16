@@ -7,12 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [3.3.4]
 
-### Hardened
-- **GUI Input Binding (`parsikit.gui`)**: Preserved existing Tkinter callbacks (`add="+"`), filtered non-editing navigation, Alt/Control shortcuts, and OS IME layout switches, fixed live `smart_spacing` trailing spaces and partial `"I"`/`"IR"` Sheba typing, switched text cursor mapping to `difflib.SequenceMatcher`, added Qt UTF-16 offset conversion and minimal-diff undo preservation, added verified adapters for `tk.Text`, `ctk.CTkTextbox`, `QTextEdit`, and `QPlainTextEdit`, and detached Qt `QShortcut` parents on `unbind_persian_input()`.
-- **Masking Security & Domain Models (`parsikit.text`, `parsikit.models`, `parsikit.extraction.iranian`)**: Enforced `mask_char` validation, removed 10-digit invalid mobile partial exposure (`"0912345678"` now full-masks to `"**********"`), unified conservative full-masking fallback on short/malformed/whitespace inputs across mobile/card/national code/email, raised `Sheba` exception/extraction edge thresholds (`>= 20`), tightened landline edge masking (`11` digits), and eliminated `< 6`-digit masking bypasses in domain model exceptions.
-- **Verification, Benchmarks & 4-Language Docs**: Expanded unit/security/regression/integration suites (with `QT_QPA_PLATFORM=offscreen` and real-Tk probes cleanly gated), added simulated widget-dispatch benchmarks, synchronized all 4 documentation editions (`en`, `fa`, `fa-AF`, `tg`) and `README.tg.md`, and strengthened `scripts/validate_docs.py` with API/consistency checks.
+### Security
+- **Masking Fallback & Validation (`parsikit.text`)**: Enforced strict `mask_char` validation (`_validate_mask_char`), removed the 10-digit invalid mobile partial-exposure exception (`mask_mobile("0912345678")` now full-masks to `"**********"`), and unified bounded full-masking fallbacks on short, whitespace-only, or malformed inputs across `mask_mobile`, `mask_card`, `mask_national_code`, and `mask_email`.
+- **Email Structural & IDNA Validation (`parsikit.text`)**: Added local-part length/dot/character bounds (`<= 64` chars) and multi-label DNS/IDNA domain-label checks (`<= 253` chars total, `1..63` per label, alphabetic TLD `>= 2` chars, Punycode verification via `idna` for non-ASCII domains; explicitly documented as structural validation rather than full RFC 5322).
+- **Control & Invisible Formatting Character Rejection (`parsikit.text`)**: Rejected Unicode control, format, and surrogate characters (`Cc`/`Cf`/`Cs`, including `\n`, `\r`, `\x00`, `\u200c`) before space trimming across `mask_email`, `mask_mobile`, `mask_card`, and `mask_national_code`, and narrowed separator regexes from `\s` to horizontal spaces.
+- **Malformed Identifier Handling in Models & Extraction (`parsikit.models`, `parsikit.extraction.iranian`)**: Eliminated `< 6`-digit raw masking bypasses in domain model validation exceptions, raised `Sheba` exception and extraction edge-keeping thresholds (`>= 20`), restricted `_mask_landline` edge-keeping to exact `11`-digit numbers, and hardened `strict=False` `.masked` properties.
+
+### GUI
+- **Qt Editing & Cursor Positioning (`parsikit.gui`)**: Added UTF-16 <-> Python code-point offset translation (`_py_to_utf16_index`, `_utf16_to_py_index`) for surrogate-pair emoji safety, switched `_bind_qt_line_edit` pure insertions to `setCursorPosition()` instead of zero-length `setSelection()`, and preserved undo history via minimal-diff edits (`setSelection()` + `insert()` on `QLineEdit`; `QTextCursor.beginEditBlock()` on `QTextEdit` / `QPlainTextEdit`).
+- **GUI Binding Lifecycle (`parsikit.gui`)**: Preserved pre-existing Tkinter callbacks (`add="+"`), detached Qt `QShortcut` parents (`setParent(None)` + `deleteLater()`) on `unbind_persian_input()`, caught specific widget-destruction lifecycle errors, and shared `_unwrap_widget` across both `CTkEntry` (`_entry`) and `CTkTextbox` (`_textbox`).
+- **Selection, Shortcut & Live-Typing Coverage (`parsikit.gui`)**: Filtered navigation, function, `XF86*`, OS IME group switches, `Alt` chords, and non-paste/cut `Control` chords; preserved active trailing spaces in live `smart_spacing=True`; preserved partial `"I"`/`"IR"` typing in `_format_sheba`; switched text cursor tracking to `difflib.SequenceMatcher`; and added verified adapters for `tk.Text`, `CTkTextbox`, `QTextEdit`, and `QPlainTextEdit`.
+- **Framework Compatibility & Documented Limitations**: Documented optional external GUI toolkit dependencies and explicitly recorded container/headless constraints where live `tkinter`, `customtkinter`, and `PySide6`/`PyQt6` event loops are not installed and require a toolkit-equipped runner.
+
+### Testing
+- **Expanded Regression & Security Coverage**: Expanded `tests/unit/test_text.py`, `tests/unit/test_gui.py`, `tests/security/test_masking.py`, `tests/regression/test_gui_masking_regressions.py`, and `tests/regression/test_v331_regressions.py` covering email domains/IDN/control chars, numeric maskers, cursor preservation, undo stacks, combining graphemes, and binding lifecycle.
+- **Simulated & Gated Real-Widget Integration**: Expanded `tests/integration/test_gui_integration.py` with realistic simulated widget harnesses (`RealisticTkEntry`, `RealisticTkText`, `RealisticQLineEdit`, `UndoableMockQLineEdit`, `MockQTextEdit`, `MockQPlainTextEdit`) and `skipUnless`-gated real Tkinter and `QT_QPA_PLATFORM=offscreen` Qt integration tests (skipped cleanly when toolkits/display are unavailable).
+- **Improved Benchmark Methodology**: Updated `benchmarks/gui_benchmark.py` and `benchmarks/masking_benchmark.py` to emit `--json` telemetry separating pure helper microbenchmarks from simulated widget-dispatch benchmarks, adding 10-digit invalid mobile, IDN email, and invalid-domain email cases with explicit baseline notes.
+
+### Documentation
+- **Four-Language Documentation Synchronization**: Synchronized English (`en`), Iranian Persian (`fa`), Afghan Dari (`fa-AF`), and Tajik (`tg`) documentation pages (`index.md`, `installation.md`, `troubleshooting.md`, `faq.md`, `api/*`, `guides/*`, `tutorials/*`) with exact `3.3.4` signatures, masking behavior, and non-cryptographic/non-RFC-5322 scope caveats.
+- **README & Hub Updates**: Updated all five README files (`README.md`, `README.fa.md`, `README.fa-AF.md`, `README.tg.md`, `docs/README.md`) and `docs/development/` metadata to `3.3.4`, and indexed the `3.3.4` audit and remediation reports.
+- **Automated Documentation Validation**: Strengthened `scripts/validate_docs.py` to verify all 4 root READMEs, `docs/README.md`, `CHANGELOG.md`, 100 localized pages, script-specific character checks, internal Markdown links, and anti-regression API/version rules.
 
 ---
 
